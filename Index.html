@@ -6,6 +6,8 @@
   <title>Kaura Learning Centre — Live Slide</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <!-- Library PDF.js untuk mengubah halaman PDF menjadi slide otomatis -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
   <style>
     @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
     body { font-family: 'Plus Jakarta Sans', sans-serif; }
@@ -47,7 +49,7 @@
           </div>
           <h2 class="text-xl font-bold text-slate-900 mb-2">Mode Pengajar (Admin)</h2>
           <p class="text-sm text-slate-600 mb-6 leading-relaxed">
-            Buat ruang kelas baru, unggah gambar materi slide, dan kendalikan tampilan layar semua murid secara bersamaan.
+            Buat ruang kelas baru, unggah materi <strong>PDF atau Gambar</strong>, dan kendalikan tampilan layar semua murid secara bersamaan.
           </p>
         </div>
         <button id="btnStartTeacher" class="w-full py-3 px-4 bg-indigo-600 hover:bg-indigo-700 text-white font-semibold rounded-xl shadow transition flex items-center justify-center gap-2">
@@ -87,13 +89,16 @@
       </div>
 
       <div class="flex flex-wrap items-center gap-2">
-        <label class="cursor-pointer bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs sm:text-sm font-semibold px-4 py-2.5 rounded-xl transition flex items-center gap-2">
-          <i class="fa-solid fa-cloud-arrow-up text-indigo-600"></i>
-          <span>Unggah Gambar Slide (JPG/PNG)</span>
-          <input type="file" id="uploadSlidesInput" accept="image/*" multiple class="hidden" />
+        <label id="uploadLabel" class="cursor-pointer bg-indigo-50 hover:bg-indigo-100 text-indigo-700 border border-indigo-200 text-xs sm:text-sm font-semibold px-4 py-2.5 rounded-xl transition flex items-center gap-2">
+          <i class="fa-solid fa-file-arrow-up"></i>
+          <span id="uploadBtnText">Unggah PDF / Gambar</span>
+          <input type="file" id="uploadSlidesInput" accept="application/pdf,image/*" multiple class="hidden" />
         </label>
-        <button id="btnResetSlides" class="bg-rose-50 hover:bg-rose-100 text-rose-600 text-xs sm:text-sm font-semibold px-3 py-2.5 rounded-xl transition" title="Hapus slide & kembali ke default">
+        <button id="btnResetSlides" class="bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs sm:text-sm font-semibold px-3 py-2.5 rounded-xl transition" title="Reset ke slide awal">
           <i class="fa-solid fa-rotate-left"></i>
+        </button>
+        <button id="btnEndClass" class="bg-rose-600 hover:bg-rose-700 text-white text-xs sm:text-sm font-semibold px-3.5 py-2.5 rounded-xl transition flex items-center gap-1.5" title="Hapus sesi kelas dari database">
+          <i class="fa-solid fa-power-off"></i> <span class="hidden sm:inline">Akhiri Kelas</span>
         </button>
       </div>
     </div>
@@ -136,7 +141,7 @@
 
         <div class="mt-4 pt-3 border-t border-slate-100 bg-indigo-50/70 p-3 rounded-xl">
           <p class="text-[11px] text-indigo-800 leading-relaxed">
-            <strong>Tips:</strong> Bagikan kode <span id="tipRoomCode" class="font-mono font-bold underline">------</span> ke murid. Setiap kali Anda menekan tombol <em>Selanjutnya</em>, layar HP murid otomatis ikut berganti.
+            <strong>Tips:</strong> Kamu bisa langsung memilih file <strong>.PDF</strong> (maks. ~25 halaman per file agar cepat dimuat) atau beberapa file gambar sekaligus. Klik <em>Akhiri Kelas</em> saat selesai mengajar.
           </p>
         </div>
       </div>
@@ -175,6 +180,9 @@
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
     import { getDatabase, ref, set, update, onValue, push, remove } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
 
+    // Konfigurasi Worker PDF.js
+    pdfjsLib.GlobalWorkerOptions.workerSrc = "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
+
     // Konfigurasi Firebase Kaura Learning Centre
     const firebaseConfig = {
       apiKey: "AIzaSyBqZ1L6RGZVCgh197-qapgKxW9_OV-4WQw",
@@ -189,13 +197,12 @@
     const app = initializeApp(firebaseConfig);
     const db = getDatabase(app);
 
-    // Slide Bawaan Sebelum Guru Mengunggah Materi
     const defaultSlides = [
       {
         title: "Selamat Datang di Kelas!",
         type: "text",
         heading: "Kaura Learning Centre",
-        body: "Sesi presentasi langsung telah dimulai. Pengajar dapat mengunggah gambar materi slide (JPG/PNG) menggunakan tombol di atas."
+        body: "Sesi presentasi langsung telah dimulai. Pengajar dapat mengunggah file PDF atau gambar materi menggunakan tombol di atas."
       },
       {
         title: "Cara Mengikuti Materi",
@@ -210,7 +217,6 @@
     let slidesData = [...defaultSlides];
     let studentName = "Murid";
 
-    // Helper: Buat Kode Kelas 6 Karakter
     function generateRoomCode() {
       const chars = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
       let code = "";
@@ -218,7 +224,7 @@
       return code;
     }
 
-    // Helper: Kompres Gambar Otomatis agar Cepat di HP Murid
+    // Kompres Gambar Biasa (JPG/PNG)
     function compressImage(file, maxWidth = 1280, quality = 0.72) {
       return new Promise((resolve) => {
         const reader = new FileReader();
@@ -244,11 +250,40 @@
       });
     }
 
-    // Render Isi Slide ke Container
+    // Ekstrak Setiap Halaman PDF Menjadi Gambar Terkompresi
+    async function extractPdfSlides(file, onProgress) {
+      const arrayBuffer = await file.arrayBuffer();
+      const pdf = await pdfjsLib.getDocument({ data: arrayBuffer }).promise;
+      const totalPages = pdf.numPages;
+      const extracted = [];
+
+      for (let pageNum = 1; pageNum <= totalPages; pageNum++) {
+        if (onProgress) onProgress(pageNum, totalPages);
+        const page = await pdf.getPage(pageNum);
+        const unscaledViewport = page.getViewport({ scale: 1 });
+        // Skala otomatis agar lebar maksimal sekitar 1280px (tajam tapi ringan)
+        const scale = Math.min(1.8, 1280 / unscaledViewport.width);
+        const viewport = page.getViewport({ scale });
+
+        const canvas = document.createElement("canvas");
+        canvas.width = viewport.width;
+        canvas.height = viewport.height;
+        const ctx = canvas.getContext("2d");
+
+        await page.render({ canvasContext: ctx, viewport }).promise;
+        extracted.push({
+          title: `${file.name.replace(/\.pdf$/i, "")} - Hal ${pageNum}`,
+          type: "image",
+          src: canvas.toDataURL("image/jpeg", 0.72)
+        });
+      }
+      return extracted;
+    }
+
     function renderSlideContent(container, slide) {
       if (!slide) return;
       if (slide.type === "image") {
-        container.innerHTML = `<img src="${slide.src}" alt="${slide.title}" class="max-h-[70vh] w-auto object-contain rounded-lg shadow-md select-none" />`;
+        container.innerHTML = `<img src="${slide.src}" alt="${slide.title}" class="max-h-[70vh] w-auto object-contain rounded-lg shadow-md select-none bg-white" />`;
       } else {
         container.innerHTML = `
           <div class="max-w-xl text-center p-6 sm:p-10 bg-gradient-to-br from-indigo-600 to-slate-800 rounded-2xl text-white shadow-xl border border-indigo-400/30">
@@ -279,7 +314,6 @@
         document.getElementById("navRoomBadge").classList.remove("hidden");
         document.getElementById("navRoomBadge").classList.add("flex");
         document.getElementById("displayRoomCode").textContent = currentRoom;
-        document.getElementById("tipRoomCode").textContent = currentRoom;
 
         updateTeacherUI();
         listenHandRaises();
@@ -317,33 +351,54 @@
       }
     });
 
-    // Upload Gambar Slide
+    // Upload PDF maupun Gambar
     document.getElementById("uploadSlidesInput").addEventListener("change", async (e) => {
       const files = Array.from(e.target.files);
       if (!files.length) return;
 
-      // Urutkan file berdasarkan nama agar urutan slide rapi
-      files.sort((a, b) => a.name.localeCompare(b.name, undefined, { numeric: true }));
+      const btnText = document.getElementById("uploadBtnText");
+      btnText.textContent = "Memproses file...";
 
-      const newSlides = [];
-      for (const file of files) {
-        const compressedBase64 = await compressImage(file);
-        newSlides.push({
-          title: file.name.replace(/\.[^/.]+$/, ""),
-          type: "image",
-          src: compressedBase64
-        });
+      try {
+        files.sort((a, b) => a.name.localeCompare(b.name, undefined, { numeric: true }));
+        let newSlides = [];
+
+        for (const file of files) {
+          if (file.type === "application/pdf" || file.name.toLowerCase().endsWith(".pdf")) {
+            const pdfPages = await extractPdfSlides(file, (curr, total) => {
+              btnText.textContent = `Mengonversi PDF (${curr}/${total})...`;
+            });
+            newSlides = newSlides.concat(pdfPages);
+          } else if (file.type.startsWith("image/")) {
+            btnText.textContent = `Mengompres gambar...`;
+            const compressedBase64 = await compressImage(file);
+            newSlides.push({
+              title: file.name.replace(/\.[^/.]+$/, ""),
+              type: "image",
+              src: compressedBase64
+            });
+          }
+        }
+
+        if (newSlides.length > 0) {
+          btnText.textContent = "Mengirim ke kelas...";
+          slidesData = newSlides;
+          currentSlideIndex = 0;
+
+          await update(ref(db, `rooms/${currentRoom}`), {
+            currentSlide: 0,
+            slides: slidesData
+          });
+
+          updateTeacherUI();
+        }
+      } catch (err) {
+        alert("Terjadi kesalahan saat memproses file. Pastikan file PDF tidak dikunci kata sandi atau ukurannya tidak terlalu besar.");
+        console.error(err);
+      } finally {
+        btnText.textContent = "Unggah PDF / Gambar";
+        e.target.value = "";
       }
-
-      slidesData = newSlides;
-      currentSlideIndex = 0;
-
-      await update(ref(db, `rooms/${currentRoom}`), {
-        currentSlide: 0,
-        slides: slidesData
-      });
-
-      updateTeacherUI();
     });
 
     document.getElementById("btnResetSlides").addEventListener("click", async () => {
@@ -354,6 +409,13 @@
         slides: slidesData
       });
       updateTeacherUI();
+    });
+
+    document.getElementById("btnEndClass").addEventListener("click", async () => {
+      if (confirm("Akhiri sesi ini dan hapus seluruh slide materi dari server Firebase?")) {
+        await remove(ref(db, `rooms/${currentRoom}`));
+        location.reload();
+      }
     });
 
     function listenHandRaises() {
@@ -397,7 +459,12 @@
       onValue(roomRef, (snapshot) => {
         const data = snapshot.val();
         if (!data) {
-          if (!initialized) alert("Kode kelas tidak ditemukan! Pastikan kode dari pengajar benar.");
+          if (!initialized) {
+            alert("Kode kelas tidak ditemukan! Pastikan kode dari pengajar benar.");
+          } else {
+            alert("Sesi kelas telah diakhiri oleh pengajar.");
+            location.reload();
+          }
           return;
         }
 
@@ -434,7 +501,6 @@
       }, 4000);
     });
 
-    // Global Helper: Salin Kode
     window.copyRoomCode = () => {
       navigator.clipboard.writeText(currentRoom);
       alert("Kode kelas " + currentRoom + " berhasil disalin!");
