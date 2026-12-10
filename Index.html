@@ -1,543 +1,614 @@
 <!DOCTYPE html>
-<html lang="id">
+<html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Kaura Learning Centre — Online Class: Live Presentation</title>
-    <!-- Custom Kaura Favicon (Logo Buku) -->
-    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%23064E3B' stroke='%23FCD34D' stroke-width='3'/%3E%3Cpath d='M16 22c5.5-2.5 11.5-2.5 16 0 4.5-2.5 10.5-2.5 16 0v22c-5.5-2.5-11.5-2.5-16 0-4.5-2.5-10.5-2.5-16 0V22z' fill='%23FCD34D'/%3E%3Cpath d='M32 22v22' stroke='%23064E3B' stroke-width='2.5'/%3E%3C/svg%3E">
-    <!-- Tailwind CSS -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Google Fonts: Inter & Plus Jakarta Sans (High Readability) -->
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
-    <!-- Font Awesome -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <!-- PDF.js untuk Online Class Live Slide -->
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
-    
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    fontFamily: {
-                        sans: ['"Inter"', 'system-ui', '-apple-system', 'sans-serif'],
-                        serif: ['"Plus Jakarta Sans"', '"Inter"', 'sans-serif'],
-                    },
-                    colors: {
-                        resort: {
-                            sand: '#FAF7F2',
-                            cream: '#F3EDE2',
-                            emerald: '#064E3B',
-                            emeraldLight: '#047857',
-                            gold: '#D97706',
-                            goldLight: '#FEF3C7',
-                            charcoal: '#1C1917',
-                            stone: '#57534E'
-                        }
-                    }
-                }
-            }
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kaura Learning Centre — Online Live Class</title>
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet" />
+
+  <!-- Icons & PDF.js -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            serif: ['Playfair Display', 'serif'],
+          },
+          colors: {
+            'resort-sand': '#FAF8F5',
+            'resort-emerald': '#0F5132',
+            'resort-gold': '#B47B2B',
+            'resort-charcoal': '#1C1917',
+          }
         }
-    </script>
-    <style>
-        body {
-            background-color: #FAF7F2;
-            color: #1C1917;
-            font-family: 'Inter', system-ui, -apple-system, sans-serif;
-            line-height: 1.6;
-            letter-spacing: -0.005em;
-            -webkit-font-smoothing: antialiased;
-            overflow-x: hidden;
-            -webkit-tap-highlight-color: transparent;
-        }
-        .resort-card {
-            background: #FFFFFF;
-            border: 1px solid #E7E5E4;
-            box-shadow: 0 2px 12px -2px rgba(28, 25, 23, 0.05);
-            transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
-        }
-        @media (hover: hover) {
-            .resort-card:hover {
-                transform: translateY(-2px);
-                box-shadow: 0 10px 24px -4px rgba(6, 78, 59, 0.09);
-                border-color: #D6D3D1;
-            }
-        }
-        .btn-pill {
-            transition: transform 0.15s ease, background-color 0.15s ease;
-            touch-action: manipulation;
-        }
-        .btn-pill:active:not(:disabled) {
-            transform: scale(0.97);
-        }
-        @keyframes shake {
-            0%, 100% { transform: translateX(0); }
-            25% { transform: translateX(-6px); }
-            50% { transform: translateX(6px); }
-            75% { transform: translateX(-6px); }
-        }
-        .animate-shake {
-            animation: shake 0.35s ease-in-out;
-        }
-        /* Online Class (Live Slide) Fullscreen & Zoom */
-        .is-fullscreen {
-            position: fixed !important;
-            inset: 0 !important;
-            width: 100vw !important;
-            height: 100vh !important;
-            max-width: none !important;
-            max-height: none !important;
-            border-radius: 0 !important;
-            z-index: 9998 !important;
-            margin: 0 !important;
-        }
-        .is-fullscreen #teacherSlideStageBox,
-        .is-fullscreen #studentSlideStageBox {
-            max-width: min(96vw, calc(84vh * 16 / 9)) !important;
-            max-height: 84vh !important;
-        }
-        .is-fullscreen .slide-img {
-            max-height: 100% !important;
-            max-width: 100% !important;
-        }
-        .is-fullscreen .slide-html-frame {
-            height: 100% !important;
-            max-height: 100% !important;
-            width: 100% !important;
-            max-width: 100% !important;
-        }
-        #teacherStage.is-fullscreen #teacherAnnotateBar {
-            border-radius: 0 !important;
-            border-left: 0 !important;
-            border-right: 0 !important;
-            border-top: 0 !important;
-            background: rgba(28, 25, 23, 0.92) !important;
-            backdrop-filter: blur(10px);
-            border-bottom: 1px solid rgba(255, 255, 255, 0.14) !important;
-            padding-top: 0.45rem !important;
-            padding-bottom: 0.45rem !important;
-            z-index: 45;
-        }
-        #teacherStage.is-fullscreen #teacherAnnotateBar .anno-label-text {
-            color: #d6d3d1 !important;
-        }
-        #teacherStage.is-fullscreen #teacherAnnotateBar .anno-size-wrap {
-            background: #292524 !important;
-            color: #f5f5f4 !important;
-            border-color: rgba(255, 255, 255, 0.2) !important;
-        }
-        #teacherStage.is-fullscreen #teacherAnnotateBar #annoSizeValue {
-            color: #fde68a !important;
-        }
-        .zoom-viewport {
-            touch-action: none;
-            user-select: none;
-            overflow: hidden;
-        }
-        .zoom-canvas {
-            transform-origin: center center;
-            will-change: transform;
-        }
-        @keyframes slideInRight {
-            from { transform: translateX(100%); opacity: 0; }
-            to { transform: translateX(0); opacity: 1; }
-        }
-        .animate-toast {
-            animation: slideInRight 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-        }
-    </style>
+      }
+    };
+  </script>
+
+  <style>
+    body {
+      background-color: #FAF8F5;
+      color: #1C1917;
+    }
+
+    .btn-pill {
+      transition: transform 0.15s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    .btn-pill:active:not(:disabled) {
+      transform: scale(0.97);
+    }
+
+    .zoom-viewport {
+      overflow: hidden;
+      touch-action: none;
+      user-select: none;
+    }
+
+    .zoom-canvas {
+      transform-origin: center center;
+      will-change: transform;
+    }
+
+    .wb-bg-white {
+      background-color: #FFFFFF;
+    }
+    .wb-bg-grid {
+      background-color: #FFFFFF;
+      background-image:
+        linear-gradient(to right, rgba(148, 163, 184, 0.22) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(148, 163, 184, 0.22) 1px, transparent 1px);
+      background-size: 28px 28px;
+    }
+    .wb-bg-ruled {
+      background-color: #FFFDF7;
+      background-image: repeating-linear-gradient(
+        to bottom,
+        transparent 0px,
+        transparent 31px,
+        rgba(59, 130, 246, 0.22) 31px,
+        rgba(59, 130, 246, 0.22) 32px
+      );
+    }
+    .wb-bg-chalkboard {
+      background-color: #142B22;
+      background-image: radial-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 0);
+      background-size: 20px 20px;
+    }
+
+    .is-fullscreen {
+      position: fixed !important;
+      inset: 0 !important;
+      width: 100vw !important;
+      height: 100vh !important;
+      max-width: none !important;
+      max-height: none !important;
+      border-radius: 0 !important;
+      z-index: 9999 !important;
+      margin: 0 !important;
+    }
+
+    @keyframes toastSlideIn {
+      from { opacity: 0; transform: translateY(-10px) scale(0.96); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .animate-toast {
+      animation: toastSlideIn 0.28s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-6px); }
+      75% { transform: translateX(6px); }
+    }
+    .animate-shake {
+      animation: shake 0.35s ease-in-out;
+    }
+  </style>
 </head>
-<body class="antialiased selection:bg-resort-emerald selection:text-white pb-12">
+<body class="min-h-screen flex flex-col font-sans antialiased selection:bg-emerald-200 selection:text-emerald-950">
 
-    <!-- TOP NAVIGATION BAR -->
-    <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-stone-200/90">
-        <div class="max-w-6xl mx-auto px-3.5 sm:px-6 h-16 sm:h-20 flex items-center justify-between gap-2">
-            <!-- Brand Identity -->
-            <div class="flex items-center gap-2.5 min-w-0">
-                <div class="w-9 h-9 sm:w-11 sm:h-11 rounded-full bg-resort-emerald text-amber-300 flex items-center justify-center text-lg sm:text-xl shadow-xs border border-emerald-800 shrink-0" title="Kaura Learning Centre">
-                    <i class="fa-solid fa-book-open"></i>
-                </div>
-                <div class="truncate">
-                    <div class="flex items-center gap-1.5">
-                        <span class="font-serif font-bold text-base sm:text-xl tracking-tight text-resort-charcoal truncate">Kaura Learning Centre</span>
-                    </div>
-                    <p class="text-[11px] font-semibold text-resort-emerald truncate">Online Class • Live Presentation</p>
-                </div>
-            </div>
-
-            <!-- Room Badge -->
-            <div class="flex items-center gap-2 shrink-0">
-                <div id="navRoomBadge" class="hidden items-center gap-1.5 bg-emerald-50 border border-emerald-300 px-3 py-1.5 rounded-full">
-                    <span class="text-[11px] text-resort-emerald font-semibold">Room:</span>
-                    <span id="displayRoomCode" class="font-mono font-extrabold text-resort-emerald tracking-wider text-xs">------</span>
-                    <button onclick="copyRoomCode()" title="Salin Kode" class="text-resort-gold hover:text-amber-700 ml-0.5">
-                        <i class="fa-regular fa-copy text-xs"></i>
-                    </button>
-                </div>
-            </div>
+  <!-- TOP NAVIGATION BAR -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-stone-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-2xl bg-resort-emerald text-amber-300 flex items-center justify-center text-lg shadow-xs">
+          <i class="fa-solid fa-chalkboard-user"></i>
         </div>
-    </header>
+        <div>
+          <span class="text-[10px] font-extrabold uppercase tracking-wider text-resort-gold block leading-none">Kaura Learning Centre</span>
+          <h1 class="font-serif font-bold text-lg sm:text-xl text-resort-charcoal leading-tight">Online Live Class</h1>
+        </div>
+      </div>
 
-    <!-- MAIN CONTAINER -->
-    <main class="max-w-6xl mx-auto px-3.5 sm:px-6 pt-5 sm:pt-8">
+      <!-- Active Room Code Pill -->
+      <div id="navRoomBadge" class="hidden items-center gap-2 bg-emerald-50 border border-emerald-200 px-3.5 py-1.5 rounded-full">
+        <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+        <span class="text-xs font-semibold text-stone-600">Room:</span>
+        <strong id="displayRoomCode" class="font-mono font-extrabold text-sm tracking-widest text-resort-emerald">------</strong>
+        <button onclick="copyRoomCode()" title="Copy Room Code" class="ml-1 w-7 h-7 rounded-full bg-white hover:bg-emerald-100 text-resort-emerald border border-emerald-200 flex items-center justify-center text-xs transition">
+          <i class="fa-regular fa-copy"></i>
+        </button>
+      </div>
+    </div>
+  </header>
 
-        <!-- ONLINE CLASS / LIVE SLIDE -->
-        <section id="tab-onlineclass" class="tab-content">
-            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-5">
-                <div>
-                    <span class="text-xs font-bold uppercase tracking-widest text-resort-gold flex items-center gap-1.5">
-                        <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span> Live Sync Classroom
-                    </span>
-                    <h2 class="font-serif font-bold text-2xl sm:text-3xl text-resort-charcoal mt-1">Online Class: Live Presentation</h2>
-                    <p class="text-stone-700 text-sm mt-1">Sinkronisasi slide PDF atau gambar secara real-time antara layar pengajar dan siswa.</p>
-                </div>
+  <!-- MAIN CONTENT CONTAINER -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-8">
+
+    <!-- 1. LANDING VIEW (JOIN AS STUDENT OR START AS TEACHER) -->
+    <section id="landingView" class="max-w-4xl mx-auto space-y-6">
+      <div class="text-center space-y-2 max-w-xl mx-auto">
+        <span class="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-resort-emerald bg-emerald-50 border border-emerald-200 px-3 py-1 rounded-full">
+          <i class="fa-solid fa-tower-broadcast"></i> Real-Time Presentation &amp; Whiteboard
+        </span>
+        <h2 class="font-serif font-bold text-2xl sm:text-4xl text-resort-charcoal">Welcome to Live Class</h2>
+        <p class="text-xs sm:text-sm text-stone-600 leading-relaxed">
+          Join an active classroom session using your teacher's 6-character room code, or start a new live presentation and whiteboard room as a teacher.
+        </p>
+      </div>
+
+      <div class="grid md:grid-cols-2 gap-5">
+        <!-- Student Join Card -->
+        <div class="bg-white rounded-3xl border border-stone-200 p-6 sm:p-7 shadow-2xs flex flex-col justify-between gap-5">
+          <div class="space-y-4">
+            <div class="flex items-center gap-3">
+              <div class="w-11 h-11 rounded-2xl bg-emerald-100 text-resort-emerald flex items-center justify-center text-lg">
+                <i class="fa-solid fa-user-graduate"></i>
+              </div>
+              <div>
+                <span class="text-[10px] font-bold uppercase tracking-wider text-resort-emerald">For Students</span>
+                <h3 class="font-serif font-bold text-xl text-resort-charcoal">Join a Live Class</h3>
+              </div>
             </div>
 
-            <!-- LANDING PAGE (ROLE SELECTION) -->
-            <div id="landingView" class="max-w-3xl mx-auto grid md:grid-cols-2 gap-5 py-2">
-                <!-- Teacher Card -->
-                <div class="resort-card p-6 sm:p-8 rounded-3xl flex flex-col justify-between">
-                    <div>
-                        <div class="w-12 h-12 bg-emerald-50 border border-emerald-200 text-resort-emerald rounded-2xl flex items-center justify-center text-xl mb-4">
-                            <i class="fa-solid fa-laptop-code"></i>
-                        </div>
-                        <h3 class="font-serif text-xl font-bold text-resort-charcoal mb-2">Teacher Mode (Admin)</h3>
-                        <p class="text-sm text-stone-600 mb-4 leading-relaxed">
-                            Create a new classroom session, annotate & highlight slides live, upload <strong>PDF, Image, or HTML</strong> slides, and control all screens in real time.
-                        </p>
-                        <div class="space-y-2 mb-5">
-                            <label for="inputTeacherPin" class="block text-xs font-bold text-stone-600">
-                                <i class="fa-solid fa-lock text-resort-emerald mr-1"></i> Teacher PIN <span class="text-rose-500">*</span>
-                            </label>
-                            <input type="password" id="inputTeacherPin" inputmode="numeric" maxlength="12" placeholder="Enter Teacher PIN"
-                                onkeydown="if(event.key==='Enter'){ event.preventDefault(); document.getElementById('btnStartTeacher').click(); }"
-                                class="w-full px-4 py-2.5 text-center font-mono text-lg font-bold tracking-widest border border-stone-300 rounded-2xl focus:outline-none focus:border-resort-emerald" />
-                            <p id="teacherPinError" class="hidden text-xs font-bold text-rose-600 text-center">
-                                <i class="fa-solid fa-circle-exclamation mr-1"></i> Incorrect PIN. Access denied.
-                            </p>
-                        </div>
-                    </div>
-                    <button id="btnStartTeacher" class="btn-pill w-full py-3.5 px-4 bg-resort-emerald hover:bg-emerald-800 text-white font-bold text-sm rounded-full shadow-sm transition flex items-center justify-center gap-2">
-                        <i class="fa-solid fa-plus"></i> Create New Room
-                    </button>
-                </div>
+            <div class="space-y-3">
+              <div>
+                <label for="inputRoomCode" class="block text-xs font-bold text-stone-700 mb-1">6-Character Room Code</label>
+                <input id="inputRoomCode" type="text" maxlength="6" placeholder="e.g. K7M9P2"
+                  class="w-full px-4 py-3 rounded-2xl border border-stone-300 focus:border-resort-emerald focus:outline-none font-mono font-extrabold text-base uppercase tracking-widest bg-resort-sand/60" />
+              </div>
+              <div>
+                <label for="inputStudentName" class="block text-xs font-bold text-stone-700 mb-1">Your Full Name</label>
+                <input id="inputStudentName" type="text" placeholder="Enter your name..."
+                  class="w-full px-4 py-3 rounded-2xl border border-stone-300 focus:border-resort-emerald focus:outline-none text-sm font-medium bg-resort-sand/60" />
+              </div>
+            </div>
+          </div>
 
-                <!-- Student Card -->
-                <div class="resort-card p-6 sm:p-8 rounded-3xl flex flex-col justify-between">
-                    <div>
-                        <div class="w-12 h-12 bg-amber-50 border border-amber-200 text-resort-gold rounded-2xl flex items-center justify-center text-xl mb-4">
-                            <i class="fa-solid fa-mobile-screen-button"></i>
-                        </div>
-                        <h3 class="font-serif text-xl font-bold text-resort-charcoal mb-2">Student Mode (Viewer)</h3>
-                        <p class="text-sm text-stone-600 mb-4 leading-relaxed">
-                            Enter the 6-character room code provided by your teacher and your full name to request entry.
-                        </p>
-                        <div class="space-y-3 mb-5">
-                            <div>
-                                <label class="block text-xs font-bold text-stone-600 mb-1">Room Code <span class="text-rose-500">*</span></label>
-                                <input type="text" id="inputRoomCode" maxlength="6" placeholder="e.g. KLR892" required
-                                    class="w-full px-4 py-2.5 text-center font-mono text-lg font-bold uppercase tracking-widest border border-stone-300 rounded-2xl focus:outline-none focus:border-resort-emerald" />
-                            </div>
-                            <div>
-                                <label class="block text-xs font-bold text-stone-600 mb-1">Student Name <span class="text-rose-500">*</span></label>
-                                <input type="text" id="inputStudentName" placeholder="Enter your full name" required
-                                    class="w-full px-4 py-2.5 text-sm font-semibold border border-stone-300 rounded-2xl focus:outline-none focus:border-resort-emerald" />
-                            </div>
-                        </div>
-                    </div>
-                    <button id="btnJoinStudent" class="btn-pill w-full py-3.5 px-4 bg-amber-500 hover:bg-amber-600 text-white font-bold text-sm rounded-full shadow-sm transition flex items-center justify-center gap-2">
-                        <i class="fa-solid fa-right-to-bracket"></i> Request to Join
-                    </button>
-                </div>
+          <button id="btnJoinStudent" class="btn-pill w-full py-3.5 px-5 rounded-full bg-resort-emerald hover:bg-emerald-800 text-white font-bold text-xs sm:text-sm uppercase tracking-wider flex items-center justify-center gap-2 shadow-xs">
+            <i class="fa-solid fa-right-to-bracket"></i> Request to Join
+          </button>
+        </div>
+
+        <!-- Teacher Start Card -->
+        <div class="bg-white rounded-3xl border border-amber-200 p-6 sm:p-7 shadow-2xs flex flex-col justify-between gap-5">
+          <div class="space-y-4">
+            <div class="flex items-center gap-3">
+              <div class="w-11 h-11 rounded-2xl bg-amber-100 text-amber-800 flex items-center justify-center text-lg">
+                <i class="fa-solid fa-chalkboard-user"></i>
+              </div>
+              <div>
+                <span class="text-[10px] font-bold uppercase tracking-wider text-resort-gold">For Teachers</span>
+                <h3 class="font-serif font-bold text-xl text-resort-charcoal">Start Presentation Room</h3>
+              </div>
             </div>
 
-            <!-- STUDENT WAITING ROOM VIEW -->
-            <div id="studentWaitingView" class="hidden flex-col items-center justify-center py-8">
-                <div class="max-w-md w-full resort-card p-8 rounded-3xl text-center">
-                    <div class="w-16 h-16 bg-amber-100 text-amber-600 rounded-full flex items-center justify-center text-2xl mx-auto mb-4">
-                        <i class="fa-solid fa-hourglass-half animate-pulse"></i>
-                    </div>
-                    <h3 class="font-serif text-xl font-bold text-resort-charcoal mb-2">Waiting for Teacher Approval</h3>
-                    <p class="text-sm text-stone-600 mb-6 leading-relaxed">
-                        Hi <strong id="waitingStudentNameDisplay" class="text-resort-charcoal">Student</strong>, your request to join room <span id="waitingRoomCodeDisplay" class="font-mono font-bold text-resort-emerald">------</span> has been sent. Please wait for your teacher to let you in.
-                    </p>
-                    <button id="btnCancelJoinRequest" class="btn-pill px-6 py-2.5 bg-stone-100 hover:bg-stone-200 text-stone-700 text-xs font-bold rounded-full transition">
-                        Cancel Request
-                    </button>
-                </div>
+            <p class="text-xs sm:text-sm text-stone-600 leading-relaxed">
+              Present PDF, Image, HTML, or Google Drive slides and switch seamlessly to an interactive live whiteboard.
+            </p>
+
+            <div>
+              <label for="inputTeacherPin" class="block text-xs font-bold text-stone-700 mb-1">Teacher Daily PIN (DDMMYY)</label>
+              <input id="inputTeacherPin" type="password" inputmode="numeric" maxlength="6" placeholder="••••••"
+                class="w-full px-4 py-3 rounded-2xl border border-stone-300 focus:border-resort-gold focus:outline-none font-mono font-bold text-base tracking-widest bg-resort-sand/60" />
+              <p id="teacherPinError" class="hidden text-xs font-semibold text-rose-600 mt-1.5">
+                <i class="fa-solid fa-circle-exclamation mr-1"></i> Incorrect Teacher PIN. Use today's date in DDMMYY format.
+              </p>
+            </div>
+          </div>
+
+          <button id="btnStartTeacher" class="btn-pill w-full py-3.5 px-5 rounded-full bg-resort-charcoal hover:bg-stone-800 text-white font-bold text-xs sm:text-sm uppercase tracking-wider flex items-center justify-center gap-2 shadow-xs">
+            <i class="fa-solid fa-play"></i> Create Live Room
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. STUDENT WAITING ROOM VIEW -->
+    <section id="studentWaitingView" class="hidden max-w-md mx-auto bg-white rounded-3xl border border-stone-200 p-7 sm:p-9 text-center shadow-sm flex-col items-center gap-4">
+      <div class="w-16 h-16 rounded-full bg-emerald-50 border border-emerald-200 text-resort-emerald flex items-center justify-center text-2xl">
+        <i class="fa-solid fa-hourglass-half fa-spin"></i>
+      </div>
+      <span class="text-[11px] font-bold uppercase tracking-wider text-resort-gold bg-amber-50 border border-amber-200 px-3 py-1 rounded-full">
+        Waiting Room
+      </span>
+      <h2 class="font-serif font-bold text-2xl text-resort-charcoal">Waiting for Teacher Approval</h2>
+      <p class="text-xs sm:text-sm text-stone-600 leading-relaxed">
+        Hi <strong id="waitingStudentNameDisplay" class="text-resort-charcoal">Student</strong>, your request to join room
+        <strong id="waitingRoomCodeDisplay" class="font-mono text-resort-emerald">------</strong> has been sent. Your screen will open automatically once accepted.
+      </p>
+      <button id="btnCancelJoinRequest" class="btn-pill mt-2 px-5 py-2.5 rounded-full bg-stone-100 hover:bg-rose-50 text-stone-700 hover:text-rose-700 border border-stone-300 text-xs font-bold transition">
+        Cancel Request
+      </button>
+    </section>
+
+    <!-- 3. TEACHER VIEW (PRESENTER + WHITEBOARD + ANNOTATIONS + WAITING ROOM) -->
+    <section id="teacherView" class="hidden flex-col gap-4">
+      <!-- Teacher Top Controls Toolbar -->
+      <div class="bg-white p-3.5 sm:p-4 rounded-3xl border border-stone-200 shadow-2xs flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="px-3 py-1 bg-amber-100 border border-amber-300 text-amber-950 rounded-full text-xs font-extrabold">TEACHER CONSOLE</span>
+
+          <!-- Mode Switcher: Slides vs Whiteboard -->
+          <div class="inline-flex items-center bg-stone-100 p-1 rounded-full border border-stone-200">
+            <button id="btnModeSlides" type="button" class="btn-pill px-3 py-1 rounded-full text-xs font-bold bg-resort-emerald text-white flex items-center gap-1.5 shadow-2xs">
+              <i class="fa-solid fa-file-powerpoint"></i> <span>Slides</span>
+            </button>
+            <button id="btnModeWhiteboard" type="button" class="btn-pill px-3 py-1 rounded-full text-xs font-bold text-stone-700 hover:bg-stone-200 flex items-center gap-1.5">
+              <i class="fa-solid fa-chalkboard"></i> <span>Whiteboard</span>
+            </button>
+          </div>
+
+          <span id="teacherSlideCounterWrap" class="text-xs sm:text-sm text-stone-600">Slide <strong id="teacherSlideNum">1</strong> / <strong id="teacherTotalSlides">1</strong></span>
+
+          <!-- Slide Upload Controls (shown in Slides mode) -->
+          <div id="teacherSlideUploadGroup" class="flex flex-wrap items-center gap-2">
+            <label for="uploadSlidesInput" class="btn-pill cursor-pointer px-3.5 py-2 rounded-full bg-resort-emerald hover:bg-emerald-800 text-white text-xs font-bold flex items-center gap-1.5 shadow-2xs">
+              <i class="fa-solid fa-cloud-arrow-up"></i>
+              <span id="uploadBtnText">Upload PDF / Image / HTML</span>
+            </label>
+            <input id="uploadSlidesInput" type="file" accept=".pdf,image/*,.html,.htm" multiple class="hidden" />
+
+            <button id="btnResetSlides" class="btn-pill px-3 py-2 rounded-full bg-stone-100 hover:bg-stone-200 text-stone-700 text-xs font-bold" title="Reset to Default Slides">
+              <i class="fa-solid fa-rotate"></i> Reset
+            </button>
+          </div>
+        </div>
+
+        <!-- Google Drive Embed + Fullscreen + End Class -->
+        <div class="flex flex-wrap items-center gap-2">
+          <div id="teacherGdriveGroup" class="flex items-center gap-1.5 bg-resort-sand border border-stone-300 rounded-full pl-3 pr-1.5 py-1">
+            <i class="fa-brands fa-google-drive text-resort-emerald text-xs"></i>
+            <input id="inputGdriveLink" type="url" placeholder="Paste Google Drive / Slides link..."
+              class="bg-transparent text-xs focus:outline-none w-36 sm:w-44 text-stone-800" />
+            <button id="btnLoadGdrive" class="btn-pill px-2.5 py-1 rounded-full bg-resort-emerald text-white text-[11px] font-bold hover:bg-emerald-800" title="Replace Slides with Google Drive Link">
+              Load
+            </button>
+            <button id="btnAppendGdrive" class="btn-pill px-2.5 py-1 rounded-full bg-white border border-stone-300 text-stone-700 text-[11px] font-bold hover:bg-stone-100" title="Append as New Slide">
+              +Add
+            </button>
+          </div>
+
+          <button id="btnTeacherFullscreen" class="btn-pill px-3.5 py-2 bg-resort-charcoal hover:bg-stone-800 text-white text-xs font-bold rounded-full flex items-center gap-1.5">
+            <i class="fa-solid fa-expand"></i> <span>Full Screen</span>
+          </button>
+
+          <button id="btnEndClass" class="btn-pill px-3.5 py-2 bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold rounded-full flex items-center gap-1.5">
+            <i class="fa-solid fa-power-off"></i> <span>End Class</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Main Slide / Whiteboard & Notifications Area -->
+      <div class="grid lg:grid-cols-4 gap-4">
+        <!-- Teacher Screen -->
+        <div id="teacherStage" class="lg:col-span-3 bg-stone-900 rounded-3xl overflow-hidden flex flex-col justify-between shadow-lg relative min-h-[420px] sm:min-h-[520px]">
+          <div id="teacherToastContainer" class="absolute top-16 right-4 z-[60] flex flex-col gap-2.5 pointer-events-none max-w-xs w-full"></div>
+
+          <!-- TOP-CENTER FULLSCREEN BANNERS -->
+          <div class="absolute top-16 left-1/2 -translate-x-1/2 z-[60] flex flex-col items-center gap-2 pointer-events-none">
+            <div id="teacherFsJoinBanner" class="hidden pointer-events-auto items-center gap-2.5 bg-resort-emerald/95 backdrop-blur-md text-white px-4 py-2 rounded-full shadow-2xl border border-emerald-300/60">
+              <span class="w-6 h-6 rounded-full bg-white text-resort-emerald flex items-center justify-center text-xs">
+                <i class="fa-solid fa-user-plus"></i>
+              </span>
+              <span id="teacherFsJoinText" class="text-xs sm:text-sm font-bold tracking-tight">Student wants to join</span>
+              <button id="btnAcceptFsFirst" class="px-2.5 py-1 bg-amber-400 hover:bg-amber-300 text-stone-950 rounded-full text-[11px] font-extrabold transition">
+                Accept
+              </button>
+              <button id="btnDeclineFsFirst" class="px-2.5 py-1 bg-white/15 hover:bg-rose-500 text-white rounded-full text-[11px] font-bold transition" title="Decline">
+                <i class="fa-solid fa-xmark"></i>
+              </button>
             </div>
 
-            <!-- TEACHER VIEW (ADMIN) -->
-            <div id="teacherView" class="hidden flex-col gap-4">
-                <!-- Info & Upload Bar -->
-                <div class="bg-white p-4 rounded-3xl border border-stone-200 shadow-2xs space-y-3">
-                    <div class="flex flex-wrap items-center justify-between gap-3">
-                        <div class="flex items-center gap-3">
-                            <span class="px-3 py-1 bg-emerald-50 border border-emerald-200 text-resort-emerald rounded-full text-xs font-bold">TEACHER PANEL</span>
-                            <span class="text-sm text-stone-600">Slide <strong id="teacherSlideNum">1</strong> of <strong id="teacherTotalSlides">1</strong></span>
-                        </div>
+            <div id="teacherFsHandReminder" class="hidden pointer-events-auto items-center gap-2.5 bg-amber-500/95 backdrop-blur-md text-stone-950 px-4 py-2 rounded-full shadow-2xl border border-amber-200">
+              <span class="w-6 h-6 rounded-full bg-stone-950 text-amber-400 flex items-center justify-center text-xs animate-bounce">
+                <i class="fa-solid fa-hand"></i>
+              </span>
+              <span id="teacherFsReminderText" class="text-xs sm:text-sm font-extrabold tracking-tight">Student raised hand</span>
+              <button id="btnClearHandsFs" title="Clear Alert" class="ml-1 px-2 py-0.5 bg-stone-950/15 hover:bg-stone-950/25 rounded-full text-[11px] font-bold transition">
+                Dismiss
+              </button>
+            </div>
+          </div>
 
-                        <div class="flex flex-wrap items-center gap-2">
-                            <label id="uploadLabel" class="btn-pill cursor-pointer bg-emerald-50 hover:bg-emerald-100 text-resort-emerald border border-emerald-200 text-xs font-bold px-4 py-2.5 rounded-full transition flex items-center gap-2">
-                                <i class="fa-solid fa-file-arrow-up"></i>
-                                <span id="uploadBtnText">Upload PDF / Image / HTML</span>
-                                <input type="file" id="uploadSlidesInput" accept="application/pdf,image/*,.html,.htm,text/html" multiple class="hidden" />
-                            </label>
-                            <button id="btnTeacherFullscreen" class="btn-pill bg-resort-charcoal hover:bg-stone-800 text-white text-xs font-bold px-4 py-2.5 rounded-full transition flex items-center gap-1.5" title="Full Screen View">
-                                <i class="fa-solid fa-expand"></i> <span class="hidden sm:inline">Full Screen</span>
-                            </button>
-                            <button id="btnResetSlides" class="btn-pill bg-stone-100 hover:bg-stone-200 text-stone-700 text-xs font-bold px-3.5 py-2.5 rounded-full transition" title="Reset to default slides">
-                                <i class="fa-solid fa-rotate-left"></i>
-                            </button>
-                            <button id="btnEndClass" class="btn-pill bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold px-4 py-2.5 rounded-full transition flex items-center gap-1.5" title="End session and clear database">
-                                <i class="fa-solid fa-power-off"></i> <span class="hidden sm:inline">End Class</span>
-                            </button>
-                        </div>
-                    </div>
-
-                    <!-- Google Drive Instant Preview Iframe Loader -->
-                    <div class="pt-3 border-t border-stone-100 flex flex-col sm:flex-row items-stretch sm:items-center gap-2">
-                        <div class="relative flex-1 min-w-0">
-                            <i class="fa-brands fa-google-drive absolute left-3.5 top-1/2 -translate-y-1/2 text-resort-emerald text-sm"></i>
-                            <input type="url" id="inputGdriveLink"
-                                onkeydown="if(event.key==='Enter'){ event.preventDefault(); document.getElementById('btnLoadGdrive').click(); }"
-                                placeholder="Paste public Google Drive / Docs / Slides / Sheets link (Anyone with the link)..."
-                                class="w-full pl-9 pr-3.5 py-2 bg-resort-sand/70 border border-stone-300 rounded-full text-xs sm:text-sm font-medium text-resort-charcoal focus:outline-none focus:border-resort-emerald" />
-                        </div>
-                        <div class="flex items-center gap-1.5 shrink-0">
-                            <button type="button" id="btnLoadGdrive" class="btn-pill flex-1 sm:flex-none px-4 py-2 rounded-full bg-resort-emerald hover:bg-emerald-800 text-white text-xs font-bold flex items-center justify-center gap-1.5 shadow-2xs transition" title="Preview Google Drive file immediately">
-                                <i class="fa-solid fa-eye"></i> <span>Preview Link</span>
-                            </button>
-                            <button type="button" id="btnAppendGdrive" class="btn-pill flex-1 sm:flex-none px-3.5 py-2 rounded-full bg-amber-100 hover:bg-amber-200 text-amber-950 border border-amber-300 text-xs font-bold flex items-center justify-center gap-1 transition" title="Add as a new slide">
-                                <i class="fa-solid fa-plus"></i> <span>Add Slide</span>
-                            </button>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Main Slide & Notifications Area -->
-                <div class="grid lg:grid-cols-4 gap-4">
-                    <!-- Teacher Slide Screen -->
-                    <div id="teacherStage" class="lg:col-span-3 bg-stone-900 rounded-3xl overflow-hidden flex flex-col justify-between shadow-lg relative min-h-[380px] sm:min-h-[480px]">
-                        <div id="teacherToastContainer" class="absolute top-16 right-4 z-[60] flex flex-col gap-2.5 pointer-events-none max-w-xs w-full"></div>
-
-                        <!-- TOP-CENTER FULLSCREEN BANNERS -->
-                        <div class="absolute top-16 left-1/2 -translate-x-1/2 z-[60] flex flex-col items-center gap-2 pointer-events-none">
-                            <div id="teacherFsJoinBanner" class="hidden pointer-events-auto items-center gap-2.5 bg-resort-emerald/95 backdrop-blur-md text-white px-4 py-2 rounded-full shadow-2xl border border-emerald-300/60">
-                                <span class="w-6 h-6 rounded-full bg-white text-resort-emerald flex items-center justify-center text-xs">
-                                    <i class="fa-solid fa-user-plus"></i>
-                                </span>
-                                <span id="teacherFsJoinText" class="text-xs sm:text-sm font-bold tracking-tight">Student wants to join</span>
-                                <button id="btnAcceptFsFirst" class="px-2.5 py-1 bg-amber-400 hover:bg-amber-300 text-stone-950 rounded-full text-[11px] font-extrabold transition">
-                                    Accept
-                                </button>
-                                <button id="btnDeclineFsFirst" class="px-2.5 py-1 bg-white/15 hover:bg-rose-500 text-white rounded-full text-[11px] font-bold transition" title="Decline">
-                                    <i class="fa-solid fa-xmark"></i>
-                                </button>
-                            </div>
-
-                            <div id="teacherFsHandReminder" class="hidden pointer-events-auto items-center gap-2.5 bg-amber-500/95 backdrop-blur-md text-stone-950 px-4 py-2 rounded-full shadow-2xl border border-amber-200">
-                                <span class="w-6 h-6 rounded-full bg-stone-950 text-amber-400 flex items-center justify-center text-xs animate-bounce">
-                                    <i class="fa-solid fa-hand"></i>
-                                </span>
-                                <span id="teacherFsReminderText" class="text-xs sm:text-sm font-extrabold tracking-tight">Student raised hand</span>
-                                <button id="btnClearHandsFs" title="Clear Alert" class="ml-1 px-2 py-0.5 bg-stone-950/15 hover:bg-stone-950/25 rounded-full text-[11px] font-bold transition">
-                                    Dismiss
-                                </button>
-                            </div>
-                        </div>
-
-                        <!-- Teacher Annotation & Highlighter Toolbar (Visible in Both Normal & Fullscreen Mode) -->
-                        <div id="teacherAnnotateBar" class="bg-white px-3.5 py-2 border-b border-stone-200 flex flex-wrap items-center justify-between gap-2 z-30">
-                            <div class="flex flex-wrap items-center gap-1.5">
-                                <button id="btnExitTeacherFs" class="hidden btn-pill bg-stone-700 hover:bg-stone-600 text-white border border-white/15 px-3 py-1.5 rounded-full text-xs font-bold transition flex items-center gap-1.5 mr-1 shadow-xs">
-                                    <i class="fa-solid fa-compress"></i> <span>Exit Full Screen</span>
-                                </button>
-                                <span class="anno-label-text text-[11px] font-extrabold uppercase tracking-wider text-stone-400 mr-1 hidden sm:inline">
-                                    <i class="fa-solid fa-wand-magic-sparkles text-resort-gold mr-1"></i>Annotate:
-                                </span>
-                                <button type="button" data-anno-tool="cursor" class="anno-tool-btn btn-pill px-2.5 sm:px-3 py-1.5 rounded-full text-xs font-bold bg-resort-emerald text-white flex items-center gap-1.5 transition" title="Pointer / Interact / Pan">
-                                    <i class="fa-solid fa-arrow-pointer"></i> <span>Pointer</span>
-                                </button>
-                                <button type="button" data-anno-tool="pen" class="anno-tool-btn btn-pill px-2.5 sm:px-3 py-1.5 rounded-full text-xs font-bold bg-stone-100 text-stone-700 hover:bg-stone-200 flex items-center gap-1.5 transition" title="Freehand Pen">
-                                    <i class="fa-solid fa-pen"></i> <span>Pen</span>
-                                </button>
-                                <button type="button" data-anno-tool="highlighter" class="anno-tool-btn btn-pill px-2.5 sm:px-3 py-1.5 rounded-full text-xs font-bold bg-stone-100 text-stone-700 hover:bg-stone-200 flex items-center gap-1.5 transition" title="Highlighter Marker">
-                                    <i class="fa-solid fa-highlighter"></i> <span>Highlight</span>
-                                </button>
-                                <button type="button" data-anno-tool="eraser" class="anno-tool-btn btn-pill px-2.5 sm:px-3 py-1.5 rounded-full text-xs font-bold bg-stone-100 text-stone-700 hover:bg-stone-200 flex items-center gap-1.5 transition" title="Erase Stroke">
-                                    <i class="fa-solid fa-eraser"></i> <span>Eraser</span>
-                                </button>
-                            </div>
-
-                            <div class="flex flex-wrap items-center gap-1.5 sm:gap-2">
-                                <!-- Color Swatches -->
-                                <div class="flex items-center gap-1.5 bg-stone-100 px-2.5 py-1 rounded-full border border-stone-200">
-                                    <button type="button" data-anno-color="#EF4444" title="Red" class="anno-color-btn w-4 h-4 sm:w-5 sm:h-5 rounded-full bg-red-500 ring-2 ring-offset-1 ring-stone-800 transition"></button>
-                                    <button type="button" data-anno-color="#FACC15" title="Yellow" class="anno-color-btn w-4 h-4 sm:w-5 sm:h-5 rounded-full bg-yellow-400 transition"></button>
-                                    <button type="button" data-anno-color="#10B981" title="Emerald Green" class="anno-color-btn w-4 h-4 sm:w-5 sm:h-5 rounded-full bg-emerald-500 transition"></button>
-                                    <button type="button" data-anno-color="#3B82F6" title="Blue" class="anno-color-btn w-4 h-4 sm:w-5 sm:h-5 rounded-full bg-blue-500 transition"></button>
-                                    <button type="button" data-anno-color="#FFFFFF" title="White" class="anno-color-btn w-4 h-4 sm:w-5 sm:h-5 rounded-full bg-white border border-stone-300 transition"></button>
-                                </div>
-
-                                <!-- Brush Size Slider -->
-                                <label for="annoSizeSlider" class="anno-size-wrap flex items-center gap-2 bg-stone-100 border border-stone-200 px-3 py-1 rounded-full text-xs font-bold text-stone-700" title="Brush Thickness">
-                                    <i class="fa-solid fa-circle text-[7px] opacity-60"></i>
-                                    <input type="range" id="annoSizeSlider" min="2" max="20" step="1" value="6" class="w-16 sm:w-24 accent-emerald-700 cursor-pointer" />
-                                    <span id="annoSizeValue" class="font-mono text-[11px] text-resort-emerald w-6 text-right">6px</span>
-                                </label>
-
-                                <!-- Undo & Clear Slide Annotations -->
-                                <button type="button" id="btnAnnoUndo" title="Undo Last Stroke" class="btn-pill px-2.5 sm:px-3 py-1.5 rounded-full bg-stone-100 hover:bg-stone-200 text-stone-700 text-xs font-bold flex items-center gap-1 transition">
-                                    <i class="fa-solid fa-rotate-left"></i> <span class="hidden md:inline">Undo</span>
-                                </button>
-                                <button type="button" id="btnAnnoClear" title="Clear All Drawings on This Slide" class="btn-pill px-2.5 sm:px-3 py-1.5 rounded-full bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 text-xs font-bold flex items-center gap-1 transition">
-                                    <i class="fa-solid fa-trash-can"></i> <span class="hidden md:inline">Clear</span>
-                                </button>
-                            </div>
-                        </div>
-
-                        <!-- Teacher Zoom Viewport -->
-                        <div id="teacherZoomViewport" class="zoom-viewport flex-1 relative flex items-center justify-center p-2 sm:p-4">
-                            <div id="teacherZoomCanvas" class="zoom-canvas relative flex items-center justify-center w-full h-full">
-                                <div id="teacherSlideStageBox" class="relative w-full max-w-5xl aspect-video max-h-full flex items-center justify-center overflow-hidden rounded-xl">
-                                    <div id="teacherSlideContainer" class="flex items-center justify-center w-full h-full"></div>
-                                    <canvas id="teacherAnnotationCanvas" class="absolute inset-0 w-full h-full pointer-events-none z-20"></canvas>
-                                </div>
-                            </div>
-
-                            <div class="absolute bottom-3 right-3 z-30 flex items-center gap-1 bg-stone-900/60 hover:bg-stone-900/90 backdrop-blur-md border border-white/15 px-1.5 py-1 rounded-full shadow-lg transition-all duration-300">
-                                <button id="btnTeacherZoomOut" title="Zoom Out" class="w-7 h-7 rounded-full text-white/80 hover:text-white hover:bg-white/15 flex items-center justify-center text-xs transition">
-                                    <i class="fa-solid fa-magnifying-glass-minus"></i>
-                                </button>
-                                <button id="btnTeacherZoomReset" title="Reset Zoom 100%" class="overflow-hidden max-w-0 opacity-0 px-0 text-[11px] font-mono font-bold text-white/90 hover:text-white transition-all duration-300 whitespace-nowrap">
-                                    <span id="teacherZoomLabel">100%</span>
-                                </button>
-                                <button id="btnTeacherZoomIn" title="Zoom In" class="w-7 h-7 rounded-full text-white/80 hover:text-white hover:bg-white/15 flex items-center justify-center text-xs transition">
-                                    <i class="fa-solid fa-magnifying-glass-plus"></i>
-                                </button>
-                            </div>
-                        </div>
-
-                        <!-- Teacher Navigation Controls -->
-                        <div class="bg-stone-800/90 hover:bg-stone-800 backdrop-blur px-4 py-3 flex flex-wrap items-center justify-between gap-2 border-t border-stone-700 transition-colors z-20">
-                            <button id="btnPrevSlide" class="btn-pill px-4 py-2 bg-stone-700 hover:bg-stone-600 disabled:opacity-40 text-white rounded-full text-xs sm:text-sm font-bold flex items-center gap-2 transition">
-                                <i class="fa-solid fa-chevron-left"></i> Previous
-                            </button>
-                            <span id="teacherSlideCaption" class="text-stone-300 text-xs sm:text-sm font-semibold truncate max-w-[180px] sm:max-w-md">
-                                Welcome Slide
-                            </span>
-                            <button id="btnNextSlide" class="btn-pill px-4 py-2 bg-resort-emerald hover:bg-emerald-700 disabled:opacity-40 text-white rounded-full text-xs sm:text-sm font-bold flex items-center gap-2 transition">
-                                Next <i class="fa-solid fa-chevron-right"></i>
-                            </button>
-                        </div>
-                    </div>
-
-                    <!-- Sidebar: Waiting Room & Student Alerts -->
-                    <div class="bg-white rounded-3xl border border-stone-200 p-4 flex flex-col justify-between shadow-2xs gap-4">
-                        <div class="space-y-5">
-                            <div>
-                                <div class="flex items-center justify-between border-b border-stone-100 pb-2.5 mb-2.5">
-                                    <h3 class="font-bold text-sm text-resort-charcoal flex items-center gap-2">
-                                        <i class="fa-solid fa-user-clock text-resort-emerald"></i> Waiting Room
-                                        <span id="pendingCountBadge" class="hidden px-1.5 py-0.5 bg-resort-emerald text-white text-[10px] font-bold rounded-full">0</span>
-                                    </h3>
-                                    <button id="btnAcceptAll" class="hidden text-xs font-bold text-resort-emerald hover:underline">Accept All</button>
-                                </div>
-                                <div id="joinRequestList" class="space-y-2 max-h-48 overflow-y-auto text-sm">
-                                    <p class="text-xs text-stone-400 italic text-center py-4">No students waiting to join.</p>
-                                </div>
-                            </div>
-
-                            <div>
-                                <div class="flex items-center justify-between border-b border-stone-100 pb-2.5 mb-2.5">
-                                    <h3 class="font-bold text-sm text-resort-charcoal flex items-center gap-2">
-                                        <i class="fa-solid fa-hand text-amber-500"></i> Hand Raises
-                                    </h3>
-                                    <button id="btnClearHands" class="text-xs text-stone-400 hover:text-stone-600">Clear</button>
-                                </div>
-                                <div id="handRaiseList" class="space-y-2 max-h-48 overflow-y-auto text-sm">
-                                    <p class="text-xs text-stone-400 italic text-center py-4">No students have raised their hands yet.</p>
-                                </div>
-                            </div>
-                        </div>
-
-                        <div class="pt-3 border-t border-stone-100 bg-emerald-50/70 p-3 rounded-2xl">
-                            <p class="text-[11px] text-resort-emerald leading-relaxed">
-                                <strong>Tip:</strong> Students must be accepted in the <strong>Waiting Room</strong> before they can view your presentation slides.
-                            </p>
-                        </div>
-                    </div>
-                </div>
+          <!-- A. SLIDE ANNOTATION TOOLBAR (Visible in Slides mode) -->
+          <div id="teacherAnnotateBar" class="bg-white px-3.5 py-2 border-b border-stone-200 flex flex-wrap items-center justify-between gap-2 z-30">
+            <div class="flex flex-wrap items-center gap-1.5">
+              <button id="btnExitTeacherFs" class="hidden btn-pill bg-stone-700 hover:bg-stone-600 text-white border border-white/15 px-3 py-1.5 rounded-full text-xs font-bold transition flex items-center gap-1.5 mr-1 shadow-xs">
+                <i class="fa-solid fa-compress"></i> <span>Exit Full Screen</span>
+              </button>
+              <span class="anno-label-text text-[11px] font-extrabold uppercase tracking-wider text-stone-400 mr-1 hidden sm:inline">
+                <i class="fa-solid fa-wand-magic-sparkles text-resort-gold mr-1"></i>Annotate:
+              </span>
+              <button type="button" data-anno-tool="cursor" class="anno-tool-btn btn-pill px-2.5 sm:px-3 py-1.5 rounded-full text-xs font-bold bg-resort-emerald text-white flex items-center gap-1.5 transition" title="Pointer / Interact / Pan">
+                <i class="fa-solid fa-arrow-pointer"></i> <span>Pointer</span>
+              </button>
+              <button type="button" data-anno-tool="pen" class="anno-tool-btn btn-pill px-2.5 sm:px-3 py-1.5 rounded-full text-xs font-bold bg-stone-100 text-stone-700 hover:bg-stone-200 flex items-center gap-1.5 transition" title="Freehand Pen">
+                <i class="fa-solid fa-pen"></i> <span>Pen</span>
+              </button>
+              <button type="button" data-anno-tool="highlighter" class="anno-tool-btn btn-pill px-2.5 sm:px-3 py-1.5 rounded-full text-xs font-bold bg-stone-100 text-stone-700 hover:bg-stone-200 flex items-center gap-1.5 transition" title="Highlighter Marker">
+                <i class="fa-solid fa-highlighter"></i> <span>Highlight</span>
+              </button>
+              <button type="button" data-anno-tool="eraser" class="anno-tool-btn btn-pill px-2.5 sm:px-3 py-1.5 rounded-full text-xs font-bold bg-stone-100 text-stone-700 hover:bg-stone-200 flex items-center gap-1.5 transition" title="Erase Stroke">
+                <i class="fa-solid fa-eraser"></i> <span>Eraser</span>
+              </button>
             </div>
 
-            <!-- STUDENT VIEW (LOCKED VIEWER) -->
-            <div id="studentView" class="hidden flex-col gap-4">
-                <div class="bg-white px-4 py-3 rounded-3xl border border-stone-200 shadow-2xs flex flex-wrap items-center justify-between gap-2">
-                    <div class="flex items-center gap-2">
-                        <span class="px-3 py-1 bg-emerald-50 border border-emerald-200 text-resort-emerald rounded-full text-xs font-bold">STUDENT SCREEN</span>
-                        <span class="text-xs sm:text-sm text-stone-600">Slide <strong id="studentSlideNum">1</strong> / <strong id="studentTotalSlides">1</strong></span>
-                    </div>
+            <div class="flex flex-wrap items-center gap-1.5 sm:gap-2">
+              <!-- Color Swatches -->
+              <div class="flex items-center gap-1.5 bg-stone-100 px-2.5 py-1 rounded-full border border-stone-200">
+                <button type="button" data-anno-color="#EF4444" title="Red" class="anno-color-btn w-4 h-4 sm:w-5 sm:h-5 rounded-full bg-red-500 ring-2 ring-offset-1 ring-stone-800 transition"></button>
+                <button type="button" data-anno-color="#FACC15" title="Yellow" class="anno-color-btn w-4 h-4 sm:w-5 sm:h-5 rounded-full bg-yellow-400 transition"></button>
+                <button type="button" data-anno-color="#10B981" title="Emerald Green" class="anno-color-btn w-4 h-4 sm:w-5 sm:h-5 rounded-full bg-emerald-500 transition"></button>
+                <button type="button" data-anno-color="#3B82F6" title="Blue" class="anno-color-btn w-4 h-4 sm:w-5 sm:h-5 rounded-full bg-blue-500 transition"></button>
+                <button type="button" data-anno-color="#FFFFFF" title="White" class="anno-color-btn w-4 h-4 sm:w-5 sm:h-5 rounded-full bg-white border border-stone-300 transition"></button>
+              </div>
 
-                    <div class="flex items-center gap-2">
-                        <button id="btnStudentFullscreen" class="btn-pill px-3.5 py-2 bg-resort-charcoal hover:bg-stone-800 text-white text-xs font-bold rounded-full shadow-2xs transition flex items-center gap-1.5" title="Expand Full Screen">
-                            <i class="fa-solid fa-expand"></i> <span>Full Screen</span>
-                        </button>
-                        <button id="btnRaiseHand" class="btn-pill px-4 py-2 bg-amber-500 hover:bg-amber-600 active:scale-95 text-white text-xs font-bold rounded-full shadow-2xs transition flex items-center gap-2">
-                            <i class="fa-solid fa-hand"></i> <span>Raise Hand</span>
-                        </button>
-                    </div>
-                </div>
+              <!-- Brush Size Slider -->
+              <label for="annoSizeSlider" class="anno-size-wrap flex items-center gap-2 bg-stone-100 border border-stone-200 px-3 py-1 rounded-full text-xs font-bold text-stone-700" title="Brush Thickness">
+                <i class="fa-solid fa-circle text-[7px] opacity-60"></i>
+                <input type="range" id="annoSizeSlider" min="2" max="20" step="1" value="6" class="w-16 sm:w-24 accent-emerald-700 cursor-pointer" />
+                <span id="annoSizeValue" class="font-mono text-[11px] text-resort-emerald w-6 text-right">6px</span>
+              </label>
 
-                <!-- Student Slide Screen -->
-                <div id="studentStage" class="bg-stone-900 rounded-3xl overflow-hidden flex flex-col justify-between shadow-lg relative min-h-[400px] sm:min-h-[520px]">
-                    <div id="studentFsFloatingBar" class="hidden absolute top-4 right-4 z-50 items-center gap-2.5">
-                        <button id="btnFloatingRaiseHand" title="Raise Hand to Ask a Question" aria-label="Raise Hand"
-                            class="group w-11 h-11 rounded-full bg-amber-500/80 hover:bg-amber-500 active:scale-90 backdrop-blur-md text-white border border-amber-300/40 shadow-lg transition-all duration-300 flex items-center justify-center text-base">
-                            <i class="fa-solid fa-hand text-white"></i>
-                        </button>
-
-                        <button id="btnExitStudentFs" title="Exit Full Screen" aria-label="Exit Full Screen"
-                            class="w-11 h-11 rounded-full bg-stone-900/70 hover:bg-stone-900 active:scale-90 backdrop-blur-md text-white border border-white/20 shadow-lg transition-all duration-300 flex items-center justify-center text-base">
-                            <i class="fa-solid fa-compress"></i>
-                        </button>
-                    </div>
-
-                    <!-- Student Zoom Viewport -->
-                    <div id="studentZoomViewport" class="zoom-viewport flex-1 relative flex items-center justify-center p-2 sm:p-4">
-                        <div id="studentZoomCanvas" class="zoom-canvas relative flex items-center justify-center w-full h-full">
-                            <div id="studentSlideStageBox" class="relative w-full max-w-5xl aspect-video max-h-full flex items-center justify-center overflow-hidden rounded-xl">
-                                <div id="studentSlideContainer" class="flex items-center justify-center w-full h-full"></div>
-                                <canvas id="studentAnnotationCanvas" class="absolute inset-0 w-full h-full pointer-events-none z-20"></canvas>
-                            </div>
-                        </div>
-
-                        <div class="absolute bottom-3 right-3 z-30 flex items-center gap-1 bg-stone-900/60 hover:bg-stone-900/90 backdrop-blur-md border border-white/15 px-1.5 py-1 rounded-full shadow-lg transition-all duration-300">
-                            <button id="btnStudentZoomOut" title="Zoom Out" class="w-8 h-8 rounded-full text-white/80 hover:text-white hover:bg-white/15 flex items-center justify-center text-xs transition">
-                                <i class="fa-solid fa-magnifying-glass-minus"></i>
-                            </button>
-                            <button id="btnStudentZoomReset" title="Reset Zoom 100%" class="overflow-hidden max-w-0 opacity-0 px-0 text-[11px] font-mono font-bold text-white/90 hover:text-white transition-all duration-300 whitespace-nowrap">
-                                <span id="studentZoomLabel">100%</span>
-                            </button>
-                            <button id="btnStudentZoomIn" title="Zoom In" class="w-8 h-8 rounded-full text-white/80 hover:text-white hover:bg-white/15 flex items-center justify-center text-xs transition">
-                                <i class="fa-solid fa-magnifying-glass-plus"></i>
-                            </button>
-                        </div>
-                    </div>
-
-                    <div id="studentBottomHint" class="bg-stone-800 px-4 py-2.5 text-center border-t border-stone-700 z-20">
-                        <p class="text-xs text-stone-300 flex items-center justify-center gap-2">
-                            <i class="fa-solid fa-lock text-emerald-400"></i>
-                            <span>Screen synced to teacher's presentation • Use +/- icons or pinch to zoom</span>
-                        </p>
-                    </div>
-                </div>
+              <!-- Undo & Clear Slide Annotations -->
+              <button type="button" id="btnAnnoUndo" title="Undo Last Stroke" class="btn-pill px-2.5 sm:px-3 py-1.5 rounded-full bg-stone-100 hover:bg-stone-200 text-stone-700 text-xs font-bold flex items-center gap-1 transition">
+                <i class="fa-solid fa-rotate-left"></i> <span class="hidden md:inline">Undo</span>
+              </button>
+              <button type="button" id="btnAnnoClear" title="Clear All Drawings on This Slide" class="btn-pill px-2.5 sm:px-3 py-1.5 rounded-full bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 text-xs font-bold flex items-center gap-1 transition">
+                <i class="fa-solid fa-trash-can"></i> <span class="hidden md:inline">Clear</span>
+              </button>
             </div>
-        </section>
+          </div>
 
-    </main>
+          <!-- B. WHITEBOARD TOOLBAR (Visible in Whiteboard mode) -->
+          <div id="teacherWhiteboardBar" class="hidden bg-white px-3.5 py-2 border-b border-stone-200 flex flex-wrap items-center justify-between gap-2 z-30">
+            <div class="flex flex-wrap items-center gap-1.5">
+              <button id="btnExitTeacherFsWb" class="hidden btn-pill bg-stone-700 hover:bg-stone-600 text-white border border-white/15 px-3 py-1.5 rounded-full text-xs font-bold transition flex items-center gap-1.5 mr-1 shadow-xs">
+                <i class="fa-solid fa-compress"></i> <span>Exit Full Screen</span>
+              </button>
+              <span class="text-[11px] font-extrabold uppercase tracking-wider text-resort-emerald mr-1 hidden sm:inline">
+                <i class="fa-solid fa-chalkboard mr-1"></i>Board:
+              </span>
+              <button type="button" data-wb-tool="pen" class="wb-tool-btn btn-pill px-2.5 py-1.5 rounded-full text-xs font-bold bg-resort-emerald text-white flex items-center gap-1.5 transition" title="Freehand Pen">
+                <i class="fa-solid fa-pen"></i> <span>Pen</span>
+              </button>
+              <button type="button" data-wb-tool="highlighter" class="wb-tool-btn btn-pill px-2.5 py-1.5 rounded-full text-xs font-bold bg-stone-100 text-stone-700 hover:bg-stone-200 flex items-center gap-1.5 transition" title="Highlighter">
+                <i class="fa-solid fa-highlighter"></i> <span>Highlight</span>
+              </button>
+              <button type="button" data-wb-tool="line" class="wb-tool-btn btn-pill px-2.5 py-1.5 rounded-full text-xs font-bold bg-stone-100 text-stone-700 hover:bg-stone-200 flex items-center gap-1.5 transition" title="Straight Line">
+                <i class="fa-solid fa-minus"></i> <span>Line</span>
+              </button>
+              <button type="button" data-wb-tool="rect" class="wb-tool-btn btn-pill px-2.5 py-1.5 rounded-full text-xs font-bold bg-stone-100 text-stone-700 hover:bg-stone-200 flex items-center gap-1.5 transition" title="Rectangle">
+                <i class="fa-regular fa-square"></i> <span>Box</span>
+              </button>
+              <button type="button" data-wb-tool="eraser" class="wb-tool-btn btn-pill px-2.5 py-1.5 rounded-full text-xs font-bold bg-stone-100 text-stone-700 hover:bg-stone-200 flex items-center gap-1.5 transition" title="Eraser">
+                <i class="fa-solid fa-eraser"></i> <span>Eraser</span>
+              </button>
+            </div>
 
-    <script type="module">
+            <div class="flex flex-wrap items-center gap-1.5 sm:gap-2">
+              <!-- Board Theme Selector -->
+              <select id="wbBgSelect" title="Board Background" class="bg-stone-100 border border-stone-200 rounded-full px-3 py-1.5 text-xs font-bold text-stone-700 focus:outline-none cursor-pointer">
+                <option value="white">Clean White</option>
+                <option value="grid">Grid Paper</option>
+                <option value="ruled">Ruled Lines</option>
+                <option value="chalkboard">Chalkboard</option>
+              </select>
+
+              <!-- Color Swatches -->
+              <div class="flex items-center gap-1.5 bg-stone-100 px-2.5 py-1 rounded-full border border-stone-200">
+                <button type="button" data-wb-color="#1C1917" title="Charcoal / Black" class="wb-color-btn w-4 h-4 sm:w-5 sm:h-5 rounded-full bg-stone-900 ring-2 ring-offset-1 ring-stone-800 transition"></button>
+                <button type="button" data-wb-color="#EF4444" title="Red" class="wb-color-btn w-4 h-4 sm:w-5 sm:h-5 rounded-full bg-red-500 transition"></button>
+                <button type="button" data-wb-color="#2563EB" title="Blue" class="wb-color-btn w-4 h-4 sm:w-5 sm:h-5 rounded-full bg-blue-600 transition"></button>
+                <button type="button" data-wb-color="#059669" title="Green" class="wb-color-btn w-4 h-4 sm:w-5 sm:h-5 rounded-full bg-emerald-600 transition"></button>
+                <button type="button" data-wb-color="#FACC15" title="Yellow" class="wb-color-btn w-4 h-4 sm:w-5 sm:h-5 rounded-full bg-yellow-400 transition"></button>
+                <button type="button" data-wb-color="#FFFFFF" title="White Chalk" class="wb-color-btn w-4 h-4 sm:w-5 sm:h-5 rounded-full bg-white border border-stone-300 transition"></button>
+              </div>
+
+              <!-- Thickness -->
+              <label for="wbSizeSlider" class="flex items-center gap-1.5 bg-stone-100 border border-stone-200 px-2.5 py-1 rounded-full text-xs font-bold text-stone-700" title="Stroke Size">
+                <input type="range" id="wbSizeSlider" min="2" max="20" step="1" value="5" class="w-14 sm:w-20 accent-emerald-700 cursor-pointer" />
+                <span id="wbSizeValue" class="font-mono text-[11px] text-resort-emerald w-6 text-right">5px</span>
+              </label>
+
+              <button type="button" id="btnWbUndo" title="Undo Stroke" class="btn-pill px-2.5 py-1.5 rounded-full bg-stone-100 hover:bg-stone-200 text-stone-700 text-xs font-bold flex items-center gap-1 transition">
+                <i class="fa-solid fa-rotate-left"></i>
+              </button>
+              <button type="button" id="btnWbDownload" title="Save Whiteboard as PNG" class="btn-pill px-2.5 py-1.5 rounded-full bg-emerald-50 hover:bg-emerald-100 text-resort-emerald border border-emerald-200 text-xs font-bold flex items-center gap-1 transition">
+                <i class="fa-solid fa-download"></i>
+              </button>
+              <button type="button" id="btnWbClear" title="Clear Whiteboard" class="btn-pill px-2.5 py-1.5 rounded-full bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 text-xs font-bold flex items-center gap-1 transition">
+                <i class="fa-solid fa-trash-can"></i> <span class="hidden md:inline">Clear</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- TEACHER SLIDE ZOOM VIEWPORT -->
+          <div id="teacherZoomViewport" class="zoom-viewport flex-1 relative flex items-center justify-center p-2 sm:p-4">
+            <div id="teacherZoomCanvas" class="zoom-canvas relative flex items-center justify-center w-full h-full">
+              <div id="teacherSlideStageBox" class="relative w-full max-w-5xl aspect-video max-h-full flex items-center justify-center overflow-hidden rounded-xl">
+                <div id="teacherSlideContainer" class="flex items-center justify-center w-full h-full"></div>
+                <canvas id="teacherAnnotationCanvas" class="absolute inset-0 w-full h-full pointer-events-none z-20"></canvas>
+              </div>
+            </div>
+
+            <div class="absolute bottom-3 right-3 z-30 flex items-center gap-1 bg-stone-900/60 hover:bg-stone-900/90 backdrop-blur-md border border-white/15 px-1.5 py-1 rounded-full shadow-lg transition-all duration-300">
+              <button id="btnTeacherZoomOut" title="Zoom Out" class="w-7 h-7 rounded-full text-white/80 hover:text-white hover:bg-white/15 flex items-center justify-center text-xs transition">
+                <i class="fa-solid fa-magnifying-glass-minus"></i>
+              </button>
+              <button id="btnTeacherZoomReset" title="Reset Zoom 100%" class="overflow-hidden max-w-0 opacity-0 px-0 text-[11px] font-mono font-bold text-white/90 hover:text-white transition-all duration-300 whitespace-nowrap">
+                <span id="teacherZoomLabel">100%</span>
+              </button>
+              <button id="btnTeacherZoomIn" title="Zoom In" class="w-7 h-7 rounded-full text-white/80 hover:text-white hover:bg-white/15 flex items-center justify-center text-xs transition">
+                <i class="fa-solid fa-magnifying-glass-plus"></i>
+              </button>
+            </div>
+          </div>
+
+          <!-- TEACHER WHITEBOARD CANVAS STAGE -->
+          <div id="teacherWhiteboardViewport" class="hidden flex-1 relative p-2 sm:p-4 flex items-center justify-center">
+            <div id="teacherWbSurface" class="wb-bg-white relative w-full max-w-5xl aspect-video max-h-full rounded-xl shadow-xl overflow-hidden border border-stone-700/40">
+              <canvas id="teacherWhiteboardCanvas" class="w-full h-full block touch-none cursor-crosshair"></canvas>
+            </div>
+          </div>
+
+          <!-- Teacher Navigation Controls (Slides mode) -->
+          <div id="teacherSlideNavBar" class="bg-stone-800/90 hover:bg-stone-800 backdrop-blur px-4 py-3 flex flex-wrap items-center justify-between gap-2 border-t border-stone-700 transition-colors z-20">
+            <button id="btnPrevSlide" class="btn-pill px-4 py-2 bg-stone-700 hover:bg-stone-600 disabled:opacity-40 text-white rounded-full text-xs sm:text-sm font-bold flex items-center gap-2 transition">
+              <i class="fa-solid fa-chevron-left"></i> Previous
+            </button>
+            <span id="teacherSlideCaption" class="text-stone-300 text-xs sm:text-sm font-semibold truncate max-w-[180px] sm:max-w-md">
+              Welcome Slide
+            </span>
+            <button id="btnNextSlide" class="btn-pill px-4 py-2 bg-resort-emerald hover:bg-emerald-700 disabled:opacity-40 text-white rounded-full text-xs sm:text-sm font-bold flex items-center gap-2 transition">
+              Next <i class="fa-solid fa-chevron-right"></i>
+            </button>
+          </div>
+
+          <!-- Teacher Whiteboard Footer Bar -->
+          <div id="teacherWbFooterBar" class="hidden bg-stone-800 px-4 py-2.5 flex items-center justify-between gap-2 border-t border-stone-700 z-20">
+            <span class="text-xs text-emerald-300 font-semibold flex items-center gap-2">
+              <i class="fa-solid fa-chalkboard"></i> Live Whiteboard active — synced with students in real time
+            </span>
+            <button id="btnBackToSlidesFromFooter" type="button" class="btn-pill px-3.5 py-1.5 rounded-full bg-stone-700 hover:bg-stone-600 text-white text-xs font-bold flex items-center gap-1.5">
+              <i class="fa-solid fa-file-powerpoint"></i> Back to Slides
+            </button>
+          </div>
+        </div>
+
+        <!-- Sidebar: Waiting Room & Student Alerts -->
+        <div class="bg-white rounded-3xl border border-stone-200 p-4 flex flex-col justify-between shadow-2xs gap-4">
+          <div class="space-y-5">
+            <div>
+              <div class="flex items-center justify-between border-b border-stone-100 pb-2.5 mb-2.5">
+                <h3 class="font-bold text-sm text-resort-charcoal flex items-center gap-2">
+                  <i class="fa-solid fa-user-clock text-resort-emerald"></i> Waiting Room
+                  <span id="pendingCountBadge" class="hidden px-1.5 py-0.5 bg-resort-emerald text-white text-[10px] font-bold rounded-full">0</span>
+                </h3>
+                <button id="btnAcceptAll" class="hidden text-xs font-bold text-resort-emerald hover:underline">Accept All</button>
+              </div>
+              <div id="joinRequestList" class="space-y-2 max-h-48 overflow-y-auto text-sm">
+                <p class="text-xs text-stone-400 italic text-center py-4">No students waiting to join.</p>
+              </div>
+            </div>
+
+            <div>
+              <div class="flex items-center justify-between border-b border-stone-100 pb-2.5 mb-2.5">
+                <h3 class="font-bold text-sm text-resort-charcoal flex items-center gap-2">
+                  <i class="fa-solid fa-hand text-amber-500"></i> Hand Raises
+                </h3>
+                <button id="btnClearHands" class="text-xs text-stone-400 hover:text-stone-600">Clear</button>
+              </div>
+              <div id="handRaiseList" class="space-y-2 max-h-48 overflow-y-auto text-sm">
+                <p class="text-xs text-stone-400 italic text-center py-4">No students have raised their hands yet.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="pt-3 border-t border-stone-100 bg-emerald-50/70 p-3 rounded-2xl">
+            <p class="text-[11px] text-resort-emerald leading-relaxed">
+              <strong>Tip:</strong> Switch between <strong>Slides</strong> and <strong>Whiteboard</strong> anytime; students automatically follow your active view.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. STUDENT VIEW (LOCKED VIEWER) -->
+    <section id="studentView" class="hidden flex-col gap-4">
+      <div class="bg-white px-4 py-3 rounded-3xl border border-stone-200 shadow-2xs flex flex-wrap items-center justify-between gap-2">
+        <div class="flex items-center gap-2">
+          <span id="studentViewModeBadge" class="px-3 py-1 bg-emerald-50 border border-emerald-200 text-resort-emerald rounded-full text-xs font-bold">STUDENT SCREEN</span>
+          <span id="studentSlideCounterWrap" class="text-xs sm:text-sm text-stone-600">Slide <strong id="studentSlideNum">1</strong> / <strong id="studentTotalSlides">1</strong></span>
+        </div>
+
+        <div class="flex items-center gap-2">
+          <button id="btnStudentFullscreen" class="btn-pill px-3.5 py-2 bg-resort-charcoal hover:bg-stone-800 text-white text-xs font-bold rounded-full shadow-2xs transition flex items-center gap-1.5" title="Expand Full Screen">
+            <i class="fa-solid fa-expand"></i> <span>Full Screen</span>
+          </button>
+          <button id="btnRaiseHand" class="btn-pill px-4 py-2 bg-amber-500 hover:bg-amber-600 active:scale-95 text-white text-xs font-bold rounded-full shadow-2xs transition flex items-center gap-2">
+            <i class="fa-solid fa-hand"></i> <span>Raise Hand</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Student Screen -->
+      <div id="studentStage" class="bg-stone-900 rounded-3xl overflow-hidden flex flex-col justify-between shadow-lg relative min-h-[400px] sm:min-h-[520px]">
+        <div id="studentFsFloatingBar" class="hidden absolute top-4 right-4 z-50 items-center gap-2.5">
+          <button id="btnFloatingRaiseHand" title="Raise Hand to Ask a Question" aria-label="Raise Hand"
+            class="group w-11 h-11 rounded-full bg-amber-500/80 hover:bg-amber-500 active:scale-90 backdrop-blur-md text-white border border-amber-300/40 shadow-lg transition-all duration-300 flex items-center justify-center text-base">
+            <i class="fa-solid fa-hand text-white"></i>
+          </button>
+
+          <button id="btnExitStudentFs" title="Exit Full Screen" aria-label="Exit Full Screen"
+            class="w-11 h-11 rounded-full bg-stone-900/70 hover:bg-stone-900 active:scale-90 backdrop-blur-md text-white border border-white/20 shadow-lg transition-all duration-300 flex items-center justify-center text-base">
+            <i class="fa-solid fa-compress"></i>
+          </button>
+        </div>
+
+        <!-- Student Slide Zoom Viewport -->
+        <div id="studentZoomViewport" class="zoom-viewport flex-1 relative flex items-center justify-center p-2 sm:p-4">
+          <div id="studentZoomCanvas" class="zoom-canvas relative flex items-center justify-center w-full h-full">
+            <div id="studentSlideStageBox" class="relative w-full max-w-5xl aspect-video max-h-full flex items-center justify-center overflow-hidden rounded-xl">
+              <div id="studentSlideContainer" class="flex items-center justify-center w-full h-full"></div>
+              <canvas id="studentAnnotationCanvas" class="absolute inset-0 w-full h-full pointer-events-none z-20"></canvas>
+            </div>
+          </div>
+
+          <div class="absolute bottom-3 right-3 z-30 flex items-center gap-1 bg-stone-900/60 hover:bg-stone-900/90 backdrop-blur-md border border-white/15 px-1.5 py-1 rounded-full shadow-lg transition-all duration-300">
+            <button id="btnStudentZoomOut" title="Zoom Out" class="w-8 h-8 rounded-full text-white/80 hover:text-white hover:bg-white/15 flex items-center justify-center text-xs transition">
+              <i class="fa-solid fa-magnifying-glass-minus"></i>
+            </button>
+            <button id="btnStudentZoomReset" title="Reset Zoom 100%" class="overflow-hidden max-w-0 opacity-0 px-0 text-[11px] font-mono font-bold text-white/90 hover:text-white transition-all duration-300 whitespace-nowrap">
+              <span id="studentZoomLabel">100%</span>
+            </button>
+            <button id="btnStudentZoomIn" title="Zoom In" class="w-8 h-8 rounded-full text-white/80 hover:text-white hover:bg-white/15 flex items-center justify-center text-xs transition">
+              <i class="fa-solid fa-magnifying-glass-plus"></i>
+            </button>
+          </div>
+        </div>
+
+        <!-- Student Live Whiteboard View -->
+        <div id="studentWhiteboardViewport" class="hidden flex-1 relative p-2 sm:p-4 flex items-center justify-center">
+          <div id="studentWbSurface" class="wb-bg-white relative w-full max-w-5xl aspect-video max-h-full rounded-xl shadow-xl overflow-hidden border border-stone-700/40">
+            <canvas id="studentWhiteboardCanvas" class="w-full h-full block"></canvas>
+          </div>
+        </div>
+
+        <div id="studentBottomHint" class="bg-stone-800 px-4 py-2.5 text-center border-t border-stone-700 z-20">
+          <p id="studentHintText" class="text-xs text-stone-300 flex items-center justify-center gap-2">
+            <i class="fa-solid fa-lock text-emerald-400"></i>
+            <span>Screen synced to teacher's presentation • Use +/- icons or pinch to zoom</span>
+          </p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- LIVE CLASS FIREBASE & PRESENTATION + WHITEBOARD SCRIPT -->
+  <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
     import { getAuth, signInAnonymously } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
     import { getDatabase, ref, set, get, update, onValue, push, remove, onChildAdded } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-database.js";
@@ -577,11 +648,11 @@
 
     function escapeHtml(str) {
       return String(str ?? "")
-        .replace(/&/g, "&")
-        .replace(/</g, "<")
-        .replace(/>/g, ">")
-        .replace(/"/g, """)
-        .replace(/'/g, "'");
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
     }
 
     const defaultSlides = [
@@ -589,13 +660,13 @@
         title: "Welcome to Class!",
         type: "text",
         heading: "Kaura Learning Centre",
-        body: "The live presentation session has started. The teacher can upload PDF, Image, or HTML slides using the button above."
+        body: "The live presentation session has started. The teacher can upload PDF, Image, or HTML slides, or switch to the live Whiteboard at any time."
       },
       {
         title: "How to Follow Along",
         type: "text",
         heading: "Watch Your Screen",
-        body: "Slides on your device will change automatically as the teacher presents. Use the +/- icons or pinch the screen to zoom in."
+        body: "Slides and whiteboard drawings on your device update automatically as the teacher presents. Use the +/- icons or pinch to zoom on slides."
       }
     ];
 
@@ -606,8 +677,27 @@
     let studentRequestId = "";
     let isTeacherMode = false;
     let isTeacherFullscreen = false;
+    let isStudentFullscreen = false;
+    let isCancelingJoin = false;
     let activeHandsList = [];
     let pendingRequestsList = [];
+    let activeViewMode = "slides"; // "slides" | "whiteboard"
+    let activeUnsubscribers = [];
+
+    function registerUnsubscriber(unsub) {
+      if (typeof unsub === "function") {
+        activeUnsubscribers.push(unsub);
+      }
+    }
+
+    function clearAllFirebaseListeners() {
+      while (activeUnsubscribers.length > 0) {
+        const unsub = activeUnsubscribers.pop();
+        try {
+          unsub();
+        } catch (_) {}
+      }
+    }
 
     // ================= ZOOM & PAN CONTROLLER =================
     function createZoomController({ viewportEl, canvasEl, labelEl, btnIn, btnOut, btnReset }) {
@@ -760,7 +850,6 @@
       return code;
     }
 
-    // Silent toast notification for teacher (Hand Raise or Join Request)
     function showTeacherToast({ title, name, subtitle, type = "hand" }) {
       const container = document.getElementById("teacherToastContainer");
       const toast = document.createElement("div");
@@ -788,7 +877,6 @@
       }, 6000);
     }
 
-    // Updates persistent fullscreen banners for Join Requests & Hand Raises
     function updateFullscreenBanners() {
       const handReminderEl = document.getElementById("teacherFsHandReminder");
       const handTextEl = document.getElementById("teacherFsReminderText");
@@ -822,12 +910,12 @@
     }
 
     function compressImage(file, maxWidth = 1280, quality = 0.72) {
-      return new Promise((resolve) => {
+      return new Promise((resolve, reject) => {
         const reader = new FileReader();
-        reader.readAsDataURL(file);
+        reader.onerror = () => reject(new Error("Failed to read image file."));
         reader.onload = (event) => {
           const img = new Image();
-          img.src = event.target.result;
+          img.onerror = () => reject(new Error("Invalid or corrupted image file."));
           img.onload = () => {
             const canvas = document.createElement("canvas");
             let width = img.width;
@@ -842,7 +930,9 @@
             ctx.drawImage(img, 0, 0, width, height);
             resolve(canvas.toDataURL("image/jpeg", quality));
           };
+          img.src = event.target.result;
         };
+        reader.readAsDataURL(file);
       });
     }
 
@@ -893,7 +983,6 @@
       const parser = new DOMParser();
       const doc = parser.parseFromString(rawHtml, "text/html");
 
-      // Check if the HTML presentation has explicit multi-slide sections (.slide, section[data-slide], .reveal .slides > section)
       let slideNodes = Array.from(doc.querySelectorAll(".reveal .slides > section, .slides > section, .slide[data-slide], section.slide, .presentation-slide"));
       if (slideNodes.length <= 1) {
         const directSections = Array.from(doc.querySelectorAll("body > section, main > section"));
@@ -905,7 +994,8 @@
       if (slideNodes.length > 1) {
         const headStyles = Array.from(doc.querySelectorAll("style, link[rel='stylesheet']"))
           .map((el) => el.outerHTML)
-          .join("\n");
+          .join("
+");
         const bodyClass = escapeHtml(doc.body?.className || "");
         const bodyStyle = escapeHtml(doc.body?.getAttribute("style") || "");
 
@@ -1005,7 +1095,8 @@ ${clone.outerHTML}
       } else if (slide.type === "html") {
         const iframe = document.createElement("iframe");
         iframe.title = slide.title || "HTML Presentation Slide";
-        iframe.setAttribute("sandbox", "allow-scripts allow-same-origin");
+        // Sandboxed without allow-same-origin so untrusted HTML slides cannot access parent DOM/session
+        iframe.setAttribute("sandbox", "allow-scripts");
         iframe.className = "slide-html-frame relative z-10 w-full h-full rounded-xl shadow-lg bg-white border-0 transition-all duration-200";
         iframe.srcdoc = slide.html || "";
         container.innerHTML = "";
@@ -1030,7 +1121,102 @@ ${clone.outerHTML}
       }
     }
 
+    // ================= VIEW MODE SWITCHING (SLIDES VS WHITEBOARD) =================
+    function applyTeacherViewMode(mode) {
+      activeViewMode = mode === "whiteboard" ? "whiteboard" : "slides";
+      const isWb = activeViewMode === "whiteboard";
+
+      const btnSlides = document.getElementById("btnModeSlides");
+      const btnWb = document.getElementById("btnModeWhiteboard");
+      btnSlides.className = !isWb
+        ? "btn-pill px-3 py-1 rounded-full text-xs font-bold bg-resort-emerald text-white flex items-center gap-1.5 shadow-2xs"
+        : "btn-pill px-3 py-1 rounded-full text-xs font-bold text-stone-700 hover:bg-stone-200 flex items-center gap-1.5";
+      btnWb.className = isWb
+        ? "btn-pill px-3 py-1 rounded-full text-xs font-bold bg-resort-emerald text-white flex items-center gap-1.5 shadow-2xs"
+        : "btn-pill px-3 py-1 rounded-full text-xs font-bold text-stone-700 hover:bg-stone-200 flex items-center gap-1.5";
+
+      document.getElementById("teacherSlideCounterWrap").classList.toggle("hidden", isWb);
+      document.getElementById("teacherSlideUploadGroup").classList.toggle("hidden", isWb);
+      document.getElementById("teacherGdriveGroup").classList.toggle("hidden", isWb);
+
+      document.getElementById("teacherAnnotateBar").classList.toggle("hidden", isWb);
+      document.getElementById("teacherZoomViewport").classList.toggle("hidden", isWb);
+      document.getElementById("teacherSlideNavBar").classList.toggle("hidden", isWb);
+
+      document.getElementById("teacherWhiteboardBar").classList.toggle("hidden", !isWb);
+      document.getElementById("teacherWhiteboardViewport").classList.toggle("hidden", !isWb);
+      document.getElementById("teacherWbFooterBar").classList.toggle("hidden", !isWb);
+
+      if (isWb) {
+        requestAnimationFrame(() => redrawTeacherWhiteboard());
+      } else {
+        requestAnimationFrame(() => redrawTeacherAnnotations());
+      }
+    }
+
+    function applyStudentViewMode(mode) {
+      const isWb = mode === "whiteboard";
+      const badge = document.getElementById("studentViewModeBadge");
+      const counterWrap = document.getElementById("studentSlideCounterWrap");
+      const zoomViewport = document.getElementById("studentZoomViewport");
+      const wbViewport = document.getElementById("studentWhiteboardViewport");
+      const hintText = document.getElementById("studentHintText");
+
+      if (isWb) {
+        badge.textContent = "LIVE WHITEBOARD";
+        badge.className = "px-3 py-1 bg-amber-100 border border-amber-300 text-amber-950 rounded-full text-xs font-extrabold";
+        counterWrap.classList.add("hidden");
+        zoomViewport.classList.add("hidden");
+        wbViewport.classList.remove("hidden");
+        hintText.innerHTML = `<i class="fa-solid fa-chalkboard text-amber-400"></i><span>Live whiteboard synced to teacher's board</span>`;
+        requestAnimationFrame(() => renderWhiteboardOnCanvas(studentWbCanvas, wbStrokesList));
+      } else {
+        badge.textContent = "STUDENT SCREEN";
+        badge.className = "px-3 py-1 bg-emerald-50 border border-emerald-200 text-resort-emerald rounded-full text-xs font-bold";
+        counterWrap.classList.remove("hidden");
+        zoomViewport.classList.remove("hidden");
+        wbViewport.classList.add("hidden");
+        hintText.innerHTML = `<i class="fa-solid fa-lock text-emerald-400"></i><span>Screen synced to teacher's presentation • Use +/- icons or pinch to zoom</span>`;
+      }
+    }
+
+    async function setRoomViewMode(mode) {
+      applyTeacherViewMode(mode);
+      if (isTeacherMode && currentRoom) {
+        try {
+          await update(ref(db, `rooms/${currentRoom}`), { viewMode: activeViewMode });
+        } catch (err) {
+          console.warn("Failed to sync view mode:", err);
+        }
+      }
+    }
+
+    document.getElementById("btnModeSlides").addEventListener("click", () => setRoomViewMode("slides"));
+    document.getElementById("btnModeWhiteboard").addEventListener("click", () => setRoomViewMode("whiteboard"));
+    document.getElementById("btnBackToSlidesFromFooter").addEventListener("click", () => setRoomViewMode("slides"));
+
     // ================= UNIVERSAL FULLSCREEN LOGIC =================
+    function syncTeacherFsExitButtons() {
+      const showExit = isTeacherFullscreen;
+      document.getElementById("btnExitTeacherFs").classList.toggle("hidden", !showExit);
+      document.getElementById("btnExitTeacherFsWb").classList.toggle("hidden", !showExit);
+    }
+
+    function syncStudentFsUI(active) {
+      isStudentFullscreen = active;
+      const studentFsFloatingBar = document.getElementById("studentFsFloatingBar");
+      const studentBottomHint = document.getElementById("studentBottomHint");
+      if (active) {
+        studentFsFloatingBar.classList.remove("hidden");
+        studentFsFloatingBar.classList.add("flex");
+        studentBottomHint.classList.add("hidden");
+      } else {
+        studentFsFloatingBar.classList.add("hidden");
+        studentFsFloatingBar.classList.remove("flex");
+        studentBottomHint.classList.remove("hidden");
+      }
+    }
+
     function enterFullscreen(stageEl, onEnterCallback) {
       stageEl.classList.add("is-fullscreen");
       if (onEnterCallback) onEnterCallback(true);
@@ -1055,42 +1241,61 @@ ${clone.outerHTML}
       }
     }
 
-    document.addEventListener("fullscreenchange", () => {
-      if (!document.fullscreenElement) {
-        isTeacherFullscreen = false;
-        document.getElementById("teacherStage").classList.remove("is-fullscreen");
-        document.getElementById("btnExitTeacherFs").classList.add("hidden");
-        updateFullscreenBanners();
-
-        document.getElementById("studentStage").classList.remove("is-fullscreen");
-        document.getElementById("studentFsFloatingBar").classList.add("hidden");
-        document.getElementById("studentFsFloatingBar").classList.remove("flex");
-        document.getElementById("studentBottomHint").classList.remove("hidden");
+    const handleNativeFullscreenChange = () => {
+      const fsEl = document.fullscreenElement || document.webkitFullscreenElement;
+      if (!fsEl) {
+        if (isTeacherFullscreen) {
+          isTeacherFullscreen = false;
+          document.getElementById("teacherStage").classList.remove("is-fullscreen");
+          syncTeacherFsExitButtons();
+          updateFullscreenBanners();
+          requestAnimationFrame(() => {
+            redrawTeacherAnnotations();
+            redrawTeacherWhiteboard();
+          });
+        }
+        if (isStudentFullscreen) {
+          document.getElementById("studentStage").classList.remove("is-fullscreen");
+          syncStudentFsUI(false);
+          requestAnimationFrame(() => renderWhiteboardOnCanvas(studentWbCanvas, wbStrokesList));
+        }
       }
-    });
+    };
 
-    // ================= TEACHER MODE =================
+    document.addEventListener("fullscreenchange", handleNativeFullscreenChange);
+    document.addEventListener("webkitfullscreenchange", handleNativeFullscreenChange);
+
+    // ================= TEACHER FULLSCREEN =================
     const teacherStage = document.getElementById("teacherStage");
-    const btnExitTeacherFs = document.getElementById("btnExitTeacherFs");
 
     document.getElementById("btnTeacherFullscreen").addEventListener("click", () => {
       enterFullscreen(teacherStage, () => {
         isTeacherFullscreen = true;
-        btnExitTeacherFs.classList.remove("hidden");
+        syncTeacherFsExitButtons();
         updateFullscreenBanners();
-        requestAnimationFrame(() => redrawTeacherAnnotations());
+        requestAnimationFrame(() => {
+          redrawTeacherAnnotations();
+          redrawTeacherWhiteboard();
+        });
       });
     });
 
-    btnExitTeacherFs.addEventListener("click", () => {
+    const handleExitTeacherFs = () => {
       exitFullscreen(teacherStage, () => {
         isTeacherFullscreen = false;
-        btnExitTeacherFs.classList.add("hidden");
+        syncTeacherFsExitButtons();
         updateFullscreenBanners();
-        requestAnimationFrame(() => redrawTeacherAnnotations());
+        requestAnimationFrame(() => {
+          redrawTeacherAnnotations();
+          redrawTeacherWhiteboard();
+        });
       });
-    });
+    };
 
+    document.getElementById("btnExitTeacherFs").addEventListener("click", handleExitTeacherFs);
+    document.getElementById("btnExitTeacherFsWb").addEventListener("click", handleExitTeacherFs);
+
+    // Daily Teacher PIN in DDMMYY format
     function getTodayTeacherPin() {
       const now = new Date();
       const dd = String(now.getDate()).padStart(2, "0");
@@ -1099,11 +1304,11 @@ ${clone.outerHTML}
       return `${dd}${mm}${yy}`;
     }
 
-    // ================= LIVE ANNOTATION & HIGHLIGHTER ENGINE =================
-    let annoTool = "cursor"; // cursor | pen | highlighter | eraser
+    // ================= LIVE SLIDE ANNOTATION ENGINE =================
+    let annoTool = "cursor";
     let annoColor = "#EF4444";
     let annoSize = 6;
-    let slideAnnotationsMap = {}; // { [slideIdx]: Array<StrokeAction> }
+    let slideAnnotationsMap = {};
     let isDrawingAnno = false;
     let activeStroke = null;
     let annoSyncTimer = null;
@@ -1111,7 +1316,7 @@ ${clone.outerHTML}
     const teacherAnnoCanvas = document.getElementById("teacherAnnotationCanvas");
     const studentAnnoCanvas = document.getElementById("studentAnnotationCanvas");
 
-    function syncAnnotationCanvasResolution(canvasEl) {
+    function syncCanvasResolution(canvasEl) {
       if (!canvasEl) return;
       const rect = canvasEl.getBoundingClientRect();
       const dpr = window.devicePixelRatio || 1;
@@ -1125,7 +1330,7 @@ ${clone.outerHTML}
 
     function renderAnnotationsOnCanvas(canvasEl, actions = []) {
       if (!canvasEl) return;
-      syncAnnotationCanvasResolution(canvasEl);
+      syncCanvasResolution(canvasEl);
       const ctx = canvasEl.getContext("2d");
       if (!ctx) return;
       const w = canvasEl.width;
@@ -1164,9 +1369,10 @@ ${clone.outerHTML}
 
     function syncSlideAnnotationsToFirebase(immediate = false) {
       if (!isTeacherMode || !currentRoom) return;
+      const targetSlide = currentSlideIndex;
+      const snapshotList = JSON.parse(JSON.stringify(slideAnnotationsMap[targetSlide] || []));
       const pushData = () => {
-        const list = slideAnnotationsMap[currentSlideIndex] || [];
-        set(ref(db, `rooms/${currentRoom}/annotations/${currentSlideIndex}`), list).catch((err) => {
+        set(ref(db, `rooms/${currentRoom}/annotations/${targetSlide}`), snapshotList).catch((err) => {
           console.warn("Annotation sync error:", err);
         });
       };
@@ -1330,22 +1536,294 @@ ${clone.outerHTML}
       teacherAnnoCanvas.addEventListener("pointercancel", finishAnnoStroke);
     }
 
-    const handleAnnotationCanvasResize = () => {
-      if (isTeacherMode) redrawTeacherAnnotations();
+    // ================= INTERACTIVE WHITEBOARD ENGINE =================
+    let wbTool = "pen";
+    let wbColor = "#1C1917";
+    let wbSize = 5;
+    let wbBg = "white";
+    let wbStrokesList = [];
+    let isDrawingWb = false;
+    let activeWbStroke = null;
+    let wbSyncTimer = null;
+
+    const teacherWbCanvas = document.getElementById("teacherWhiteboardCanvas");
+    const studentWbCanvas = document.getElementById("studentWhiteboardCanvas");
+    const teacherWbSurface = document.getElementById("teacherWbSurface");
+    const studentWbSurface = document.getElementById("studentWbSurface");
+
+    function applyWbBackgroundClass(surfaceEl, bgTheme) {
+      if (!surfaceEl) return;
+      surfaceEl.classList.remove("wb-bg-white", "wb-bg-grid", "wb-bg-ruled", "wb-bg-chalkboard");
+      const cls = {
+        grid: "wb-bg-grid",
+        ruled: "wb-bg-ruled",
+        chalkboard: "wb-bg-chalkboard",
+        white: "wb-bg-white"
+      }[bgTheme] || "wb-bg-white";
+      surfaceEl.classList.add(cls);
+    }
+
+    function renderWhiteboardOnCanvas(canvasEl, strokes = []) {
+      if (!canvasEl) return;
+      syncCanvasResolution(canvasEl);
+      const ctx = canvasEl.getContext("2d");
+      if (!ctx) return;
+      const w = canvasEl.width;
+      const h = canvasEl.height;
+      ctx.clearRect(0, 0, w, h);
+
+      (strokes || []).forEach((st) => {
+        if (!st || !Array.isArray(st.points) || st.points.length === 0) return;
+        ctx.save();
+        const kind = st.kind || "pen";
+        const isHighlight = kind === "highlighter";
+        ctx.globalAlpha = isHighlight ? 0.35 : 0.96;
+        ctx.strokeStyle = st.color || "#1C1917";
+        ctx.lineWidth = Math.max(2, (st.size || 5) * (isHighlight ? 3.2 : 1) * (w / 960));
+        ctx.lineCap = "round";
+        ctx.lineJoin = "round";
+
+        const p0 = st.points[0];
+        const pLast = st.points[st.points.length - 1];
+
+        if (kind === "line") {
+          ctx.beginPath();
+          ctx.moveTo(p0.x * w, p0.y * h);
+          ctx.lineTo(pLast.x * w, pLast.y * h);
+          ctx.stroke();
+        } else if (kind === "rect") {
+          const x = Math.min(p0.x, pLast.x) * w;
+          const y = Math.min(p0.y, pLast.y) * h;
+          const rw = Math.abs(pLast.x - p0.x) * w;
+          const rh = Math.abs(pLast.y - p0.y) * h;
+          ctx.strokeRect(x, y, rw, rh);
+        } else {
+          ctx.beginPath();
+          ctx.moveTo(p0.x * w, p0.y * h);
+          if (st.points.length === 1) {
+            ctx.lineTo(p0.x * w + 0.1, p0.y * h + 0.1);
+          } else {
+            for (let i = 1; i < st.points.length; i++) {
+              ctx.lineTo(st.points[i].x * w, st.points[i].y * h);
+            }
+          }
+          ctx.stroke();
+        }
+        ctx.restore();
+      });
+    }
+
+    function redrawTeacherWhiteboard() {
+      applyWbBackgroundClass(teacherWbSurface, wbBg);
+      renderWhiteboardOnCanvas(teacherWbCanvas, wbStrokesList);
+    }
+
+    function syncWhiteboardToFirebase(immediate = false) {
+      if (!isTeacherMode || !currentRoom) return;
+      const bgSnapshot = wbBg;
+      const strokesSnapshot = JSON.parse(JSON.stringify(wbStrokesList));
+      const pushWb = () => {
+        set(ref(db, `rooms/${currentRoom}/whiteboard`), {
+          bg: bgSnapshot,
+          strokes: strokesSnapshot
+        }).catch((err) => console.warn("Whiteboard sync error:", err));
+      };
+      if (immediate) {
+        clearTimeout(wbSyncTimer);
+        pushWb();
+      } else {
+        clearTimeout(wbSyncTimer);
+        wbSyncTimer = setTimeout(pushWb, 120);
+      }
+    }
+
+    function setWbTool(tool) {
+      wbTool = tool;
+      document.querySelectorAll(".wb-tool-btn").forEach((btn) => {
+        const active = btn.dataset.wbTool === tool;
+        btn.className = active
+          ? "wb-tool-btn btn-pill px-2.5 py-1.5 rounded-full text-xs font-bold bg-resort-emerald text-white flex items-center gap-1.5 transition shadow-2xs"
+          : "wb-tool-btn btn-pill px-2.5 py-1.5 rounded-full text-xs font-bold bg-stone-100 text-stone-700 hover:bg-stone-200 flex items-center gap-1.5 transition";
+      });
+      if (teacherWbCanvas) {
+        teacherWbCanvas.style.cursor = tool === "eraser" ? "cell" : "crosshair";
+      }
+    }
+
+    function setWbColor(color) {
+      wbColor = color;
+      document.querySelectorAll(".wb-color-btn").forEach((btn) => {
+        if (btn.dataset.wbColor === color) {
+          btn.classList.add("ring-2", "ring-offset-1", "ring-stone-800", "scale-110");
+        } else {
+          btn.classList.remove("ring-2", "ring-offset-1", "ring-stone-800", "scale-110");
+        }
+      });
+    }
+
+    document.querySelectorAll(".wb-tool-btn").forEach((btn) => {
+      btn.addEventListener("click", () => setWbTool(btn.dataset.wbTool));
+    });
+
+    document.querySelectorAll(".wb-color-btn").forEach((btn) => {
+      btn.addEventListener("click", () => setWbColor(btn.dataset.wbColor));
+    });
+
+    document.getElementById("wbBgSelect").addEventListener("change", (e) => {
+      wbBg = e.target.value;
+      if (wbBg === "chalkboard" && wbColor === "#1C1917") {
+        setWbColor("#FFFFFF");
+      } else if (wbBg !== "chalkboard" && wbColor === "#FFFFFF") {
+        setWbColor("#1C1917");
+      }
+      redrawTeacherWhiteboard();
+      syncWhiteboardToFirebase(true);
+    });
+
+    const wbSizeSliderEl = document.getElementById("wbSizeSlider");
+    const wbSizeValueEl = document.getElementById("wbSizeValue");
+    wbSizeSliderEl.addEventListener("input", (e) => {
+      wbSize = parseInt(e.target.value, 10) || 5;
+      wbSizeValueEl.textContent = `${wbSize}px`;
+    });
+
+    document.getElementById("btnWbUndo").addEventListener("click", () => {
+      if (!wbStrokesList.length) return;
+      wbStrokesList.pop();
+      redrawTeacherWhiteboard();
+      syncWhiteboardToFirebase(true);
+    });
+
+    document.getElementById("btnWbClear").addEventListener("click", () => {
+      wbStrokesList = [];
+      redrawTeacherWhiteboard();
+      syncWhiteboardToFirebase(true);
+    });
+
+    document.getElementById("btnWbDownload").addEventListener("click", () => {
+      if (!teacherWbCanvas) return;
+      const exportCanvas = document.createElement("canvas");
+      exportCanvas.width = teacherWbCanvas.width;
+      exportCanvas.height = teacherWbCanvas.height;
+      const ectx = exportCanvas.getContext("2d");
+      const bgColors = {
+        white: "#FFFFFF",
+        grid: "#FFFFFF",
+        ruled: "#FFFDF7",
+        chalkboard: "#142B22"
+      };
+      ectx.fillStyle = bgColors[wbBg] || "#FFFFFF";
+      ectx.fillRect(0, 0, exportCanvas.width, exportCanvas.height);
+      ectx.drawImage(teacherWbCanvas, 0, 0);
+
+      const link = document.createElement("a");
+      link.download = `whiteboard-${currentRoom || "class"}-${Date.now()}.png`;
+      link.href = exportCanvas.toDataURL("image/png");
+      link.click();
+    });
+
+    function eraseWbStrokeAt(pt) {
+      if (!wbStrokesList.length) return false;
+      const threshold = 0.035;
+      const filtered = wbStrokesList.filter((st) => {
+        return !(st.points || []).some((p) => Math.hypot(p.x - pt.x, p.y - pt.y) <= threshold);
+      });
+      if (filtered.length !== wbStrokesList.length) {
+        wbStrokesList = filtered;
+        return true;
+      }
+      return false;
+    }
+
+    if (teacherWbCanvas) {
+      teacherWbCanvas.addEventListener("pointerdown", (e) => {
+        if (!isTeacherMode || activeViewMode !== "whiteboard") return;
+        e.preventDefault();
+        e.stopPropagation();
+
+        const pt = getNormalizedCanvasCoords(teacherWbCanvas, e.clientX, e.clientY);
+        isDrawingWb = true;
+        teacherWbCanvas.setPointerCapture(e.pointerId);
+
+        if (wbTool === "eraser") {
+          if (eraseWbStrokeAt(pt)) {
+            redrawTeacherWhiteboard();
+            syncWhiteboardToFirebase(false);
+          }
+          return;
+        }
+
+        const effectiveColor = (wbBg === "chalkboard" && wbColor === "#1C1917") ? "#FFFFFF" : wbColor;
+        activeWbStroke = {
+          kind: wbTool,
+          color: effectiveColor,
+          size: wbSize,
+          points: [pt]
+        };
+        wbStrokesList.push(activeWbStroke);
+        redrawTeacherWhiteboard();
+      });
+
+      teacherWbCanvas.addEventListener("pointermove", (e) => {
+        if (!isDrawingWb) return;
+        e.preventDefault();
+        e.stopPropagation();
+        const pt = getNormalizedCanvasCoords(teacherWbCanvas, e.clientX, e.clientY);
+
+        if (wbTool === "eraser") {
+          if (eraseWbStrokeAt(pt)) {
+            redrawTeacherWhiteboard();
+            syncWhiteboardToFirebase(false);
+          }
+          return;
+        }
+
+        if (activeWbStroke) {
+          if (activeWbStroke.kind === "line" || activeWbStroke.kind === "rect") {
+            activeWbStroke.points = [activeWbStroke.points[0], pt];
+          } else {
+            activeWbStroke.points.push(pt);
+          }
+          redrawTeacherWhiteboard();
+          syncWhiteboardToFirebase(false);
+        }
+      });
+
+      const finishWbStroke = (e) => {
+        if (!isDrawingWb) return;
+        isDrawingWb = false;
+        activeWbStroke = null;
+        try { teacherWbCanvas.releasePointerCapture(e.pointerId); } catch (_) {}
+        syncWhiteboardToFirebase(true);
+      };
+
+      teacherWbCanvas.addEventListener("pointerup", finishWbStroke);
+      teacherWbCanvas.addEventListener("pointercancel", finishWbStroke);
+    }
+
+    const handleCanvasResize = () => {
+      if (isTeacherMode) {
+        redrawTeacherAnnotations();
+        if (activeViewMode === "whiteboard") redrawTeacherWhiteboard();
+      }
       if (studentAnnoCanvas && window._lastStudentAnnotations) {
         renderAnnotationsOnCanvas(studentAnnoCanvas, window._lastStudentAnnotations);
       }
+      if (studentWbCanvas) {
+        renderWhiteboardOnCanvas(studentWbCanvas, wbStrokesList);
+      }
     };
-    window.addEventListener("resize", handleAnnotationCanvasResize);
+    window.addEventListener("resize", handleCanvasResize);
 
     if (typeof ResizeObserver !== "undefined") {
-      const annoResizeObserver = new ResizeObserver(() => handleAnnotationCanvasResize());
-      const tBox = document.getElementById("teacherSlideStageBox");
-      const sBox = document.getElementById("studentSlideStageBox");
-      if (tBox) annoResizeObserver.observe(tBox);
-      if (sBox) annoResizeObserver.observe(sBox);
+      const canvasResizeObserver = new ResizeObserver(() => handleCanvasResize());
+      ["teacherSlideStageBox", "studentSlideStageBox", "teacherWbSurface", "studentWbSurface"].forEach((id) => {
+        const el = document.getElementById(id);
+        if (el) canvasResizeObserver.observe(el);
+      });
     }
 
+    // ================= TEACHER ROOM CREATION =================
     document.getElementById("btnStartTeacher").addEventListener("click", async () => {
       const pinInputEl = document.getElementById("inputTeacherPin");
       const pinErrorEl = document.getElementById("teacherPinError");
@@ -1365,19 +1843,24 @@ ${clone.outerHTML}
       if (pinErrorEl) pinErrorEl.classList.add("hidden");
       if (pinInputEl) pinInputEl.classList.remove("border-rose-500");
 
+      clearAllFirebaseListeners();
       currentRoom = generateRoomCode();
       currentSlideIndex = 0;
       slidesData = [...defaultSlides];
       slideAnnotationsMap = {};
+      wbStrokesList = [];
+      wbBg = "white";
       isTeacherMode = true;
 
       try {
         const uid = await ensureLiveClassAuth();
         await set(ref(db, `rooms/${currentRoom}`), {
           teacherUid: uid,
+          viewMode: "slides",
           currentSlide: 0,
           slides: slidesData,
           annotations: {},
+          whiteboard: { bg: "white", strokes: [] },
           createdAt: Date.now()
         });
 
@@ -1389,6 +1872,8 @@ ${clone.outerHTML}
         document.getElementById("displayRoomCode").textContent = currentRoom;
 
         setAnnotationTool("cursor");
+        setWbTool("pen");
+        applyTeacherViewMode("slides");
         updateTeacherUI();
         listenJoinRequests();
         listenHandRaises();
@@ -1433,6 +1918,18 @@ ${clone.outerHTML}
 
     document.addEventListener("keydown", (e) => {
       if (!isTeacherMode) return;
+      const activeEl = document.activeElement;
+      const tag = activeEl?.tagName?.toUpperCase();
+      if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT" || activeEl?.isContentEditable) {
+        return;
+      }
+
+      if (e.key === "Escape" && isTeacherFullscreen) {
+        handleExitTeacherFs();
+        return;
+      }
+
+      if (activeViewMode !== "slides") return;
       if (e.key === "ArrowRight") nextSlide();
       if (e.key === "ArrowLeft") prevSlide();
     });
@@ -1562,13 +2059,13 @@ ${clone.outerHTML}
     });
 
     document.getElementById("btnEndClass").addEventListener("click", async () => {
-      if (confirm("End this session and delete all presentation slides from Firebase?")) {
+      if (confirm("End this session and delete all presentation slides and whiteboard data from Firebase?")) {
+        clearAllFirebaseListeners();
         await remove(ref(db, `rooms/${currentRoom}`));
         location.reload();
       }
     });
 
-    // Global Approve / Decline functions for Waiting Room
     window.approveStudentRequest = (reqId) => {
       update(ref(db, `rooms/${currentRoom}/requests/${reqId}`), { status: "approved" });
     };
@@ -1598,7 +2095,7 @@ ${clone.outerHTML}
     function listenJoinRequests() {
       const reqRef = ref(db, `rooms/${currentRoom}/requests`);
 
-      onChildAdded(reqRef, (snapshot) => {
+      const unsubChild = onChildAdded(reqRef, (snapshot) => {
         const item = snapshot.val();
         if (item && item.status === "pending") {
           showTeacherToast({
@@ -1609,8 +2106,9 @@ ${clone.outerHTML}
           });
         }
       });
+      registerUnsubscriber(unsubChild);
 
-      onValue(reqRef, (snapshot) => {
+      const unsubVal = onValue(reqRef, (snapshot) => {
         const listEl = document.getElementById("joinRequestList");
         const badgeEl = document.getElementById("pendingCountBadge");
         const acceptAllBtn = document.getElementById("btnAcceptAll");
@@ -1657,12 +2155,13 @@ ${clone.outerHTML}
           </div>
         `).join("");
       });
+      registerUnsubscriber(unsubVal);
     }
 
     function listenHandRaises() {
       const handsRef = ref(db, `rooms/${currentRoom}/hands`);
 
-      onChildAdded(handsRef, (snapshot) => {
+      const unsubChild = onChildAdded(handsRef, (snapshot) => {
         const item = snapshot.val();
         if (item && item.name) {
           showTeacherToast({
@@ -1673,8 +2172,9 @@ ${clone.outerHTML}
           });
         }
       });
+      registerUnsubscriber(unsubChild);
 
-      onValue(handsRef, (snapshot) => {
+      const unsubVal = onValue(handsRef, (snapshot) => {
         const listEl = document.getElementById("handRaiseList");
         const data = snapshot.val();
         if (!data) {
@@ -1696,6 +2196,7 @@ ${clone.outerHTML}
           </div>
         `).join("");
       });
+      registerUnsubscriber(unsubVal);
     }
 
     document.getElementById("btnClearHands").addEventListener("click", () => {
@@ -1708,22 +2209,18 @@ ${clone.outerHTML}
 
     // ================= STUDENT MODE =================
     const studentStage = document.getElementById("studentStage");
-    const studentFsFloatingBar = document.getElementById("studentFsFloatingBar");
-    const studentBottomHint = document.getElementById("studentBottomHint");
 
     document.getElementById("btnStudentFullscreen").addEventListener("click", () => {
       enterFullscreen(studentStage, () => {
-        studentFsFloatingBar.classList.remove("hidden");
-        studentFsFloatingBar.classList.add("flex");
-        studentBottomHint.classList.add("hidden");
+        syncStudentFsUI(true);
+        requestAnimationFrame(() => renderWhiteboardOnCanvas(studentWbCanvas, wbStrokesList));
       });
     });
 
     document.getElementById("btnExitStudentFs").addEventListener("click", () => {
       exitFullscreen(studentStage, () => {
-        studentFsFloatingBar.classList.add("hidden");
-        studentFsFloatingBar.classList.remove("flex");
-        studentBottomHint.classList.remove("hidden");
+        syncStudentFsUI(false);
+        requestAnimationFrame(() => renderWhiteboardOnCanvas(studentWbCanvas, wbStrokesList));
       });
     });
 
@@ -1748,6 +2245,8 @@ ${clone.outerHTML}
       btnJoin.innerHTML = `<i class="fa-solid fa-spinner fa-spin"></i> Checking room...`;
 
       try {
+        clearAllFirebaseListeners();
+        isCancelingJoin = false;
         const uid = await ensureLiveClassAuth();
         const roomSnap = await get(ref(db, `rooms/${codeInput}`));
         if (!roomSnap.exists()) {
@@ -1777,10 +2276,10 @@ ${clone.outerHTML}
         document.getElementById("waitingRoomCodeDisplay").textContent = currentRoom;
 
         let admitted = false;
-        onValue(newReqRef, (reqSnap) => {
+        const unsubReq = onValue(newReqRef, (reqSnap) => {
           const reqData = reqSnap.val();
           if (!reqData) {
-            if (!admitted) {
+            if (!admitted && !isCancelingJoin) {
               alert("The session has ended or your request was removed.");
               location.reload();
             }
@@ -1788,6 +2287,7 @@ ${clone.outerHTML}
           }
 
           if (reqData.status === "declined") {
+            isCancelingJoin = true;
             alert("Your request to join this room was declined by the teacher.");
             remove(newReqRef);
             location.reload();
@@ -1796,6 +2296,7 @@ ${clone.outerHTML}
             startStudentLiveSync();
           }
         });
+        registerUnsubscriber(unsubReq);
       } catch (err) {
         alert("Failed to send join request. Please check your internet connection.");
         console.error(err);
@@ -1805,8 +2306,12 @@ ${clone.outerHTML}
     });
 
     document.getElementById("btnCancelJoinRequest").addEventListener("click", async () => {
+      isCancelingJoin = true;
+      clearAllFirebaseListeners();
       if (currentRoom && studentRequestId) {
-        await remove(ref(db, `rooms/${currentRoom}/requests/${studentRequestId}`));
+        try {
+          await remove(ref(db, `rooms/${currentRoom}/requests/${studentRequestId}`));
+        } catch (_) {}
       }
       location.reload();
     });
@@ -1814,8 +2319,9 @@ ${clone.outerHTML}
     function startStudentLiveSync() {
       const roomRef = ref(db, `rooms/${currentRoom}`);
       let initialized = false;
+      let lastRenderedSlideKey = "";
 
-      onValue(roomRef, (snapshot) => {
+      const unsubRoom = onValue(roomRef, (snapshot) => {
         const data = snapshot.val();
         if (!data) {
           alert("The session has been ended by the teacher.");
@@ -1834,10 +2340,17 @@ ${clone.outerHTML}
           document.getElementById("displayRoomCode").textContent = currentRoom;
         }
 
-        studentZoom.reset();
         const idx = data.currentSlide || 0;
         const slides = data.slides || defaultSlides;
-        renderSlideContent(document.getElementById("studentSlideContainer"), slides[idx]);
+        const currentSlideObj = slides[idx];
+        const slideKey = `${idx}::${currentSlideObj?.type || ""}::${currentSlideObj?.title || ""}::${(currentSlideObj?.src || currentSlideObj?.html || currentSlideObj?.body || "").slice(0, 64)}`;
+
+        if (slideKey !== lastRenderedSlideKey) {
+          lastRenderedSlideKey = slideKey;
+          studentZoom.reset();
+          renderSlideContent(document.getElementById("studentSlideContainer"), currentSlideObj);
+        }
+
         const slideAnnos = (data.annotations && data.annotations[idx]) ? data.annotations[idx] : [];
         window._lastStudentAnnotations = slideAnnos;
         requestAnimationFrame(() => {
@@ -1846,7 +2359,19 @@ ${clone.outerHTML}
         });
         document.getElementById("studentSlideNum").textContent = idx + 1;
         document.getElementById("studentTotalSlides").textContent = slides.length;
+
+        const wbData = data.whiteboard || { bg: "white", strokes: [] };
+        wbBg = wbData.bg || "white";
+        wbStrokesList = Array.isArray(wbData.strokes) ? wbData.strokes : [];
+        applyWbBackgroundClass(studentWbSurface, wbBg);
+        requestAnimationFrame(() => {
+          renderWhiteboardOnCanvas(studentWbCanvas, wbStrokesList);
+          requestAnimationFrame(() => renderWhiteboardOnCanvas(studentWbCanvas, wbStrokesList));
+        });
+
+        applyStudentViewMode(data.viewMode || "slides");
       });
+      registerUnsubscriber(unsubRoom);
     }
 
     function triggerRaiseHand() {
@@ -1876,9 +2401,16 @@ ${clone.outerHTML}
     document.getElementById("btnFloatingRaiseHand").addEventListener("click", triggerRaiseHand);
 
     window.copyRoomCode = () => {
-      navigator.clipboard.writeText(currentRoom);
-      alert("Room code " + currentRoom + " copied to clipboard!");
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(currentRoom).then(() => {
+          alert("Room code " + currentRoom + " copied to clipboard!");
+        }).catch(() => {
+          alert("Room code: " + currentRoom);
+        });
+      } else {
+        alert("Room code: " + currentRoom);
+      }
     };
-    </script>
+  </script>
 </body>
 </html>
