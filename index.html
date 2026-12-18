@@ -1,0 +1,713 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ABCD Lima Dasar — Juri AI</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-slate-950 text-slate-100 min-h-screen font-sans">
+  <div class="max-w-4xl mx-auto px-4 py-8">
+    <!-- Header -->
+    <header class="text-center mb-8">
+      <h1 class="text-3xl md:text-4xl font-extrabold tracking-tight text-amber-400">
+        ABCD Lima Dasar
+      </h1>
+      <p class="text-slate-400 mt-1 text-sm md:text-base">
+        Juri AI Otomatis • Siapa Cepat, Poin Penuh (+10)
+      </p>
+    </header>
+
+    <!-- Pengaturan URL Backend (Collapsible) -->
+    <div class="bg-slate-900 border border-slate-800 rounded-2xl mb-6 overflow-hidden">
+      <button
+        id="toggleSettingsBtn"
+        class="w-full px-5 py-3 flex items-center justify-between text-left hover:bg-slate-800/60 transition"
+      >
+        <div class="flex items-center gap-2 text-sm">
+          <span id="connectionDot" class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+          <span class="font-medium" id="connectionLabel">Terhubung ke Google Apps Script (Live)</span>
+        </div>
+        <span class="text-xs text-slate-400" id="settingsChevron">Pengaturan ▼</span>
+      </button>
+      <div id="settingsPanel" class="hidden px-5 pb-4 border-t border-slate-800 pt-4 space-y-3">
+        <label class="block text-xs text-slate-400">URL Web App Google Apps Script:</label>
+        <input
+          id="scriptUrlInput"
+          type="url"
+          class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-xs text-slate-200 focus:outline-none focus:border-amber-400"
+          value="https://script.google.com/macros/s/AKfycbzqyE1WhnOnT-TuImdtda5_0W4iKWeIgRA5KO4nEKhP-yT9DqR1M5T6FWJ6q4UnCzCN/exec"
+        />
+        <div class="flex gap-2">
+          <button
+            id="saveUrlBtn"
+            class="px-3 py-1.5 rounded-lg bg-amber-500 hover:bg-amber-400 text-slate-950 text-xs font-semibold transition"
+          >
+            Gunakan URL Ini
+          </button>
+          <button
+            id="clearUrlBtn"
+            class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-medium transition"
+          >
+            Kosongkan (Mode Simulasi)
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Alert / Error Box -->
+    <div id="alertBox" class="hidden mb-5 px-4 py-3 rounded-xl text-sm border"></div>
+
+    <!-- ================= VIEW 1: LOBBY (BUAT / GABUNG ROOM) ================= -->
+    <section id="lobbyView" class="bg-slate-900 border border-slate-800 rounded-2xl p-6 md:p-8 shadow-xl">
+      <div class="max-w-md mx-auto">
+        <label class="block text-sm font-medium text-slate-300 mb-2">Nama Pemain</label>
+        <input
+          id="playerNameInput"
+          type="text"
+          placeholder="Contoh: Adi"
+          maxlength="20"
+          class="w-full bg-slate-950 border border-slate-700 rounded-xl px-4 py-3 text-slate-100 focus:outline-none focus:border-amber-400 mb-6"
+        />
+
+        <!-- Tabs -->
+        <div class="grid grid-cols-2 gap-2 p-1 bg-slate-950 rounded-xl mb-6 border border-slate-800">
+          <button
+            id="tabCreateBtn"
+            class="py-2.5 rounded-lg text-sm font-semibold bg-amber-500 text-slate-950 transition"
+          >
+            👑 Buat Room
+          </button>
+          <button
+            id="tabJoinBtn"
+            class="py-2.5 rounded-lg text-sm font-semibold text-slate-400 hover:text-white transition"
+          >
+            Gabung Room
+          </button>
+        </div>
+
+        <!-- Panel Buat Room -->
+        <div id="createPanel" class="space-y-4">
+          <p class="text-xs text-slate-400 leading-relaxed">
+            Kamu akan otomatis menjadi <strong class="text-amber-400">Room Master</strong>, mendapatkan kode room 5 karakter, dan mengatur huruf serta mulainya ronde.
+          </p>
+          <button
+            id="createRoomBtn"
+            class="w-full py-3 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold transition shadow-lg shadow-amber-500/20"
+          >
+            Buat Room Baru
+          </button>
+        </div>
+
+        <!-- Panel Gabung Room -->
+        <div id="joinPanel" class="hidden space-y-4">
+          <div>
+            <label class="block text-xs text-slate-400 mb-1.5">Kode Room (5 Karakter)</label>
+            <input
+              id="joinCodeInput"
+              type="text"
+              placeholder="Contoh: A7K9P"
+              maxlength="10"
+              class="w-full bg-slate-950 border border-slate-700 rounded-xl px-4 py-3 uppercase tracking-widest text-center text-lg font-bold text-amber-400 focus:outline-none focus:border-amber-400"
+            />
+          </div>
+          <button
+            id="joinRoomBtn"
+            class="w-full py-3 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold transition shadow-lg shadow-emerald-500/20"
+          >
+            Gabung ke Room
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= VIEW 2: ROOM (WAITING / PLAYING) ================= -->
+    <section id="roomView" class="hidden space-y-6">
+      <!-- Info Bar Room -->
+      <div class="bg-slate-900 border border-slate-800 rounded-2xl p-5 flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <div class="flex items-center gap-4">
+          <div class="bg-slate-950 border border-slate-700 rounded-xl px-4 py-2 text-center">
+            <div class="text-[10px] uppercase tracking-wider text-slate-400">Kode Room</div>
+            <div class="flex items-center gap-2">
+              <span id="roomCodeDisplay" class="text-xl font-extrabold tracking-widest text-amber-400">-----</span>
+              <button id="copyCodeBtn" title="Salin Kode" class="text-xs px-2 py-0.5 rounded bg-slate-800 hover:bg-slate-700 text-slate-300">
+                Salin
+              </button>
+            </div>
+          </div>
+          <div>
+            <div class="text-sm font-semibold text-white">
+              <span id="myNameDisplay">-</span>
+              <span id="roleBadge" class="ml-2 text-[11px] px-2 py-0.5 rounded-full bg-slate-800 text-slate-300">Pemain</span>
+            </div>
+            <div class="text-xs text-slate-400 mt-0.5">
+              Ronde <strong id="roundDisplay" class="text-slate-200">1</strong> •
+              Status: <strong id="statusDisplay" class="text-amber-400">Lobby</strong>
+            </div>
+          </div>
+        </div>
+
+        <button
+          id="leaveRoomBtn"
+          class="self-start md:self-center text-xs px-3 py-2 rounded-lg bg-slate-800 hover:bg-rose-600/80 text-slate-300 hover:text-white transition"
+        >
+          Keluar Room
+        </button>
+      </div>
+
+      <div class="grid md:grid-cols-3 gap-6">
+        <!-- Kolom Kiri (Konten Utama: Waiting Room / Form Jawaban / Hasil) -->
+        <div class="md:col-span-2 space-y-6">
+          <!-- Panel Waiting Room -->
+          <div id="waitingPanel" class="bg-slate-900 border border-slate-800 rounded-2xl p-6">
+            <h2 class="text-lg font-bold text-white mb-1">Ruang Tunggu</h2>
+            <p class="text-xs text-slate-400 mb-5">
+              Bagikan kode room ke temanmu. Sinkronisasi otomatis berjalan setiap 2,5 detik.
+            </p>
+
+            <!-- Kontrol Khusus Room Master -->
+            <div id="hostControls" class="hidden bg-slate-950 border border-amber-500/30 rounded-xl p-4 space-y-4">
+              <div class="text-xs font-semibold text-amber-400 uppercase tracking-wider">
+                👑 Kontrol Room Master
+              </div>
+              <div class="flex flex-wrap items-center gap-3">
+                <div>
+                  <label class="block text-[11px] text-slate-400 mb-1">Huruf Awal</label>
+                  <select
+                    id="letterSelect"
+                    class="bg-slate-900 border border-slate-700 rounded-lg px-3 py-2 text-lg font-bold text-amber-400 focus:outline-none focus:border-amber-400"
+                  ></select>
+                </div>
+                <button
+                  id="randomLetterBtn"
+                  class="mt-4 px-3 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs font-semibold text-slate-200 transition"
+                >
+                  🎲 Acak Huruf
+                </button>
+              </div>
+              <button
+                id="startRoundBtn"
+                class="w-full py-3 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold transition"
+              >
+                Mulai Ronde Sekarang
+              </button>
+            </div>
+
+            <!-- Tampilan untuk Pemain Non-Host -->
+            <div id="guestWaitingMsg" class="hidden bg-slate-950 border border-slate-800 rounded-xl p-4 text-center">
+              <p class="text-sm text-slate-300">Menunggu <strong>Room Master</strong> memulai ronde...</p>
+            </div>
+          </div>
+
+          <!-- Panel Form Permainan Aktif -->
+          <div id="playingPanel" class="hidden bg-slate-900 border border-slate-800 rounded-2xl p-6">
+            <div class="flex items-center justify-between mb-5">
+              <div>
+                <div class="text-xs uppercase tracking-wider text-slate-400">Huruf Ronde Ini</div>
+                <div id="activeLetterDisplay" class="text-5xl font-black text-amber-400 leading-none mt-1">A</div>
+              </div>
+              <button
+                id="nextRoundHostBtn"
+                class="hidden text-xs px-3 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-amber-400 font-semibold border border-amber-500/30 transition"
+              >
+                🔄 Ronde Baru (Host)
+              </button>
+            </div>
+
+            <form id="answerForm" class="space-y-4">
+              <div id="categoryInputsContainer" class="space-y-3"></div>
+              <button
+                id="submitAnswersBtn"
+                type="submit"
+                class="w-full py-3 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold transition shadow-lg shadow-emerald-500/20"
+              >
+                Kirim Jawaban Secepatnya!
+              </button>
+            </form>
+          </div>
+
+          <!-- Panel Hasil Evaluasi Juri AI -->
+          <div id="resultsPanel" class="hidden bg-slate-900 border border-slate-800 rounded-2xl p-6 space-y-4">
+            <div class="flex items-center justify-between">
+              <h3 class="text-lg font-bold text-white">Hasil Evaluasi Juri AI</h3>
+              <span id="roundTotalBadge" class="px-3 py-1 rounded-full bg-amber-500/20 text-amber-400 text-sm font-bold">
+                +0 Poin
+              </span>
+            </div>
+            <div id="resultsList" class="space-y-2.5"></div>
+          </div>
+        </div>
+
+        <!-- Kolom Kanan: Leaderboard Interaktif -->
+        <aside class="bg-slate-900 border border-slate-800 rounded-2xl p-5 h-fit">
+          <div class="flex items-center justify-between mb-4">
+            <h3 class="font-bold text-white">🏆 Leaderboard</h3>
+            <span id="syncIndicator" class="text-[10px] text-emerald-400">● Live</span>
+          </div>
+          <div id="leaderboardList" class="space-y-2 text-sm">
+            <p class="text-slate-500 text-xs">Belum ada pemain.</p>
+          </div>
+        </aside>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    const DEFAULT_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzqyE1WhnOnT-TuImdtda5_0W4iKWeIgRA5KO4nEKhP-yT9DqR1M5T6FWJ6q4UnCzCN/exec";
+    const CATEGORIES = ["Nama Orang", "Buah/Sayur", "Hewan", "Benda", "Kota/Negara"];
+    const ALPHABET = "ABCDEFGHIJKLMNOPQRSTUVWXYZ".split("");
+
+    const state = {
+      scriptUrl: DEFAULT_SCRIPT_URL,
+      player: "",
+      roomCode: "",
+      host: "",
+      letter: "A",
+      round: 1,
+      roomStatus: "lobby",
+      leaderboard: [],
+      syncTimer: null,
+      lastRenderedRoundKey: "",
+      hasSubmittedRound: false
+    };
+
+    // --- DOM Elements ---
+    const el = (id) => document.getElementById(id);
+
+    // Populate huruf dropdown
+    ALPHABET.forEach(ch => {
+      const opt = document.createElement("option");
+      opt.value = ch;
+      opt.textContent = ch;
+      el("letterSelect").appendChild(opt);
+    });
+
+    // Render input kategori
+    function renderCategoryInputs() {
+      const container = el("categoryInputsContainer");
+      container.innerHTML = "";
+      CATEGORIES.forEach(cat => {
+        const wrap = document.createElement("div");
+        wrap.innerHTML = `
+          <label class="block text-xs font-medium text-slate-300 mb-1">${cat}</label>
+          <input
+            type="text"
+            data-category="${cat}"
+            placeholder="Berawalan huruf ${state.letter}..."
+            class="cat-input w-full bg-slate-950 border border-slate-700 rounded-xl px-4 py-2.5 text-sm text-slate-100 focus:outline-none focus:border-amber-400"
+          />
+        `;
+        container.appendChild(wrap);
+      });
+    }
+
+    function showAlert(msg, type = "error") {
+      const box = el("alertBox");
+      box.textContent = msg;
+      box.className = `mb-5 px-4 py-3 rounded-xl text-sm border ${
+        type === "error"
+          ? "bg-rose-500/10 border-rose-500/40 text-rose-300"
+          : "bg-emerald-500/10 border-emerald-500/40 text-emerald-300"
+      }`;
+      box.classList.remove("hidden");
+      setTimeout(() => box.classList.add("hidden"), 5000);
+    }
+
+    function updateConnectionUI() {
+      const isLive = Boolean(state.scriptUrl.trim());
+      el("connectionDot").className = `w-2.5 h-2.5 rounded-full ${isLive ? "bg-emerald-400" : "bg-amber-400"}`;
+      el("connectionLabel").textContent = isLive
+        ? "Terhubung ke Google Apps Script (Live)"
+        : "Mode Simulasi Lokal (Offline)";
+      el("syncIndicator").textContent = isLive ? "● Live" : "● Simulasi";
+      el("syncIndicator").className = `text-[10px] ${isLive ? "text-emerald-400" : "text-amber-400"}`;
+    }
+
+    // --- Pengaturan URL ---
+    el("toggleSettingsBtn").addEventListener("click", () => {
+      el("settingsPanel").classList.toggle("hidden");
+    });
+
+    el("saveUrlBtn").addEventListener("click", () => {
+      state.scriptUrl = el("scriptUrlInput").value.trim();
+      updateConnectionUI();
+      showAlert("URL backend diperbarui.", "success");
+    });
+
+    el("clearUrlBtn").addEventListener("click", () => {
+      el("scriptUrlInput").value = "";
+      state.scriptUrl = "";
+      updateConnectionUI();
+      showAlert("Beralih ke Mode Simulasi Lokal.", "success");
+    });
+
+    // --- Tabs Lobby ---
+    el("tabCreateBtn").addEventListener("click", () => {
+      el("tabCreateBtn").className = "py-2.5 rounded-lg text-sm font-semibold bg-amber-500 text-slate-950 transition";
+      el("tabJoinBtn").className = "py-2.5 rounded-lg text-sm font-semibold text-slate-400 hover:text-white transition";
+      el("createPanel").classList.remove("hidden");
+      el("joinPanel").classList.add("hidden");
+    });
+
+    el("tabJoinBtn").addEventListener("click", () => {
+      el("tabJoinBtn").className = "py-2.5 rounded-lg text-sm font-semibold bg-emerald-500 text-slate-950 transition";
+      el("tabCreateBtn").className = "py-2.5 rounded-lg text-sm font-semibold text-slate-400 hover:text-white transition";
+      el("joinPanel").classList.remove("hidden");
+      el("createPanel").classList.add("hidden");
+    });
+
+    // --- Helper API POST (text/plain agar bebas CORS preflight di Apps Script) ---
+    async function postToBackend(payload) {
+      const res = await fetch(state.scriptUrl, {
+        method: "POST",
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify(payload)
+      });
+      return await res.json();
+    }
+
+    function generateLocalCode() {
+      const chars = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+      return Array.from({ length: 5 }, () => chars[Math.floor(Math.random() * chars.length)]).join("");
+    }
+
+    function isHost() {
+      return state.host && state.player && state.host.toLowerCase() === state.player.toLowerCase();
+    }
+
+    // --- Buat Room ---
+    el("createRoomBtn").addEventListener("click", async () => {
+      const name = el("playerNameInput").value.trim();
+      if (!name) return showAlert("Masukkan nama pemain terlebih dahulu.");
+      state.player = name;
+
+      if (!state.scriptUrl) {
+        // Mode Simulasi
+        state.roomCode = generateLocalCode();
+        state.host = name;
+        state.letter = "A";
+        state.round = 1;
+        state.roomStatus = "lobby";
+        state.leaderboard = [
+          { player: name, totalPoints: 0, firstCount: 0 },
+          { player: "Budi (Bot)", totalPoints: 0, firstCount: 0 }
+        ];
+        enterRoomView();
+        return;
+      }
+
+      el("createRoomBtn").disabled = true;
+      el("createRoomBtn").textContent = "Membuat room...";
+      try {
+        const data = await postToBackend({ action: "create_room", player: name, letter: "A", round: 1 });
+        if (data.status !== "ok") return showAlert(data.message || "Gagal membuat room.");
+        applyRoomState(data.room, data.leaderboard);
+        enterRoomView();
+      } catch (err) {
+        showAlert("Gagal terhubung ke Apps Script: " + err.message);
+      } finally {
+        el("createRoomBtn").disabled = false;
+        el("createRoomBtn").textContent = "Buat Room Baru";
+      }
+    });
+
+    // --- Gabung Room ---
+    el("joinRoomBtn").addEventListener("click", async () => {
+      const name = el("playerNameInput").value.trim();
+      const code = el("joinCodeInput").value.trim().toUpperCase();
+      if (!name || !code) return showAlert("Masukkan nama pemain dan kode room.");
+      state.player = name;
+
+      if (!state.scriptUrl) {
+        state.roomCode = code;
+        state.host = "Host (Bot)";
+        state.letter = "A";
+        state.round = 1;
+        state.roomStatus = "playing";
+        state.leaderboard = [
+          { player: "Host (Bot)", totalPoints: 10, firstCount: 1 },
+          { player: name, totalPoints: 0, firstCount: 0 }
+        ];
+        enterRoomView();
+        return;
+      }
+
+      el("joinRoomBtn").disabled = true;
+      el("joinRoomBtn").textContent = "Bergabung...";
+      try {
+        const data = await postToBackend({ action: "join_room", player: name, roomCode: code });
+        if (data.status !== "ok") return showAlert(data.message || "Gagal bergabung ke room.");
+        applyRoomState(data.room, data.leaderboard);
+        enterRoomView();
+      } catch (err) {
+        showAlert("Gagal terhubung ke Apps Script: " + err.message);
+      } finally {
+        el("joinRoomBtn").disabled = false;
+        el("joinRoomBtn").textContent = "Gabung ke Room";
+      }
+    });
+
+    function applyRoomState(room, leaderboard) {
+      if (room) {
+        state.roomCode = room.roomCode;
+        state.host = room.host;
+        state.letter = room.letter;
+        state.round = Number(room.round);
+        state.roomStatus = room.roomStatus;
+      }
+      if (Array.isArray(leaderboard)) {
+        state.leaderboard = leaderboard;
+      }
+      renderRoomUI();
+    }
+
+    function enterRoomView() {
+      el("lobbyView").classList.add("hidden");
+      el("roomView").classList.remove("hidden");
+      state.lastRenderedRoundKey = "";
+      renderRoomUI();
+      startSync();
+    }
+
+    el("leaveRoomBtn").addEventListener("click", () => {
+      stopSync();
+      el("roomView").classList.add("hidden");
+      el("lobbyView").classList.remove("hidden");
+      el("resultsPanel").classList.add("hidden");
+    });
+
+    el("copyCodeBtn").addEventListener("click", () => {
+      navigator.clipboard.writeText(state.roomCode);
+      el("copyCodeBtn").textContent = "Tersalin!";
+      setTimeout(() => (el("copyCodeBtn").textContent = "Salin"), 1500);
+    });
+
+    // --- Render Room & Leaderboard (Tanpa Menimpa Input Jawaban) ---
+    function renderRoomUI() {
+      el("roomCodeDisplay").textContent = state.roomCode;
+      el("myNameDisplay").textContent = state.player;
+      el("roundDisplay").textContent = state.round;
+      el("statusDisplay").textContent = state.roomStatus === "playing" ? "Bermain" : "Lobby";
+
+      const hostFlag = isHost();
+      el("roleBadge").textContent = hostFlag ? "👑 Room Master" : "Pemain";
+      el("roleBadge").className = hostFlag
+        ? "ml-2 text-[11px] px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-400 font-semibold"
+        : "ml-2 text-[11px] px-2 py-0.5 rounded-full bg-slate-800 text-slate-300";
+
+      el("hostControls").classList.toggle("hidden", !hostFlag);
+      el("guestWaitingMsg").classList.toggle("hidden", hostFlag);
+      el("nextRoundHostBtn").classList.toggle("hidden", !hostFlag);
+
+      if (state.roomStatus === "lobby") {
+        el("waitingPanel").classList.remove("hidden");
+        el("playingPanel").classList.add("hidden");
+      } else {
+        el("waitingPanel").classList.add("hidden");
+        el("playingPanel").classList.remove("hidden");
+        el("activeLetterDisplay").textContent = state.letter;
+
+        const roundKey = `${state.roomCode}-${state.round}-${state.letter}`;
+        if (state.lastRenderedRoundKey !== roundKey) {
+          state.lastRenderedRoundKey = roundKey;
+          state.hasSubmittedRound = false;
+          el("resultsPanel").classList.add("hidden");
+          el("submitAnswersBtn").disabled = false;
+          el("submitAnswersBtn").textContent = "Kirim Jawaban Secepatnya!";
+          renderCategoryInputs();
+        }
+      }
+
+      renderLeaderboard();
+    }
+
+    function renderLeaderboard() {
+      const container = el("leaderboardList");
+      if (!state.leaderboard.length) {
+        container.innerHTML = `<p class="text-slate-500 text-xs">Belum ada pemain.</p>`;
+        return;
+      }
+      container.innerHTML = state.leaderboard
+        .map((item, idx) => {
+          const isPlayerHost = item.player.toLowerCase() === state.host.toLowerCase();
+          return `
+            <div class="flex items-center justify-between bg-slate-950 border border-slate-800 rounded-xl px-3 py-2.5">
+              <div class="flex items-center gap-2.5">
+                <span class="w-5 text-center font-bold ${idx === 0 ? "text-amber-400" : "text-slate-500"}">${idx + 1}</span>
+                <span class="font-medium text-slate-200">${item.player} ${isPlayerHost ? "👑" : ""}</span>
+              </div>
+              <div class="text-right">
+                <div class="font-bold text-amber-400">${item.totalPoints} pt</div>
+                <div class="text-[10px] text-slate-500">${item.firstCount}x pertama</div>
+              </div>
+            </div>
+          `;
+        })
+        .join("");
+    }
+
+    // --- Kontrol Room Master ---
+    el("randomLetterBtn").addEventListener("click", () => {
+      const rand = ALPHABET[Math.floor(Math.random() * ALPHABET.length)];
+      el("letterSelect").value = rand;
+    });
+
+    el("startRoundBtn").addEventListener("click", async () => {
+      const letter = el("letterSelect").value;
+      await startRoundAction(letter, state.round);
+    });
+
+    el("nextRoundHostBtn").addEventListener("click", async () => {
+      const nextLetter = ALPHABET[Math.floor(Math.random() * ALPHABET.length)];
+      await startRoundAction(nextLetter, state.round + 1);
+    });
+
+    async function startRoundAction(letter, round) {
+      if (!state.scriptUrl) {
+        state.letter = letter;
+        state.round = round;
+        state.roomStatus = "playing";
+        renderRoomUI();
+        return;
+      }
+      try {
+        const data = await postToBackend({
+          action: "start_round",
+          roomCode: state.roomCode,
+          player: state.player,
+          letter,
+          round
+        });
+        if (data.status !== "ok") return showAlert(data.message || "Gagal memulai ronde.");
+        applyRoomState(data.room, data.leaderboard);
+      } catch (err) {
+        showAlert("Gagal memulai ronde: " + err.message);
+      }
+    }
+
+    // --- Kirim Jawaban & Evaluasi AI ---
+    el("answerForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      if (state.hasSubmittedRound) return;
+
+      const answers = {};
+      document.querySelectorAll(".cat-input").forEach(input => {
+        answers[input.dataset.category] = input.value.trim();
+      });
+
+      el("submitAnswersBtn").disabled = true;
+      el("submitAnswersBtn").textContent = "Juri AI sedang menilai...";
+
+      if (!state.scriptUrl) {
+        // Simulasi evaluasi lokal
+        let total = 0;
+        const results = Object.keys(answers).map((cat, idx) => {
+          const val = answers[cat];
+          const ok = val && val[0].toUpperCase() === state.letter;
+          let status = "invalid", pts = 0, reason = `Tidak diawali huruf ${state.letter}.`;
+          if (!val) {
+            status = "empty"; reason = "Jawaban kosong.";
+          } else if (ok && idx === 1) {
+            status = "duplicate_late"; pts = 5; reason = "Valid — sudah dipakai lebih dulu oleh Budi (Bot).";
+          } else if (ok) {
+            status = "first"; pts = 10; reason = `Valid berawalan ${state.letter} dan pertama diinput.`;
+          }
+          total += pts;
+          return { category: cat, answer: val, status, points: pts, reason };
+        });
+        renderResults(total, results);
+        const me = state.leaderboard.find(p => p.player === state.player);
+        if (me) me.totalPoints += total;
+        renderLeaderboard();
+        state.hasSubmittedRound = true;
+        el("submitAnswersBtn").textContent = "Jawaban Terkirim";
+        return;
+      }
+
+      try {
+        const data = await postToBackend({
+          action: "submit_answers",
+          sessionId: state.roomCode,
+          round: state.round,
+          player: state.player,
+          letter: state.letter,
+          answers
+        });
+        if (data.status !== "ok") {
+          el("submitAnswersBtn").disabled = false;
+          el("submitAnswersBtn").textContent = "Kirim Jawaban Secepatnya!";
+          return showAlert(data.message || "Gagal menilai jawaban.");
+        }
+        state.hasSubmittedRound = true;
+        el("submitAnswersBtn").textContent = "Jawaban Terkirim ✓";
+        renderResults(data.roundTotal, data.results);
+        if (Array.isArray(data.leaderboard)) {
+          state.leaderboard = data.leaderboard;
+          renderLeaderboard();
+        }
+      } catch (err) {
+        el("submitAnswersBtn").disabled = false;
+        el("submitAnswersBtn").textContent = "Kirim Jawaban Secepatnya!";
+        showAlert("Gagal mengirim jawaban: " + err.message);
+      }
+    });
+
+    function renderResults(total, results) {
+      el("resultsPanel").classList.remove("hidden");
+      el("roundTotalBadge").textContent = `+${total} Poin`;
+      el("resultsList").innerHTML = results
+        .map(r => {
+          let badge = `<span class="text-xs px-2 py-0.5 rounded-full bg-rose-500/20 text-rose-400 font-semibold">Tidak Valid (0)</span>`;
+          if (r.status === "first") {
+            badge = `<span class="text-xs px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-400 font-semibold">Pertama! (+10)</span>`;
+          } else if (r.status === "duplicate_late") {
+            badge = `<span class="text-xs px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-400 font-semibold">Duplikat Telat (+5)</span>`;
+          } else if (r.status === "empty") {
+            badge = `<span class="text-xs px-2 py-0.5 rounded-full bg-slate-800 text-slate-400 font-semibold">Kosong (0)</span>`;
+          }
+          return `
+            <div class="bg-slate-950 border border-slate-800 rounded-xl p-3">
+              <div class="flex items-center justify-between gap-2 mb-1">
+                <div class="text-sm font-semibold text-white">
+                  ${r.category}: <span class="text-amber-300">${r.answer || "—"}</span>
+                </div>
+                ${badge}
+              </div>
+              <p class="text-xs text-slate-400">${r.reason}</p>
+            </div>
+          `;
+        })
+        .join("");
+    }
+
+    // --- Sinkronisasi Polling (2,5 detik) ---
+    function startSync() {
+      stopSync();
+      const sync = async () => {
+        if (!state.scriptUrl || !state.roomCode) return;
+        try {
+          const url = `${state.scriptUrl}?action=sync&roomCode=${encodeURIComponent(state.roomCode)}&_t=${Date.now()}`;
+          const res = await fetch(url);
+          const data = await res.json();
+          if (data.status === "ok" && data.room) {
+            applyRoomState(data.room, data.leaderboard);
+          }
+        } catch (err) {
+          console.warn("Sync error:", err);
+        }
+      };
+      sync();
+      state.syncTimer = setInterval(sync, 2500);
+    }
+
+    function stopSync() {
+      if (state.syncTimer) {
+        clearInterval(state.syncTimer);
+        state.syncTimer = null;
+      }
+    }
+
+    updateConnectionUI();
+  </script>
+</body>
+</html>
