@@ -4,13 +4,9 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Kaura Learning Centre — Game ABCD (1 Ronde 1 Pemenang)</title>
-    <!-- Custom Kaura Favicon (Logo Buku) -->
     <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%23064E3B' stroke='%23FCD34D' stroke-width='3'/%3E%3Cpath d='M16 22c5.5-2.5 11.5-2.5 16 0 4.5-2.5 10.5-2.5 16 0v22c-5.5-2.5-11.5-2.5-16 0-4.5-2.5-10.5-2.5-16 0V22z' fill='%23FCD34D'/%3E%3Cpath d='M32 22v22' stroke='%23064E3B' stroke-width='2.5'/%3E%3C/svg%3E">
-    <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Google Fonts: Inter & Plus Jakarta Sans -->
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
-    <!-- Font Awesome -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 
     <script>
@@ -68,15 +64,6 @@
         .btn-pill:active:not(:disabled) {
             transform: scale(0.97);
         }
-        @keyframes shake {
-            0%, 100% { transform: translateX(0); }
-            25% { transform: translateX(-6px); }
-            50% { transform: translateX(6px); }
-            75% { transform: translateX(-6px); }
-        }
-        .animate-shake {
-            animation: shake 0.35s ease-in-out;
-        }
         @keyframes slideInRight {
             from { transform: translateX(100%); opacity: 0; }
             to { transform: translateX(0); opacity: 1; }
@@ -107,7 +94,6 @@
     <!-- TOP NAVIGATION BAR -->
     <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-stone-200/90">
         <div class="max-w-6xl mx-auto px-3.5 sm:px-6 h-16 sm:h-20 flex items-center justify-between gap-2">
-            <!-- Brand Identity -->
             <div class="flex items-center gap-2.5 min-w-0">
                 <div class="w-9 h-9 sm:w-11 sm:h-11 rounded-full bg-resort-emerald text-amber-300 flex items-center justify-center text-lg sm:text-xl shadow-xs border border-emerald-800 shrink-0" title="Kaura Learning Centre">
                     <i class="fa-solid fa-book-open"></i>
@@ -116,11 +102,10 @@
                     <div class="flex items-center gap-1.5">
                         <span class="font-serif font-bold text-base sm:text-xl tracking-tight text-resort-charcoal truncate">Kaura Learning Centre</span>
                     </div>
-                    <p class="text-[11px] font-semibold text-resort-emerald truncate">Game ABCD • 1 Ronde 1 Pemenang</p>
+                    <p class="text-[11px] font-semibold text-resort-emerald truncate">Game ABCD • Huruf Otomatis • 1 Pemenang</p>
                 </div>
             </div>
 
-            <!-- Room Badge & Countdown -->
             <div class="flex items-center gap-2 shrink-0">
                 <div id="navCountdownPill" class="hidden items-center gap-1.5 bg-amber-50 border border-amber-300 px-3 py-1.5 rounded-full">
                     <i class="fa-regular fa-clock text-resort-gold text-xs"></i>
@@ -137,7 +122,7 @@
         </div>
     </header>
 
-    <!-- POP-UP NOTIFIKASI ANIMASI ACAK HURUF -->
+    <!-- POP-UP ANIMASI ACAK HURUF OTOMATIS -->
     <div id="letterSpinPopup" class="hidden fixed inset-0 z-[70] bg-stone-950/70 backdrop-blur-xs items-center justify-center p-4">
         <div class="animate-pop-in max-w-sm w-full bg-white border-2 border-resort-gold rounded-3xl p-7 text-center shadow-2xl">
             <span class="inline-block px-3 py-1 rounded-full bg-amber-100 text-amber-900 text-xs font-extrabold uppercase tracking-wider mb-3">
@@ -165,7 +150,6 @@
                 <p id="revealThemeMeta" class="text-xs font-semibold text-stone-500 mt-1.5">Tema: Nama Kota • Bahasa: Indonesia</p>
             </div>
 
-            <!-- Kartu Pemenang Tunggal -->
             <div id="winnerHighlightCard" class="bg-gradient-to-br from-resort-emerald to-emerald-900 text-white rounded-3xl p-5 text-center shadow-md mb-4">
                 <div class="text-xs uppercase tracking-widest text-amber-300 font-extrabold mb-1">
                     <i class="fa-solid fa-crown mr-1"></i> Pemenang Ronde
@@ -181,13 +165,11 @@
                 </p>
             </div>
 
-            <!-- Daftar Jawaban Ronde Ini -->
             <div class="mb-4">
-                <div class="text-xs font-bold text-stone-600 mb-2">Semua Jawaban Ronde Ini:</div>
-                <div id="revealSubmissionsList" class="space-y-1.5 max-h-40 overflow-y-auto pr-1 text-xs"></div>
+                <div class="text-xs font-bold text-stone-600 mb-2">Evaluasi Jawaban Ronde Ini:</div>
+                <div id="revealSubmissionsList" class="space-y-1.5 max-h-44 overflow-y-auto pr-1 text-xs"></div>
             </div>
 
-            <!-- Peringkat Sementara -->
             <div class="mb-5">
                 <div class="text-xs font-bold text-stone-600 mb-2">Peringkat Sementara:</div>
                 <div id="revealStandingsList" class="space-y-1.5 max-h-40 overflow-y-auto pr-1 text-xs"></div>
@@ -198,10 +180,10 @@
                     Tutup
                 </button>
                 <button type="button" id="btnPrepareNextRound" class="hidden btn-pill w-full sm:w-auto px-5 py-2.5 rounded-full bg-resort-emerald hover:bg-emerald-800 text-white text-xs font-bold shadow-sm transition flex items-center justify-center gap-1.5">
-                    <i class="fa-solid fa-sliders"></i> Pilih Tema &amp; Mulai Ronde Baru
+                    <i class="fa-solid fa-sliders"></i> Pilih Tema Ronde Baru
                 </button>
                 <span id="revealWaitingHostNote" class="text-xs font-semibold text-stone-500 text-center sm:text-right">
-                    Menunggu Game Master memilih tema ronde berikutnya...
+                    Menunggu Room Master memilih tema ronde berikutnya...
                 </span>
             </div>
         </div>
@@ -210,48 +192,35 @@
     <!-- MAIN CONTAINER -->
     <main class="max-w-6xl mx-auto px-3.5 sm:px-6 pt-5 sm:pt-8">
 
-        <!-- SECTION HEADER -->
         <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-5">
             <div>
                 <span class="text-xs font-bold uppercase tracking-widest text-resort-gold flex items-center gap-1.5">
                     <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span> Live Realtime Game
                 </span>
                 <h1 class="font-serif font-bold text-2xl sm:text-3xl text-resort-charcoal mt-1">ABCD — 1 Ronde, 1 Pemenang</h1>
-                <p class="text-stone-700 text-sm mt-1">AI menilai seluruh jawaban ronde lalu menentukan <strong>1 pemenang</strong> yang di-<em>reveal</em> oleh Game Master. Tiap ronde bebas pilih tema baru.</p>
+                <p class="text-stone-700 text-sm mt-1">Huruf diundi otomatis tiap ronde. AI menilai semua jawaban lalu menentukan <strong>1 pemenang</strong> yang di-<em>reveal</em> oleh Room Master.</p>
             </div>
         </div>
 
-        <!-- LANDING VIEW (BUAT ROOM / GABUNG ROOM) -->
+        <!-- LANDING VIEW -->
         <div id="landingView" class="max-w-3xl mx-auto grid md:grid-cols-2 gap-5 py-2">
-            <!-- Game Master Card -->
+            <!-- Room Master Card (Tanpa Password) -->
             <div class="resort-card p-6 sm:p-8 rounded-3xl flex flex-col justify-between">
                 <div>
                     <div class="w-12 h-12 bg-emerald-50 border border-emerald-200 text-resort-emerald rounded-2xl flex items-center justify-center text-xl mb-4">
                         <i class="fa-solid fa-crown"></i>
                     </div>
-                    <h2 class="font-serif text-xl font-bold text-resort-charcoal mb-2">Buat Room (Game Master)</h2>
+                    <h2 class="font-serif text-xl font-bold text-resort-charcoal mb-2">Buat Room (Room Master)</h2>
                     <p class="text-sm text-stone-600 mb-4 leading-relaxed">
-                        Buat room baru, tentukan tema, bahasa, dan timer mulai 10 detik, nilai semua jawaban dengan AI, lalu <em>reveal</em> pemenang ronde.
+                        Langsung buat room tanpa password, pilih tema dan durasi timer, lalu <em>reveal</em> pemenang pilihan AI di tiap ronde.
                     </p>
-                    <div class="space-y-3 mb-5">
-                        <div>
-                            <label for="inputHostName" class="block text-xs font-bold text-stone-600 mb-1">
-                                Nama Game Master <span class="text-rose-500">*</span>
-                            </label>
-                            <input type="text" id="inputHostName" placeholder="Contoh: Kak Rina"
-                                class="w-full px-4 py-2.5 text-sm font-semibold border border-stone-300 rounded-2xl focus:outline-none focus:border-resort-emerald" />
-                        </div>
-                        <div>
-                            <label for="inputTeacherPin" class="block text-xs font-bold text-stone-600 mb-1">
-                                <i class="fa-solid fa-lock text-resort-emerald mr-1"></i> PIN Game Master <span class="text-rose-500">*</span>
-                            </label>
-                            <input type="password" id="inputTeacherPin" inputmode="numeric" maxlength="12" placeholder="PIN hari ini (DDMMYY)"
-                                onkeydown="if(event.key==='Enter'){ event.preventDefault(); document.getElementById('btnStartTeacher').click(); }"
-                                class="w-full px-4 py-2.5 text-center font-mono text-base font-bold tracking-widest border border-stone-300 rounded-2xl focus:outline-none focus:border-resort-emerald" />
-                            <p id="teacherPinError" class="hidden text-xs font-bold text-rose-600 text-center mt-1">
-                                <i class="fa-solid fa-circle-exclamation mr-1"></i> PIN salah.
-                            </p>
-                        </div>
+                    <div class="mb-5">
+                        <label for="inputHostName" class="block text-xs font-bold text-stone-600 mb-1">
+                            Nama Room Master <span class="text-rose-500">*</span>
+                        </label>
+                        <input type="text" id="inputHostName" placeholder="Contoh: Kak Rina"
+                            onkeydown="if(event.key==='Enter'){ event.preventDefault(); document.getElementById('btnStartTeacher').click(); }"
+                            class="w-full px-4 py-2.5 text-sm font-semibold border border-stone-300 rounded-2xl focus:outline-none focus:border-resort-emerald" />
                     </div>
                 </div>
                 <button id="btnStartTeacher" class="btn-pill w-full py-3.5 px-4 bg-resort-emerald hover:bg-emerald-800 text-white font-bold text-sm rounded-full shadow-sm transition flex items-center justify-center gap-2">
@@ -267,7 +236,7 @@
                     </div>
                     <h2 class="font-serif text-xl font-bold text-resort-charcoal mb-2">Gabung Room (Pemain)</h2>
                     <p class="text-sm text-stone-600 mb-4 leading-relaxed">
-                        Masukkan kode room 6 karakter dari Game Master dan namamu untuk bergabung ke permainan.
+                        Masukkan kode room 6 karakter dari Room Master dan namamu untuk bergabung ke permainan.
                     </p>
                     <div class="space-y-3 mb-5">
                         <div>
@@ -294,7 +263,7 @@
                 <div class="w-16 h-16 bg-amber-100 text-amber-600 rounded-full flex items-center justify-center text-2xl mx-auto mb-4">
                     <i class="fa-solid fa-hourglass-half animate-pulse"></i>
                 </div>
-                <h2 class="font-serif text-xl font-bold text-resort-charcoal mb-2">Menunggu Persetujuan Game Master</h2>
+                <h2 class="font-serif text-xl font-bold text-resort-charcoal mb-2">Menunggu Persetujuan Room Master</h2>
                 <p class="text-sm text-stone-600 mb-6 leading-relaxed">
                     Halo <strong id="waitingStudentNameDisplay" class="text-resort-charcoal">Pemain</strong>, permintaan masuk ke room <span id="waitingRoomCodeDisplay" class="font-mono font-bold text-resort-emerald">------</span> sudah dikirim.
                 </p>
@@ -304,20 +273,19 @@
             </div>
         </div>
 
-        <!-- GAME MASTER VIEW -->
+        <!-- ROOM MASTER VIEW -->
         <div id="teacherView" class="hidden flex-col gap-4 relative">
             <div id="teacherToastContainer" class="fixed top-20 right-4 z-[60] flex flex-col gap-2.5 pointer-events-none max-w-xs w-full"></div>
 
-            <!-- Kontrol Tema, Bahasa, Timer (min 10s), Huruf & Reveal Pemenang -->
             <div class="bg-white p-5 rounded-3xl border border-stone-200 shadow-2xs space-y-4">
                 <div class="flex flex-wrap items-center justify-between gap-3">
                     <div class="flex flex-wrap items-center gap-2">
                         <span class="px-3 py-1 bg-amber-100 border border-amber-300 text-amber-900 rounded-full text-xs font-extrabold">
-                            <i class="fa-solid fa-crown mr-1"></i> GAME MASTER
+                            <i class="fa-solid fa-crown mr-1"></i> ROOM MASTER
                         </span>
                         <span class="text-xs sm:text-sm text-stone-600">
                             Ronde <strong id="masterRoundNum" class="text-resort-charcoal">1</strong> •
-                            Huruf: <strong id="masterActiveLetter" class="text-resort-emerald text-base">A</strong> •
+                            Huruf Otomatis: <strong id="masterActiveLetter" class="text-resort-emerald text-base">-</strong> •
                             Tema: <strong id="masterActiveThemeLabel" class="text-stone-800">Nama Kota</strong> •
                             Bahasa: <strong id="masterActiveLangLabel" class="text-stone-800">Indonesia</strong>
                         </span>
@@ -333,8 +301,8 @@
                     </div>
                 </div>
 
-                <!-- Baris 1: Pilih Tema Ronde Ini, Bahasa, Timer (min 10s), Huruf -->
-                <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-3 pt-2 border-t border-stone-100">
+                <!-- Baris 1: Tema, Bahasa, Timer (min 10s), Tombol Acak & Mulai Ronde -->
+                <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-3 pt-2 border-t border-stone-100 items-end">
                     <div>
                         <label class="block text-xs font-bold text-stone-600 mb-1">Tema Ronde Ini (1 Jawaban)</label>
                         <select id="selectTheme" class="w-full px-3 py-2.5 bg-resort-sand border border-stone-300 rounded-2xl text-xs sm:text-sm font-bold text-resort-charcoal focus:outline-none focus:border-resort-emerald">
@@ -371,32 +339,20 @@
                     </div>
 
                     <div>
-                        <label class="block text-xs font-bold text-stone-600 mb-1">Huruf Awal</label>
-                        <div class="flex items-center gap-2">
-                            <select id="selectLetter" class="w-full px-3 py-2.5 bg-resort-sand border border-stone-300 rounded-2xl font-bold text-resort-charcoal focus:outline-none focus:border-resort-emerald"></select>
-                            <button type="button" id="btnRandomLetter" title="Acak Huruf &amp; Tampilkan Animasi" class="btn-pill px-3 py-2.5 bg-amber-100 hover:bg-amber-200 text-amber-950 border border-amber-300 rounded-2xl text-xs font-bold shrink-0">
-                                <i class="fa-solid fa-dice"></i>
-                            </button>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Baris 2: Input Tema Kustom (jika dipilih) + Tombol Mulai Ronde -->
-                <div class="grid md:grid-cols-12 gap-3 items-end">
-                    <div id="customThemeWrap" class="hidden md:col-span-9">
-                        <label class="block text-xs font-bold text-stone-600 mb-1">Nama Tema Kustom Ronde Ini</label>
-                        <input type="text" id="inputCustomTheme" placeholder="Contoh: Nama Sungai, Alat Musik, Planet/Bintang..."
-                            class="w-full px-3.5 py-2.5 bg-resort-sand border border-stone-300 rounded-2xl text-xs sm:text-sm font-semibold text-resort-charcoal focus:outline-none focus:border-resort-emerald" />
-                    </div>
-                    <div id="startRoundBtnCol" class="md:col-span-12">
                         <button type="button" id="btnStartRound" class="btn-pill w-full py-2.5 px-4 bg-resort-emerald hover:bg-emerald-800 text-white font-bold text-xs sm:text-sm rounded-2xl shadow-sm transition flex items-center justify-center gap-2">
-                            <i class="fa-solid fa-play"></i> <span id="startRoundBtnText">Mulai Ronde</span>
+                            <i class="fa-solid fa-dice"></i> <span id="startRoundBtnText">Acak Huruf &amp; Mulai</span>
                         </button>
                     </div>
                 </div>
+
+                <!-- Baris 2: Input Tema Kustom (jika dipilih) -->
+                <div id="customThemeWrap" class="hidden">
+                    <label class="block text-xs font-bold text-stone-600 mb-1">Nama Tema Kustom Ronde Ini</label>
+                    <input type="text" id="inputCustomTheme" placeholder="Contoh: Nama Sungai, Alat Musik, Planet/Bintang..."
+                        class="w-full px-3.5 py-2.5 bg-resort-sand border border-stone-300 rounded-2xl text-xs sm:text-sm font-semibold text-resort-charcoal focus:outline-none focus:border-resort-emerald" />
+                </div>
             </div>
 
-            <!-- Grid Utama: Arena Main + Leaderboard & Waiting Room -->
             <div class="grid lg:grid-cols-3 gap-4">
                 <div class="lg:col-span-2 space-y-4">
                     <div id="masterPlayCard" class="bg-white rounded-3xl border border-stone-200 p-5 shadow-2xs">
@@ -406,7 +362,7 @@
                                     Tema: <strong id="masterBoardTheme">Nama Kota</strong>
                                 </span>
                                 <h3 class="font-serif font-bold text-lg text-resort-charcoal">
-                                    Huruf <span id="masterBoardLetter" class="text-resort-emerald">A</span> • Ronde <span id="masterBoardRound">1</span>
+                                    Huruf <span id="masterBoardLetter" class="text-resort-emerald">-</span> • Ronde <span id="masterBoardRound">1</span>
                                 </h3>
                             </div>
                             <div class="flex items-center gap-2">
@@ -426,11 +382,10 @@
                             </button>
                         </form>
                         <div id="masterSubmittedNotice" class="hidden mt-3 px-4 py-2.5 rounded-2xl bg-emerald-50 border border-emerald-200 text-xs font-bold text-emerald-900">
-                            Jawabanmu sudah masuk. Tunggu proses penilaian AI &amp; reveal pemenang dari Game Master.
+                            Jawabanmu sudah masuk. Tunggu proses penilaian AI &amp; reveal pemenang dari Room Master.
                         </div>
                     </div>
 
-                    <!-- Jawaban Masuk Ronde Ini (Menunggu Reveal) -->
                     <div class="bg-white rounded-3xl border border-stone-200 p-5 shadow-2xs">
                         <h3 class="font-bold text-sm text-resort-charcoal mb-3 flex items-center gap-2">
                             <i class="fa-solid fa-inbox text-resort-emerald"></i> Jawaban Masuk Ronde Ini
@@ -441,7 +396,6 @@
                     </div>
                 </div>
 
-                <!-- Sidebar Kanan: Leaderboard & Waiting Room -->
                 <div class="space-y-4">
                     <div class="bg-white rounded-3xl border border-stone-200 p-4 shadow-2xs">
                         <h3 class="font-bold text-sm text-resort-charcoal border-b border-stone-100 pb-2.5 mb-3 flex items-center gap-2">
@@ -474,7 +428,7 @@
                 <div class="flex flex-wrap items-center gap-2">
                     <span class="px-3 py-1 bg-emerald-50 border border-emerald-200 text-resort-emerald rounded-full text-xs font-bold">PEMAIN</span>
                     <span class="text-xs sm:text-sm text-stone-600">
-                        Ronde <strong id="studentRoundNum">1</strong> • Huruf: <strong id="studentLetterBadge" class="text-resort-emerald text-base">A</strong> •
+                        Ronde <strong id="studentRoundNum">1</strong> • Huruf Otomatis: <strong id="studentLetterBadge" class="text-resort-emerald text-base">-</strong> •
                         <span id="studentMetaInfo" class="text-xs font-bold text-stone-700">Nama Kota • ID</span>
                     </span>
                 </div>
@@ -490,7 +444,7 @@
                 <div class="lg:col-span-2 bg-white rounded-3xl border border-stone-200 p-5 sm:p-6 shadow-2xs">
                     <div id="playerWaitingRoundBanner" class="bg-amber-50 border border-amber-200 rounded-2xl p-4 mb-4 text-center">
                         <p id="playerWaitingBannerText" class="text-xs sm:text-sm font-bold text-amber-900">
-                            <i class="fa-solid fa-hourglass-start mr-1"></i> Menunggu Game Master memulai ronde...
+                            <i class="fa-solid fa-hourglass-start mr-1"></i> Menunggu Room Master mengacak huruf &amp; memulai ronde...
                         </p>
                     </div>
 
@@ -503,11 +457,10 @@
                     </form>
 
                     <div id="playerSubmittedNotice" class="hidden mt-4 px-4 py-3 rounded-2xl bg-emerald-50 border border-emerald-200 text-xs font-bold text-emerald-900 text-center">
-                        Jawaban terkirim! Pemenang ronde akan diumumkan saat Game Master melakukan Reveal.
+                        Jawaban terkirim! Pemenang ronde akan diumumkan saat Room Master melakukan Reveal.
                     </div>
                 </div>
 
-                <!-- Leaderboard Pemain -->
                 <div class="bg-white rounded-3xl border border-stone-200 p-4 shadow-2xs h-fit">
                     <h3 class="font-bold text-sm text-resort-charcoal border-b border-stone-100 pb-2.5 mb-3 flex items-center gap-2">
                         <i class="fa-solid fa-trophy text-resort-gold"></i> Leaderboard
@@ -524,7 +477,7 @@
     <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
     import { getAuth, signInAnonymously } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
-    import { getDatabase, ref, set, get, update, onValue, push, remove, onChildAdded, runTransaction } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-database.js";
+    import { getDatabase, ref, set, get, update, onValue, push, remove, onChildAdded, runTransaction, serverTimestamp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-database.js";
 
     const GAS_WEBAPP_URL = "https://script.google.com/macros/s/AKfycbzqyE1WhnOnT-TuImdtda5_0W4iKWeIgRA5KO4nEKhP-yT9DqR1M5T6FWJ6q4UnCzCN/exec";
     const ALPHABET = "ABCDEFGHIJKLMNOPQRSTUVWXYZ".split("");
@@ -556,7 +509,7 @@
     let studentRequestId = "";
 
     let activeTheme = "Nama Kota";
-    let activeLetter = "A";
+    let activeLetter = "";
     let activeRound = 1;
     let activeLanguage = "id";
     let activeDuration = 10;
@@ -572,19 +525,13 @@
     let lastRevealedRoundKey = "";
     let countdownInterval = null;
 
-    // Isi dropdown huruf A-Z
-    const selectLetterEl = document.getElementById("selectLetter");
-    ALPHABET.forEach((ch) => {
-      const opt = document.createElement("option");
-      opt.value = ch;
-      opt.textContent = ch;
-      selectLetterEl.appendChild(opt);
-    });
+    function pickRandomLetter() {
+      return ALPHABET[Math.floor(Math.random() * ALPHABET.length)];
+    }
 
     function syncCustomThemeVisibility() {
       const isCustom = document.getElementById("selectTheme").value === "Kustom";
       document.getElementById("customThemeWrap").classList.toggle("hidden", !isCustom);
-      document.getElementById("startRoundBtnCol").className = isCustom ? "md:col-span-3" : "md:col-span-12";
     }
     document.getElementById("selectTheme").addEventListener("change", syncCustomThemeVisibility);
 
@@ -614,7 +561,7 @@
       const maxTicks = Math.max(8, Math.floor(durationMs / 85));
       const spinTimer = setInterval(() => {
         ticks++;
-        const randCh = ALPHABET[Math.floor(Math.random() * ALPHABET.length)];
+        const randCh = pickRandomLetter();
         box.textContent = ticks >= maxTicks ? finalLetter : randCh;
         box.classList.remove("animate-slot");
         void box.offsetWidth;
@@ -632,22 +579,10 @@
       }, 85);
     }
 
-    document.getElementById("btnRandomLetter").addEventListener("click", () => {
-      const chosen = ALPHABET[Math.floor(Math.random() * ALPHABET.length)];
-      selectLetterEl.value = chosen;
-      const themeLabel = getChosenThemeFromMaster();
-      const langLabel = LANG_LABELS[document.getElementById("selectLanguage").value] || "Indonesia";
-      playLetterSpinPopup(
-        chosen,
-        `Tema: ${themeLabel} • Bahasa: ${langLabel}`,
-        "Klik Mulai Ronde untuk membuka papan jawaban pemain."
-      );
-    });
-
     function openWinnerRevealModal(roundObj, roundNum, letterVal, themeVal, langVal, isHost) {
       const modal = document.getElementById("winnerRevealModal");
       document.getElementById("revealRoundNum").textContent = roundNum;
-      document.getElementById("revealLetterVal").textContent = letterVal;
+      document.getElementById("revealLetterVal").textContent = letterVal || "-";
       document.getElementById("revealThemeMeta").textContent = `Tema: ${themeVal} • Bahasa: ${LANG_LABELS[langVal] || langVal}`;
 
       const winnerName = roundObj?.winnerName || "Tidak Ada Pemenang";
@@ -658,25 +593,51 @@
       document.getElementById("revealWinnerAnswerBadge").textContent = roundObj?.winnerName ? `+${pts} Poin untuk Pemenang` : "0 Poin";
       document.getElementById("revealWinnerReason").textContent = reason;
 
-      // Daftar semua jawaban ronde ini
-      const subsMap = roundObj?.submissions || {};
-      const subsList = Object.entries(subsMap).map(([sUid, sVal]) => ({ uid: sUid, ...sVal }));
+      const evalsList = Array.isArray(roundObj?.evaluations) && roundObj.evaluations.length
+        ? roundObj.evaluations
+        : Object.entries(roundObj?.submissions || {}).map(([sUid, sVal]) => ({
+            uid: sUid,
+            player: sVal.player,
+            answer: sVal.answer,
+            valid: null,
+            isWinner: Boolean(roundObj?.winnerUid && String(roundObj.winnerUid) === String(sUid)),
+            note: ""
+          }));
+
       const subsEl = document.getElementById("revealSubmissionsList");
-      if (!subsList.length) {
+      if (!evalsList.length) {
         subsEl.innerHTML = `<p class="text-stone-400 italic text-center py-2">Tidak ada jawaban masuk.</p>`;
       } else {
-        subsEl.innerHTML = subsList.map((s) => {
-          const isWinner = roundObj?.winnerUid && String(roundObj.winnerUid) === String(s.uid);
+        subsEl.innerHTML = evalsList.map((ev) => {
+          const isWinner = Boolean(ev.isWinner || (roundObj?.winnerUid && String(roundObj.winnerUid) === String(ev.uid)));
+          let rowCls = "bg-stone-50 border-stone-200 text-stone-700";
+          let badgeHtml = `<span class="px-2 py-0.5 rounded-full bg-stone-200 text-stone-600 text-[10px] font-bold shrink-0">Dinilai</span>`;
+
+          if (isWinner) {
+            rowCls = "bg-amber-50 border-amber-300 text-amber-950";
+            badgeHtml = `<span class="px-2 py-0.5 rounded-full bg-amber-400 text-stone-950 text-[10px] font-extrabold shrink-0">PEMENANG +${pts}</span>`;
+          } else if (ev.valid === true) {
+            rowCls = "bg-emerald-50 border-emerald-200 text-emerald-950";
+            badgeHtml = `<span class="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-[10px] font-bold shrink-0">Valid</span>`;
+          } else if (ev.valid === false) {
+            rowCls = "bg-rose-50 border-rose-200 text-rose-950";
+            badgeHtml = `<span class="px-2 py-0.5 rounded-full bg-rose-100 text-rose-700 text-[10px] font-bold shrink-0">Tidak Valid</span>`;
+          }
+
           return `
-            <div class="flex items-center justify-between px-3 py-2 rounded-xl border ${isWinner ? "bg-amber-50 border-amber-300 font-bold text-amber-950" : "bg-stone-50 border-stone-200 text-stone-700"}">
-              <span class="truncate">${escapeHtml(s.player)}: <strong class="text-resort-emerald">${escapeHtml(s.answer || "—")}</strong></span>
-              ${isWinner ? '<span class="px-2 py-0.5 rounded-full bg-amber-400 text-stone-950 text-[10px] font-extrabold shrink-0">PEMENANG +10</span>' : ""}
+            <div class="px-3 py-2 rounded-xl border ${rowCls}">
+              <div class="flex items-center justify-between gap-2">
+                <span class="font-bold truncate">
+                  ${escapeHtml(ev.player)}: <strong class="${isWinner ? "text-amber-900" : "text-resort-emerald"}">${escapeHtml(ev.answer || "—")}</strong>
+                </span>
+                ${badgeHtml}
+              </div>
+              ${ev.note ? `<p class="text-[11px] opacity-80 mt-0.5">${escapeHtml(ev.note)}</p>` : ""}
             </div>
           `;
         }).join("");
       }
 
-      // Peringkat sementara
       const sorted = Object.values(latestPlayersMap || {}).sort(
         (a, b) => (b.totalPoints || 0) - (a.totalPoints || 0) || (b.wins || 0) - (a.wins || 0)
       );
@@ -712,7 +673,6 @@
       const modal = document.getElementById("winnerRevealModal");
       modal.classList.add("hidden");
       modal.classList.remove("flex");
-      // Kembali ke mode siap pilih tema/huruf baru di panel Game Master
       await update(ref(db, `rooms/${currentRoom}`), {
         status: "lobby",
         endsAt: 0
@@ -724,7 +684,17 @@
       if (currentRole !== "master" || !currentRoom) return;
       const btn = document.getElementById("btnJudgeAndReveal");
       btn.disabled = true;
-      btn.innerHTML = `<i class="fa-solid fa-spinner fa-spin mr-1.5"></i> AI Menilai...`;
+
+      const startedAt = Date.now();
+      const updateBtnLabel = () => {
+        const sec = Math.floor((Date.now() - startedAt) / 1000);
+        btn.innerHTML = `<i class="fa-solid fa-spinner fa-spin mr-1.5"></i> AI Menilai... (${sec}s)`;
+      };
+      updateBtnLabel();
+      const progressTimer = setInterval(updateBtnLabel, 1000);
+
+      const controller = new AbortController();
+      const timeoutId = setTimeout(() => controller.abort(), 15000);
 
       try {
         await update(ref(db, `rooms/${currentRoom}`), { status: "judging" });
@@ -736,12 +706,13 @@
           uid: sUid,
           player: sVal.player,
           answer: sVal.answer,
-          submittedAt: sVal.submittedAt || 0
+          submittedAt: Number(sVal.submittedAt || 0)
         }));
 
         const res = await fetch(GAS_WEBAPP_URL, {
           method: "POST",
           headers: { "Content-Type": "text/plain;charset=utf-8" },
+          signal: controller.signal,
           body: JSON.stringify({
             action: "evaluate_round",
             sessionId: currentRoom,
@@ -752,6 +723,7 @@
             submissions: submissionsArr
           })
         });
+
         const aiRes = await res.json();
         if (aiRes.status !== "ok") {
           throw new Error(aiRes.message || "Gagal menilai ronde oleh AI.");
@@ -761,41 +733,53 @@
         const winnerName = aiRes.winnerName || null;
         const pointsAwarded = winnerUid ? Number(aiRes.pointsAwarded || 10) : 0;
         const reason = aiRes.reason || (winnerName ? `${winnerName} menang ronde ini.` : "Tidak ada pemenang di ronde ini.");
+        const evaluations = Array.isArray(aiRes.evaluations) ? aiRes.evaluations : [];
+        const revealId = `${activeRound}-${Date.now()}`;
+
+        const dbWrites = [
+          update(ref(db, `rooms/${currentRoom}/rounds/${activeRound}`), {
+            winnerUid,
+            winnerName,
+            pointsAwarded,
+            reason,
+            evaluations,
+            revealedAt: serverTimestamp(),
+            revealId
+          }),
+          update(ref(db, `rooms/${currentRoom}`), {
+            status: "revealed",
+            latestRevealId: revealId
+          })
+        ];
 
         if (winnerUid && pointsAwarded > 0) {
           const prevWinnerPoints = Number(roundData.pointsAwarded || 0);
           const deltaPoints = pointsAwarded - prevWinnerPoints;
           if (deltaPoints !== 0) {
-            await runTransaction(ref(db, `rooms/${currentRoom}/players/${winnerUid}`), (curr) => {
-              const prev = curr || { name: winnerName, role: "player", totalPoints: 0, wins: 0 };
-              return {
-                name: prev.name || winnerName,
-                role: prev.role || "player",
-                totalPoints: Math.max(0, (prev.totalPoints || 0) + deltaPoints),
-                wins: prevWinnerPoints > 0 ? (prev.wins || 1) : ((prev.wins || 0) + 1)
-              };
-            });
+            dbWrites.push(
+              runTransaction(ref(db, `rooms/${currentRoom}/players/${winnerUid}`), (curr) => {
+                const prev = curr || { name: winnerName, role: "player", totalPoints: 0, wins: 0 };
+                return {
+                  name: prev.name || winnerName,
+                  role: prev.role || "player",
+                  totalPoints: Math.max(0, (prev.totalPoints || 0) + deltaPoints),
+                  wins: prevWinnerPoints > 0 ? (prev.wins || 1) : ((prev.wins || 0) + 1)
+                };
+              })
+            );
           }
         }
 
-        const revealId = `${activeRound}-${Date.now()}`;
-        await update(ref(db, `rooms/${currentRoom}/rounds/${activeRound}`), {
-          winnerUid,
-          winnerName,
-          pointsAwarded,
-          reason,
-          revealedAt: Date.now(),
-          revealId
-        });
-
-        await update(ref(db, `rooms/${currentRoom}`), {
-          status: "revealed",
-          latestRevealId: revealId
-        });
+        await Promise.all(dbWrites);
       } catch (err) {
-        alert("Gagal menilai & reveal pemenang: " + (err?.message || "unknown error"));
+        const msg = err?.name === "AbortError"
+          ? "Waktu tunggu penilaian AI habis (15 detik). Coba klik lagi."
+          : (err?.message || "unknown error");
+        alert("Gagal menilai & reveal pemenang: " + msg);
         await update(ref(db, `rooms/${currentRoom}`), { status: "playing" });
       } finally {
+        clearTimeout(timeoutId);
+        clearInterval(progressTimer);
         btn.disabled = false;
         btn.innerHTML = `<i class="fa-solid fa-wand-magic-sparkles mr-1.5"></i> Nilai AI &amp; Reveal Pemenang`;
       }
@@ -887,14 +871,6 @@
       return code;
     }
 
-    function getTodayPin() {
-      const now = new Date();
-      const dd = String(now.getDate()).padStart(2, "0");
-      const mm = String(now.getMonth() + 1).padStart(2, "0");
-      const yy = String(now.getFullYear()).slice(-2);
-      return `${dd}${mm}${yy}`;
-    }
-
     function showToast(title, name, subtitle) {
       const container = document.getElementById("teacherToastContainer");
       if (!container) return;
@@ -919,13 +895,14 @@
     }
 
     function buildSingleAnswerInput(containerEl, themeName, letter, disabled) {
+      const letterDisplay = letter || "-";
       containerEl.innerHTML = `
         <div>
           <label class="block text-xs font-bold text-stone-700 mb-1">
-            Jawabanmu (${escapeHtml(themeName)} • Huruf ${escapeHtml(letter)})
+            Jawabanmu (${escapeHtml(themeName)} • Huruf ${escapeHtml(letterDisplay)})
           </label>
           <input type="text" ${disabled ? "disabled" : ""}
-            placeholder="Ketik 1 ${escapeHtml(themeName)} berawalan ${escapeHtml(letter)}..."
+            placeholder="${letter ? `Ketik 1 ${escapeHtml(themeName)} berawalan ${escapeHtml(letterDisplay)}...` : "Tunggu huruf diundi otomatis oleh Room Master..."}"
             class="single-answer-input w-full px-4 py-3 bg-resort-sand border border-stone-300 rounded-2xl text-sm sm:text-base font-bold text-resort-charcoal disabled:bg-stone-100 disabled:text-stone-400 focus:outline-none focus:border-resort-emerald" />
         </div>
       `;
@@ -943,7 +920,7 @@
       await set(ref(db, `rooms/${currentRoom}/rounds/${activeRound}/submissions/${uid}`), {
         player: playerName,
         answer: trimmed,
-        submittedAt: Date.now()
+        submittedAt: serverTimestamp()
       });
     }
 
@@ -969,28 +946,17 @@
       `).join("");
     }
 
-    // ================= GAME MASTER ACTIONS =================
+    // ================= ROOM MASTER ACTIONS (TANPA PASSWORD) =================
     document.getElementById("btnStartTeacher").addEventListener("click", async () => {
       const btn = document.getElementById("btnStartTeacher");
       const nameEl = document.getElementById("inputHostName");
-      const pinEl = document.getElementById("inputTeacherPin");
-      const errEl = document.getElementById("teacherPinError");
-
       const hostName = (nameEl.value || "").trim();
-      const enteredPin = (pinEl.value || "").trim();
 
       if (!hostName) {
-        alert("Masukkan nama Game Master terlebih dahulu.");
+        alert("Masukkan nama Room Master terlebih dahulu.");
         nameEl.focus();
         return;
       }
-      if (enteredPin !== getTodayPin()) {
-        errEl.classList.remove("hidden");
-        pinEl.classList.add("border-rose-500", "animate-shake");
-        setTimeout(() => pinEl.classList.remove("animate-shake"), 400);
-        return;
-      }
-      errEl.classList.add("hidden");
 
       btn.disabled = true;
       btn.innerHTML = `<i class="fa-solid fa-spinner fa-spin"></i> Membuat Room...`;
@@ -1000,7 +966,7 @@
         currentRoom = generateRoomCode();
         currentRole = "master";
         playerName = hostName;
-        activeLetter = selectLetterEl.value || "A";
+        activeLetter = "";
         activeTheme = getChosenThemeFromMaster();
         activeLanguage = document.getElementById("selectLanguage").value || "id";
         activeDuration = Math.max(10, Number(document.getElementById("selectDuration").value || 10));
@@ -1020,7 +986,7 @@
           spinId: "",
           latestRevealId: "",
           status: roomStatus,
-          createdAt: Date.now()
+          createdAt: serverTimestamp()
         }));
 
         await set(ref(db, `rooms/${currentRoom}/players/${authUid}`), {
@@ -1048,9 +1014,10 @@
       }
     });
 
+    // Acak huruf otomatis & mulai ronde
     document.getElementById("btnStartRound").addEventListener("click", async () => {
       if (currentRole !== "master" || !currentRoom) return;
-      const letter = selectLetterEl.value;
+      const randomLetter = pickRandomLetter();
       const themeVal = getChosenThemeFromMaster();
       const langKey = document.getElementById("selectLanguage").value || "id";
       const durVal = Math.max(10, Number(document.getElementById("selectDuration").value || 10));
@@ -1059,10 +1026,10 @@
         ? 1
         : activeRound + 1;
       const endsAt = Date.now() + durVal * 1000;
-      const spinId = `${nextRound}-${letter}-${Date.now()}`;
+      const spinId = `${nextRound}-${randomLetter}-${Date.now()}`;
 
       await update(ref(db, `rooms/${currentRoom}`), {
-        letter,
+        letter: randomLetter,
         round: nextRound,
         theme: themeVal,
         language: langKey,
@@ -1096,7 +1063,7 @@
         if (!data) return;
         latestRoomData = data;
 
-        activeLetter = data.letter || "A";
+        activeLetter = data.letter || "";
         activeRound = Number(data.round || 1);
         activeTheme = data.theme || "Nama Kota";
         activeLanguage = data.language || "id";
@@ -1108,15 +1075,15 @@
         const langLabel = LANG_LABELS[activeLanguage] || "Indonesia";
 
         document.getElementById("masterRoundNum").textContent = activeRound;
-        document.getElementById("masterActiveLetter").textContent = activeLetter;
+        document.getElementById("masterActiveLetter").textContent = activeLetter || "-";
         document.getElementById("masterActiveThemeLabel").textContent = activeTheme;
         document.getElementById("masterActiveLangLabel").textContent = langLabel;
         document.getElementById("masterBoardTheme").textContent = activeTheme;
-        document.getElementById("masterBoardLetter").textContent = activeLetter;
+        document.getElementById("masterBoardLetter").textContent = activeLetter || "-";
         document.getElementById("masterBoardRound").textContent = activeRound;
-        document.getElementById("startRoundBtnText").textContent = data.rounds?.[activeRound] ? "Mulai Ronde Berikutnya" : "Mulai Ronde";
+        document.getElementById("startRoundBtnText").textContent = data.rounds?.[activeRound] ? "Acak Huruf & Ronde Baru" : "Acak Huruf & Mulai";
 
-        if (data.spinId && data.spinId !== lastSpinAnimKey && roomStatus === "playing") {
+        if (data.spinId && data.spinId !== lastSpinAnimKey && roomStatus === "playing" && activeLetter) {
           lastSpinAnimKey = data.spinId;
           playLetterSpinPopup(
             activeLetter,
@@ -1308,7 +1275,7 @@
             return;
           }
           if (rVal.status === "declined") {
-            alert("Permintaan gabung ditolak oleh Game Master.");
+            alert("Permintaan gabung ditolak oleh Room Master.");
             await remove(reqRef);
             location.reload();
           } else if (rVal.status === "approved" && !admitted) {
@@ -1350,12 +1317,12 @@
       onValue(ref(db, `rooms/${currentRoom}`), (snap) => {
         const data = snap.val();
         if (!data) {
-          alert("Room telah ditutup oleh Game Master.");
+          alert("Room telah ditutup oleh Room Master.");
           location.reload();
           return;
         }
 
-        activeLetter = data.letter || "A";
+        activeLetter = data.letter || "";
         activeRound = Number(data.round || 1);
         activeTheme = data.theme || "Nama Kota";
         activeLanguage = data.language || "id";
@@ -1366,10 +1333,10 @@
 
         const langLabel = LANG_LABELS[activeLanguage] || "Indonesia";
         document.getElementById("studentRoundNum").textContent = activeRound;
-        document.getElementById("studentLetterBadge").textContent = activeLetter;
+        document.getElementById("studentLetterBadge").textContent = activeLetter || "-";
         document.getElementById("studentMetaInfo").textContent = `${activeTheme} • ${langLabel}`;
 
-        if (data.spinId && data.spinId !== lastSpinAnimKey && roomStatus === "playing") {
+        if (data.spinId && data.spinId !== lastSpinAnimKey && roomStatus === "playing" && activeLetter) {
           lastSpinAnimKey = data.spinId;
           document.getElementById("winnerRevealModal").classList.add("hidden");
           document.getElementById("winnerRevealModal").classList.remove("flex");
@@ -1391,7 +1358,7 @@
           } else if (roomStatus === "revealed") {
             bannerTxt.innerHTML = `<i class="fa-solid fa-trophy mr-1"></i> Pemenang ronde sudah di-reveal!`;
           } else {
-            bannerTxt.innerHTML = `<i class="fa-solid fa-hourglass-start mr-1"></i> Menunggu Game Master memilih tema &amp; memulai ronde...`;
+            bannerTxt.innerHTML = `<i class="fa-solid fa-hourglass-start mr-1"></i> Menunggu Room Master mengacak huruf &amp; memulai ronde...`;
           }
         }
 
