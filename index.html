@@ -116,7 +116,7 @@
                     <div class="flex items-center gap-1.5">
                         <span class="font-serif font-bold text-base sm:text-xl tracking-tight text-resort-charcoal truncate">Kaura Learning Centre</span>
                     </div>
-                    <p class="text-[11px] font-semibold text-resort-emerald truncate">Game ABCD Lima Dasar • Juri AI</p>
+                    <p class="text-[11px] font-semibold text-resort-emerald truncate">Game ABCD • 1 Tema 1 Jawaban</p>
                 </div>
             </div>
 
@@ -124,7 +124,7 @@
             <div class="flex items-center gap-2 shrink-0">
                 <div id="navCountdownPill" class="hidden items-center gap-1.5 bg-amber-50 border border-amber-300 px-3 py-1.5 rounded-full">
                     <i class="fa-regular fa-clock text-resort-gold text-xs"></i>
-                    <span id="navCountdownText" class="font-mono font-extrabold text-amber-950 text-xs">00s</span>
+                    <span id="navCountdownText" class="font-mono font-extrabold text-amber-950 text-xs">10s</span>
                 </div>
                 <div id="navRoomBadge" class="hidden items-center gap-1.5 bg-emerald-50 border border-emerald-300 px-3 py-1.5 rounded-full">
                     <span class="text-[11px] text-resort-emerald font-semibold">Room:</span>
@@ -147,10 +147,10 @@
                 A
             </div>
             <p id="spinPopupThemeInfo" class="text-xs font-bold text-stone-600 mt-3">
-                Ronde 1 • Tema: Klasik • Bahasa: Indonesia
+                Ronde 1 • Tema: Nama Kota • Bahasa: Indonesia
             </p>
             <p id="spinPopupSubtext" class="text-[11px] text-stone-500 mt-1">
-                Siapkan jawabanmu secepatnya!
+                Siapkan 1 jawaban terbaikmu secepatnya!
             </p>
         </div>
     </div>
@@ -168,7 +168,6 @@
                 <p class="text-xs text-stone-500 mt-0.5">Rekap poin sementara sebelum masuk ke huruf berikutnya</p>
             </div>
 
-            <!-- Podium / Daftar Peringkat Kahoot Style -->
             <div id="kahootStandingsList" class="space-y-2.5 max-h-80 overflow-y-auto pr-1 mb-6"></div>
 
             <div class="flex flex-col sm:flex-row items-center justify-between gap-2.5 pt-3 border-t border-stone-100">
@@ -194,8 +193,8 @@
                 <span class="text-xs font-bold uppercase tracking-widest text-resort-gold flex items-center gap-1.5">
                     <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span> Live Realtime Game
                 </span>
-                <h1 class="font-serif font-bold text-2xl sm:text-3xl text-resort-charcoal mt-1">ABCD Lima Dasar</h1>
-                <p class="text-stone-700 text-sm mt-1">Isi 5 kategori sesuai tema, bahasa, dan huruf awal sebelum waktu habis. Pertama &amp; valid mendapat <strong>+10 poin</strong>.</p>
+                <h1 class="font-serif font-bold text-2xl sm:text-3xl text-resort-charcoal mt-1">ABCD — 1 Tema, 1 Jawaban</h1>
+                <p class="text-stone-700 text-sm mt-1">Setiap ronde memakai satu tema pilihan Room Master dan cukup isi <strong>1 jawaban</strong>. Pertama &amp; valid mendapat <strong>+10 poin</strong>.</p>
             </div>
         </div>
 
@@ -209,7 +208,7 @@
                     </div>
                     <h2 class="font-serif text-xl font-bold text-resort-charcoal mb-2">Buat Room (Room Master)</h2>
                     <p class="text-sm text-stone-600 mb-4 leading-relaxed">
-                        Buat room baru, tentukan tema, bahasa, dan durasi hitung mundur, lalu kelola ronde serta peringkat sementara pemain.
+                        Buat room baru, tentukan 1 tema, bahasa, dan timer mulai 10 detik, lalu kelola ronde serta peringkat sementara pemain.
                     </p>
                     <div class="space-y-3 mb-5">
                         <div>
@@ -286,7 +285,7 @@
         <div id="teacherView" class="hidden flex-col gap-4 relative">
             <div id="teacherToastContainer" class="fixed top-20 right-4 z-[60] flex flex-col gap-2.5 pointer-events-none max-w-xs w-full"></div>
 
-            <!-- Kontrol Tema, Bahasa, Waktu & Huruf Room Master -->
+            <!-- Kontrol Tema Tunggal, Bahasa, Timer (min 10s) & Huruf Room Master -->
             <div class="bg-white p-5 rounded-3xl border border-stone-200 shadow-2xs space-y-4">
                 <div class="flex flex-wrap items-center justify-between gap-3">
                     <div class="flex flex-wrap items-center gap-2">
@@ -296,7 +295,7 @@
                         <span class="text-xs sm:text-sm text-stone-600">
                             Ronde <strong id="masterRoundNum" class="text-resort-charcoal">1</strong> •
                             Huruf: <strong id="masterActiveLetter" class="text-resort-emerald text-base">A</strong> •
-                            Tema: <strong id="masterActiveThemeLabel" class="text-stone-800">Klasik</strong> •
+                            Tema: <strong id="masterActiveThemeLabel" class="text-stone-800">Nama Kota</strong> •
                             Bahasa: <strong id="masterActiveLangLabel" class="text-stone-800">Indonesia</strong>
                         </span>
                     </div>
@@ -311,16 +310,18 @@
                     </div>
                 </div>
 
-                <!-- Baris 1: Tema, Bahasa, Durasi Hitungan Mundur, Huruf -->
+                <!-- Baris 1: Tema Tunggal, Bahasa, Durasi Hitungan Mundur (mulai 10s), Huruf -->
                 <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-3 pt-2 border-t border-stone-100">
                     <div>
-                        <label class="block text-xs font-bold text-stone-600 mb-1">Tema Permainan</label>
+                        <label class="block text-xs font-bold text-stone-600 mb-1">Tema Ronde (1 Jawaban)</label>
                         <select id="selectTheme" class="w-full px-3 py-2.5 bg-resort-sand border border-stone-300 rounded-2xl text-xs sm:text-sm font-bold text-resort-charcoal focus:outline-none focus:border-resort-emerald">
-                            <option value="klasik">Klasik Sehari-hari</option>
-                            <option value="alam_sains">Alam &amp; Sains</option>
-                            <option value="kuliner">Kuliner &amp; Makanan</option>
-                            <option value="geografi">Geografi &amp; Budaya</option>
-                            <option value="kustom">Kustom Sendiri</option>
+                            <option value="Nama Kota" selected>Nama Kota</option>
+                            <option value="Nama Orang">Nama Orang</option>
+                            <option value="Buah &amp; Sayur">Buah &amp; Sayur</option>
+                            <option value="Hewan">Hewan</option>
+                            <option value="Benda">Benda</option>
+                            <option value="Negara">Negara</option>
+                            <option value="Kustom">Tema Kustom...</option>
                         </select>
                     </div>
 
@@ -334,10 +335,12 @@
                     </div>
 
                     <div>
-                        <label class="block text-xs font-bold text-stone-600 mb-1">Durasi Hitungan Mundur</label>
+                        <label class="block text-xs font-bold text-stone-600 mb-1">Timer (Paling Cepat 10s)</label>
                         <select id="selectDuration" class="w-full px-3 py-2.5 bg-resort-sand border border-stone-300 rounded-2xl text-xs sm:text-sm font-bold text-resort-charcoal focus:outline-none focus:border-resort-emerald">
+                            <option value="10" selected>10 Detik (Super Cepat)</option>
+                            <option value="15">15 Detik (Cepat)</option>
                             <option value="20">20 Detik (Kilat)</option>
-                            <option value="30" selected>30 Detik (Standar)</option>
+                            <option value="30">30 Detik (Standar)</option>
                             <option value="45">45 Detik (Santai)</option>
                             <option value="60">60 Detik (Panjang)</option>
                         </select>
@@ -354,14 +357,14 @@
                     </div>
                 </div>
 
-                <!-- Baris 2: 5 Kategori + Tombol Mulai Ronde -->
+                <!-- Baris 2: Input Tema Kustom (jika dipilih) + Tombol Mulai Ronde -->
                 <div class="grid md:grid-cols-12 gap-3 items-end">
-                    <div class="md:col-span-9">
-                        <label class="block text-xs font-bold text-stone-600 mb-1">5 Kategori (pisahkan koma)</label>
-                        <input type="text" id="inputCategories" value="Nama Orang, Buah/Sayur, Hewan, Benda, Kota/Negara"
-                            class="w-full px-3.5 py-2.5 bg-resort-sand border border-stone-300 rounded-2xl text-xs sm:text-sm font-medium text-resort-charcoal focus:outline-none focus:border-resort-emerald" />
+                    <div id="customThemeWrap" class="hidden md:col-span-9">
+                        <label class="block text-xs font-bold text-stone-600 mb-1">Nama Tema Kustom (Hanya 1 Tema)</label>
+                        <input type="text" id="inputCustomTheme" placeholder="Contoh: Nama Sungai, Makanan Tradisional, Tokoh Anime..."
+                            class="w-full px-3.5 py-2.5 bg-resort-sand border border-stone-300 rounded-2xl text-xs sm:text-sm font-semibold text-resort-charcoal focus:outline-none focus:border-resort-emerald" />
                     </div>
-                    <div class="md:col-span-3">
+                    <div id="startRoundBtnCol" class="md:col-span-12">
                         <button type="button" id="btnStartRound" class="btn-pill w-full py-2.5 px-4 bg-resort-emerald hover:bg-emerald-800 text-white font-bold text-xs sm:text-sm rounded-2xl shadow-sm transition flex items-center justify-center gap-2">
                             <i class="fa-solid fa-play"></i> <span id="startRoundBtnText">Mulai Ronde</span>
                         </button>
@@ -375,14 +378,16 @@
                     <div id="masterPlayCard" class="bg-white rounded-3xl border border-stone-200 p-5 shadow-2xs">
                         <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
                             <div>
-                                <span class="text-xs font-bold uppercase tracking-wider text-resort-gold">Arena Bermain</span>
+                                <span class="text-xs font-bold uppercase tracking-wider text-resort-gold">
+                                    Tema: <strong id="masterBoardTheme">Nama Kota</strong>
+                                </span>
                                 <h3 class="font-serif font-bold text-lg text-resort-charcoal">
                                     Huruf <span id="masterBoardLetter" class="text-resort-emerald">A</span> • Ronde <span id="masterBoardRound">1</span>
                                 </h3>
                             </div>
                             <div class="flex items-center gap-2">
                                 <span class="px-3 py-1 rounded-full text-xs font-mono font-extrabold bg-amber-100 text-amber-950">
-                                    <i class="fa-regular fa-clock mr-1"></i><span id="masterTimerDisplay">30s</span>
+                                    <i class="fa-regular fa-clock mr-1"></i><span id="masterTimerDisplay">10s</span>
                                 </span>
                                 <span id="masterRoundStatusBadge" class="px-3 py-1 rounded-full text-xs font-bold bg-amber-100 text-amber-800">
                                     Menunggu Mulai
@@ -390,10 +395,10 @@
                             </div>
                         </div>
                         <form id="masterAnswerForm" class="space-y-3">
-                            <div id="masterInputsContainer" class="grid sm:grid-cols-2 gap-3"></div>
+                            <div id="masterInputsContainer"></div>
                             <button type="submit" id="btnSubmitMaster" disabled
                                 class="btn-pill w-full py-3 bg-amber-500 hover:bg-amber-600 disabled:opacity-40 text-white font-bold text-sm rounded-full transition">
-                                <i class="fa-solid fa-paper-plane mr-1.5"></i> Kirim Jawaban Secepatnya!
+                                <i class="fa-solid fa-paper-plane mr-1.5"></i> Kirim 1 Jawaban Secepatnya!
                             </button>
                         </form>
                         <div id="masterResultsBox" class="hidden mt-4 pt-4 border-t border-stone-100 space-y-2"></div>
@@ -444,12 +449,12 @@
                     <span class="px-3 py-1 bg-emerald-50 border border-emerald-200 text-resort-emerald rounded-full text-xs font-bold">PEMAIN</span>
                     <span class="text-xs sm:text-sm text-stone-600">
                         Ronde <strong id="studentRoundNum">1</strong> • Huruf: <strong id="studentLetterBadge" class="text-resort-emerald text-base">A</strong> •
-                        <span id="studentMetaInfo" class="text-xs font-semibold text-stone-500">Klasik • ID</span>
+                        <span id="studentMetaInfo" class="text-xs font-bold text-stone-700">Nama Kota • ID</span>
                     </span>
                 </div>
                 <div class="flex items-center gap-2">
                     <span class="px-3 py-1 rounded-full text-xs font-mono font-extrabold bg-amber-100 text-amber-950">
-                        <i class="fa-regular fa-clock mr-1"></i><span id="studentTimerDisplay">30s</span>
+                        <i class="fa-regular fa-clock mr-1"></i><span id="studentTimerDisplay">10s</span>
                     </span>
                     <span id="studentPlayerLabel" class="text-xs font-bold text-stone-700 bg-stone-100 px-3 py-1.5 rounded-full"></span>
                 </div>
@@ -464,10 +469,10 @@
                     </div>
 
                     <form id="playerAnswerForm" class="space-y-3">
-                        <div id="playerInputsContainer" class="grid sm:grid-cols-2 gap-3"></div>
+                        <div id="playerInputsContainer"></div>
                         <button type="submit" id="btnSubmitPlayer" disabled
                             class="btn-pill w-full py-3.5 bg-resort-emerald hover:bg-emerald-800 disabled:opacity-40 text-white font-bold text-sm rounded-full shadow-sm transition">
-                            <i class="fa-solid fa-paper-plane mr-1.5"></i> Kirim Jawaban Secepatnya!
+                            <i class="fa-solid fa-paper-plane mr-1.5"></i> Kirim 1 Jawaban Secepatnya!
                         </button>
                     </form>
 
@@ -496,29 +501,6 @@
     const GAS_WEBAPP_URL = "https://script.google.com/macros/s/AKfycbzqyE1WhnOnT-TuImdtda5_0W4iKWeIgRA5KO4nEKhP-yT9DqR1M5T6FWJ6q4UnCzCN/exec";
     const ALPHABET = "ABCDEFGHIJKLMNOPQRSTUVWXYZ".split("");
 
-    const THEME_PRESETS = {
-      klasik: {
-        label: "Klasik Sehari-hari",
-        categories: ["Nama Orang", "Buah/Sayur", "Hewan", "Benda", "Kota/Negara"]
-      },
-      alam_sains: {
-        label: "Alam & Sains",
-        categories: ["Hewan", "Tumbuhan", "Fenomena Alam", "Benda Langit/Unsur", "Tempat Alam"]
-      },
-      kuliner: {
-        label: "Kuliner & Makanan",
-        categories: ["Makanan Utama", "Buah/Sayur", "Minuman/Jajanan", "Bumbu/Bahan", "Negara/Daerah Asal"]
-      },
-      geografi: {
-        label: "Geografi & Budaya",
-        categories: ["Negara", "Kota", "Sungai/Gunung/Laut", "Suku/Budaya", "Landmark/Tempat"]
-      },
-      kustom: {
-        label: "Kustom Sendiri",
-        categories: ["Nama Orang", "Buah/Sayur", "Hewan", "Benda", "Kota/Negara"]
-      }
-    };
-
     const LANG_LABELS = {
       id: "Indonesia",
       en: "English",
@@ -545,12 +527,11 @@
     let playerName = "";
     let studentRequestId = "";
 
-    let activeCategories = [...THEME_PRESETS.klasik.categories];
+    let activeTheme = "Nama Kota";
     let activeLetter = "A";
     let activeRound = 1;
-    let activeTheme = "klasik";
     let activeLanguage = "id";
-    let activeDuration = 30;
+    let activeDuration = 10;
     let roundEndsAt = 0;
     let roomStatus = "lobby"; // "lobby" | "playing" | "ended"
 
@@ -571,17 +552,26 @@
       selectLetterEl.appendChild(opt);
     });
 
-    // Preset kategori saat tema diubah
-    document.getElementById("selectTheme").addEventListener("change", (e) => {
-      const key = e.target.value;
-      const preset = THEME_PRESETS[key];
-      if (preset && key !== "kustom") {
-        document.getElementById("inputCategories").value = preset.categories.join(", ");
+    // Tampilkan input tema kustom jika dipilih
+    function syncCustomThemeVisibility() {
+      const isCustom = document.getElementById("selectTheme").value === "Kustom";
+      document.getElementById("customThemeWrap").classList.toggle("hidden", !isCustom);
+      const btnCol = document.getElementById("startRoundBtnCol");
+      btnCol.className = isCustom ? "md:col-span-3" : "md:col-span-12";
+    }
+    document.getElementById("selectTheme").addEventListener("change", syncCustomThemeVisibility);
+
+    function getChosenThemeFromMaster() {
+      const selected = document.getElementById("selectTheme").value;
+      if (selected === "Kustom") {
+        const customVal = (document.getElementById("inputCustomTheme").value || "").trim();
+        return customVal || "Tema Bebas";
       }
-    });
+      return selected;
+    }
 
     // Animasi acak huruf + pop-up notifikasi
-    function playLetterSpinPopup(finalLetter, infoText, subText = "Siapkan jawabanmu secepatnya!", durationMs = 1500) {
+    function playLetterSpinPopup(finalLetter, infoText, subText = "Siapkan 1 jawaban terbaikmu secepatnya!", durationMs = 1500) {
       const popup = document.getElementById("letterSpinPopup");
       const box = document.getElementById("spinLetterBox");
       const label = document.getElementById("spinPopupLabel");
@@ -619,7 +609,7 @@
     document.getElementById("btnRandomLetter").addEventListener("click", () => {
       const chosen = ALPHABET[Math.floor(Math.random() * ALPHABET.length)];
       selectLetterEl.value = chosen;
-      const themeLabel = THEME_PRESETS[document.getElementById("selectTheme").value]?.label || "Klasik";
+      const themeLabel = getChosenThemeFromMaster();
       const langLabel = LANG_LABELS[document.getElementById("selectLanguage").value] || "Indonesia";
       playLetterSpinPopup(
         chosen,
@@ -704,11 +694,9 @@
     async function triggerNextLetterRoundFromHost() {
       const nextLetter = ALPHABET[Math.floor(Math.random() * ALPHABET.length)];
       const nextRound = activeRound + 1;
-      const themeKey = document.getElementById("selectTheme").value || activeTheme;
+      const themeVal = getChosenThemeFromMaster();
       const langKey = document.getElementById("selectLanguage").value || activeLanguage;
-      const durVal = Number(document.getElementById("selectDuration").value || activeDuration);
-      const rawCats = document.getElementById("inputCategories").value.split(",").map((s) => s.trim()).filter(Boolean);
-      const cats = rawCats.length === 5 ? rawCats : (THEME_PRESETS[themeKey]?.categories || [...THEME_PRESETS.klasik.categories]);
+      const durVal = Math.max(10, Number(document.getElementById("selectDuration").value || activeDuration));
 
       selectLetterEl.value = nextLetter;
       document.getElementById("kahootInterimModal").classList.add("hidden");
@@ -718,10 +706,9 @@
       await update(ref(db, `rooms/${currentRoom}`), {
         letter: nextLetter,
         round: nextRound,
-        theme: themeKey,
+        theme: themeVal,
         language: langKey,
         duration: durVal,
-        categories: cats,
         status: "playing",
         endsAt: Date.now() + durVal * 1000,
         spinId
@@ -730,9 +717,9 @@
 
     document.getElementById("btnKahootNextLetter").addEventListener("click", triggerNextLetterRoundFromHost);
 
-    // Hitungan mundur real-time tersinkronisasi endsAt
+    // Hitungan mundur real-time tersinkronisasi endsAt (paling cepat 10 detik)
     function setInputsEnabledState(enabled) {
-      document.querySelectorAll(".abcd-answer-input").forEach((inp) => {
+      document.querySelectorAll(".single-answer-input").forEach((inp) => {
         inp.disabled = !enabled || hasSubmittedCurrentRound;
       });
       if (currentRole === "master" && !hasSubmittedCurrentRound) {
@@ -777,7 +764,7 @@
       };
 
       tick();
-      countdownInterval = setInterval(tick, 250);
+      countdownInterval = setInterval(tick, 200);
     }
 
     function withTimeout(promise, ms = 6000, label = "Connection timeout") {
@@ -849,22 +836,23 @@
       }, 5000);
     }
 
-    function buildInputsGrid(containerEl, letter, disabled) {
-      containerEl.innerHTML = "";
-      activeCategories.forEach((cat) => {
-        const div = document.createElement("div");
-        div.innerHTML = `
-          <label class="block text-xs font-bold text-stone-700 mb-1">${escapeHtml(cat)}</label>
-          <input type="text" data-category="${escapeHtml(cat)}" ${disabled ? "disabled" : ""}
-            placeholder="Berawalan ${escapeHtml(letter)}..."
-            class="abcd-answer-input w-full px-3.5 py-2.5 bg-resort-sand border border-stone-300 rounded-2xl text-sm font-semibold text-resort-charcoal disabled:bg-stone-100 disabled:text-stone-400 focus:outline-none focus:border-resort-emerald" />
-        `;
-        containerEl.appendChild(div);
-      });
+    // Input tunggal: 1 tema = 1 jawaban
+    function buildSingleAnswerInput(containerEl, themeName, letter, disabled) {
+      containerEl.innerHTML = `
+        <div>
+          <label class="block text-xs font-bold text-stone-700 mb-1">
+            Jawabanmu (${escapeHtml(themeName)} • Huruf ${escapeHtml(letter)})
+          </label>
+          <input type="text" ${disabled ? "disabled" : ""}
+            placeholder="Ketik 1 ${escapeHtml(themeName)} berawalan ${escapeHtml(letter)}..."
+            class="single-answer-input w-full px-4 py-3 bg-resort-sand border border-stone-300 rounded-2xl text-sm sm:text-base font-bold text-resort-charcoal disabled:bg-stone-100 disabled:text-stone-400 focus:outline-none focus:border-resort-emerald" />
+        </div>
+      `;
     }
 
-    // ================= EVALUASI VIA GOOGLE APPS SCRIPT =================
-    async function evaluateAnswersViaGAS(letter, answersObj) {
+    // ================= EVALUASI VIA GOOGLE APPS SCRIPT (1 TEMA = 1 JAWABAN) =================
+    async function evaluateSingleAnswerViaGAS(themeName, letter, rawAnswer) {
+      const answersPayload = { [themeName]: rawAnswer };
       const res = await fetch(GAS_WEBAPP_URL, {
         method: "POST",
         headers: { "Content-Type": "text/plain;charset=utf-8" },
@@ -874,100 +862,113 @@
           round: activeRound,
           player: playerName,
           letter,
-          theme: THEME_PRESETS[activeTheme]?.label || activeTheme,
+          theme: themeName,
           language: activeLanguage,
-          answers: answersObj
+          answers: answersPayload
         })
       });
       const data = await res.json();
       if (data.status !== "ok") {
         throw new Error(data.message || "Evaluasi Juri AI gagal.");
       }
-      const map = {};
-      (data.results || []).forEach((item) => {
-        map[item.category] = {
-          valid: Boolean(item.valid),
-          reason: item.reason || (item.valid ? "Valid." : "Tidak valid.")
-        };
-      });
-      return map;
+      const firstItem = Array.isArray(data.results) && data.results.length ? data.results[0] : null;
+      return {
+        valid: Boolean(firstItem && firstItem.valid),
+        reason: (firstItem && firstItem.reason) || (firstItem && firstItem.valid ? "Valid." : "Tidak valid.")
+      };
     }
 
     // ================= ATURAN FIRST-COME, FULL-POINTS DI FIREBASE =================
-    async function processAndStoreSubmission(answersObj) {
+    async function processSingleSubmission(rawAnswer) {
       if (roomStatus !== "playing" || (roundEndsAt && Date.now() > roundEndsAt)) {
         throw new Error("Waktu ronde sudah berakhir.");
       }
 
-      const aiMap = await evaluateAnswersViaGAS(activeLetter, answersObj);
-      const detailedResults = [];
-      let roundPoints = 0;
-      let firstCount = 0;
+      const trimmed = String(rawAnswer || "").trim();
+      const norm = trimmed.toLowerCase().replace(/\s+/g, " ");
 
-      for (const cat of activeCategories) {
-        const raw = String(answersObj[cat] || "").trim();
-        const norm = raw.toLowerCase().replace(/\s+/g, " ");
-        const aiEval = aiMap[cat] || { valid: false, reason: "Tidak dapat dinilai." };
-
-        if (!raw) {
-          detailedResults.push({ category: cat, answer: "", status: "empty", points: 0, reason: "Jawaban kosong." });
-          continue;
-        }
-
-        if (!aiEval.valid) {
-          detailedResults.push({ category: cat, answer: raw, status: "invalid", points: 0, reason: aiEval.reason });
-          continue;
-        }
-
-        const safeCatKey = encodeURIComponent(cat).replace(/\./g, "%2E");
-        const safeWordKey = encodeURIComponent(norm).replace(/\./g, "%2E");
-        const claimKey = `${safeCatKey}__${safeWordKey}`;
-        const singleClaimRef = ref(db, `rooms/${currentRoom}/rounds/${activeRound}/claims/${claimKey}`);
-
-        let claimedByMe = false;
-        let existingClaimer = "";
-
-        await runTransaction(singleClaimRef, (curr) => {
-          if (!curr) {
-            claimedByMe = true;
-            return {
-              player: playerName,
-              uid: uid,
-              at: serverTimestamp()
-            };
-          }
-          existingClaimer = curr.player || "pemain lain";
-          return curr;
+      if (!trimmed) {
+        const result = {
+          theme: activeTheme,
+          answer: "",
+          status: "empty",
+          points: 0,
+          reason: "Jawaban kosong."
+        };
+        await set(ref(db, `rooms/${currentRoom}/rounds/${activeRound}/submissions/${uid}`), {
+          player: playerName,
+          letter: activeLetter,
+          theme: activeTheme,
+          roundPoints: 0,
+          firstCount: 0,
+          result,
+          submittedAt: Date.now()
         });
-
-        if (claimedByMe) {
-          roundPoints += 10;
-          firstCount++;
-          detailedResults.push({
-            category: cat,
-            answer: raw,
-            status: "first",
-            points: 10,
-            reason: `${aiEval.reason} (Pertama!)`
-          });
-        } else {
-          roundPoints += 5;
-          detailedResults.push({
-            category: cat,
-            answer: raw,
-            status: "duplicate_late",
-            points: 5,
-            reason: `${aiEval.reason} (Sudah dipakai ${existingClaimer})`
-          });
-        }
+        return { roundPoints: 0, result };
       }
+
+      const aiEval = await evaluateSingleAnswerViaGAS(activeTheme, activeLetter, trimmed);
+
+      if (!aiEval.valid) {
+        const result = {
+          theme: activeTheme,
+          answer: trimmed,
+          status: "invalid",
+          points: 0,
+          reason: aiEval.reason
+        };
+        await set(ref(db, `rooms/${currentRoom}/rounds/${activeRound}/submissions/${uid}`), {
+          player: playerName,
+          letter: activeLetter,
+          theme: activeTheme,
+          roundPoints: 0,
+          firstCount: 0,
+          result,
+          submittedAt: Date.now()
+        });
+        return { roundPoints: 0, result };
+      }
+
+      const safeThemeKey = encodeURIComponent(activeTheme).replace(/\./g, "%2E");
+      const safeWordKey = encodeURIComponent(norm).replace(/\./g, "%2E");
+      const claimKey = `${safeThemeKey}__${safeWordKey}`;
+      const singleClaimRef = ref(db, `rooms/${currentRoom}/rounds/${activeRound}/claims/${claimKey}`);
+
+      let claimedByMe = false;
+      let existingClaimer = "";
+
+      await runTransaction(singleClaimRef, (curr) => {
+        if (!curr) {
+          claimedByMe = true;
+          return {
+            player: playerName,
+            uid: uid,
+            at: serverTimestamp()
+          };
+        }
+        existingClaimer = curr.player || "pemain lain";
+        return curr;
+      });
+
+      const roundPoints = claimedByMe ? 10 : 5;
+      const firstCount = claimedByMe ? 1 : 0;
+      const result = {
+        theme: activeTheme,
+        answer: trimmed,
+        status: claimedByMe ? "first" : "duplicate_late",
+        points: roundPoints,
+        reason: claimedByMe
+          ? `${aiEval.reason} (Pertama!)`
+          : `${aiEval.reason} (Sudah dipakai ${existingClaimer})`
+      };
 
       await set(ref(db, `rooms/${currentRoom}/rounds/${activeRound}/submissions/${uid}`), {
         player: playerName,
         letter: activeLetter,
+        theme: activeTheme,
         roundPoints,
         firstCount,
-        results: detailedResults,
+        result,
         submittedAt: Date.now()
       });
 
@@ -982,30 +983,28 @@
         };
       });
 
-      return { roundPoints, detailedResults };
+      return { roundPoints, result };
     }
 
-    function renderResultCards(containerEl, roundPoints, results) {
+    function renderSingleResultCard(containerEl, result) {
       containerEl.classList.remove("hidden");
+      let badge = `<span class="px-2.5 py-1 rounded-full text-xs font-bold bg-rose-100 text-rose-700">0 pt</span>`;
+      if (result.status === "first") {
+        badge = `<span class="px-2.5 py-1 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800">Pertama +10</span>`;
+      } else if (result.status === "duplicate_late") {
+        badge = `<span class="px-2.5 py-1 rounded-full text-xs font-bold bg-amber-100 text-amber-800">Sama +5</span>`;
+      }
+
       containerEl.innerHTML = `
-        <div class="flex items-center justify-between bg-resort-sand px-3.5 py-2 rounded-2xl border border-stone-200">
-          <span class="text-xs font-bold text-stone-700">Total Poin Ronde Ini</span>
-          <span class="text-sm font-extrabold text-resort-emerald">+${roundPoints} Poin</span>
+        <div class="p-3.5 rounded-2xl bg-resort-sand border border-stone-200">
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-xs sm:text-sm font-bold text-stone-800">
+              ${escapeHtml(result.theme)}: <span class="text-resort-emerald">${escapeHtml(result.answer || "—")}</span>
+            </span>
+            ${badge}
+          </div>
+          <p class="text-xs text-stone-600 mt-1">${escapeHtml(result.reason)}</p>
         </div>
-        ${results.map((r) => {
-          let badge = `<span class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-rose-100 text-rose-700">0 pt</span>`;
-          if (r.status === "first") badge = `<span class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-emerald-100 text-emerald-800">Pertama +10</span>`;
-          else if (r.status === "duplicate_late") badge = `<span class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-amber-100 text-amber-800">Sama +5</span>`;
-          return `
-            <div class="p-3 rounded-2xl bg-stone-50 border border-stone-200">
-              <div class="flex items-center justify-between gap-2">
-                <span class="text-xs font-bold text-stone-800">${escapeHtml(r.category)}: <span class="text-resort-emerald">${escapeHtml(r.answer || "—")}</span></span>
-                ${badge}
-              </div>
-              <p class="text-[11px] text-stone-600 mt-1">${escapeHtml(r.reason)}</p>
-            </div>
-          `;
-        }).join("")}
       `;
     }
 
@@ -1063,10 +1062,9 @@
         currentRole = "master";
         playerName = hostName;
         activeLetter = selectLetterEl.value || "A";
-        activeTheme = document.getElementById("selectTheme").value || "klasik";
+        activeTheme = getChosenThemeFromMaster();
         activeLanguage = document.getElementById("selectLanguage").value || "id";
-        activeDuration = Number(document.getElementById("selectDuration").value || 30);
-        activeCategories = THEME_PRESETS[activeTheme]?.categories ? [...THEME_PRESETS[activeTheme].categories] : [...THEME_PRESETS.klasik.categories];
+        activeDuration = Math.max(10, Number(document.getElementById("selectDuration").value || 10));
         activeRound = 1;
         roomStatus = "lobby";
         roundEndsAt = 0;
@@ -1082,7 +1080,6 @@
           endsAt: 0,
           spinId: "",
           status: roomStatus,
-          categories: activeCategories,
           createdAt: Date.now()
         }));
 
@@ -1100,6 +1097,7 @@
         document.getElementById("navRoomBadge").classList.add("flex");
         document.getElementById("displayRoomCode").textContent = currentRoom;
 
+        syncCustomThemeVisibility();
         startCountdownLoop();
         listenRoomAsMaster();
       } catch (err) {
@@ -1113,11 +1111,9 @@
     document.getElementById("btnStartRound").addEventListener("click", async () => {
       if (currentRole !== "master" || !currentRoom) return;
       const letter = selectLetterEl.value;
-      const themeKey = document.getElementById("selectTheme").value || "klasik";
+      const themeVal = getChosenThemeFromMaster();
       const langKey = document.getElementById("selectLanguage").value || "id";
-      const durVal = Number(document.getElementById("selectDuration").value || 30);
-      const rawCats = document.getElementById("inputCategories").value.split(",").map((s) => s.trim()).filter(Boolean);
-      const cats = rawCats.length === 5 ? rawCats : (THEME_PRESETS[themeKey]?.categories || [...THEME_PRESETS.klasik.categories]);
+      const durVal = Math.max(10, Number(document.getElementById("selectDuration").value || 10));
 
       const nextRound = roomStatus === "lobby" ? activeRound : activeRound + 1;
       const endsAt = Date.now() + durVal * 1000;
@@ -1126,10 +1122,9 @@
       await update(ref(db, `rooms/${currentRoom}`), {
         letter,
         round: nextRound,
-        theme: themeKey,
+        theme: themeVal,
         language: langKey,
         duration: durVal,
-        categories: cats,
         status: "playing",
         endsAt,
         spinId
@@ -1164,21 +1159,20 @@
 
         activeLetter = data.letter || "A";
         activeRound = Number(data.round || 1);
-        activeTheme = data.theme || "klasik";
+        activeTheme = data.theme || "Nama Kota";
         activeLanguage = data.language || "id";
-        activeDuration = Number(data.duration || 30);
+        activeDuration = Math.max(10, Number(data.duration || 10));
         roundEndsAt = Number(data.endsAt || 0);
         roomStatus = data.status || "lobby";
-        activeCategories = Array.isArray(data.categories) && data.categories.length ? data.categories : [...THEME_PRESETS.klasik.categories];
         latestPlayersMap = data.players || {};
 
-        const themeLabel = THEME_PRESETS[activeTheme]?.label || "Klasik";
         const langLabel = LANG_LABELS[activeLanguage] || "Indonesia";
 
         document.getElementById("masterRoundNum").textContent = activeRound;
         document.getElementById("masterActiveLetter").textContent = activeLetter;
-        document.getElementById("masterActiveThemeLabel").textContent = themeLabel;
+        document.getElementById("masterActiveThemeLabel").textContent = activeTheme;
         document.getElementById("masterActiveLangLabel").textContent = langLabel;
+        document.getElementById("masterBoardTheme").textContent = activeTheme;
         document.getElementById("masterBoardLetter").textContent = activeLetter;
         document.getElementById("masterBoardRound").textContent = activeRound;
         document.getElementById("startRoundBtnText").textContent = roomStatus === "lobby" ? "Mulai Ronde" : "Ronde Berikutnya";
@@ -1187,7 +1181,7 @@
           lastSpinAnimKey = data.spinId;
           playLetterSpinPopup(
             activeLetter,
-            `Ronde ${activeRound} • Tema: ${themeLabel} • Bahasa: ${langLabel}`,
+            `Ronde ${activeRound} • Tema: ${activeTheme} • Bahasa: ${langLabel}`,
             `Waktu ${activeDuration} detik dimulai!`
           );
         }
@@ -1199,14 +1193,14 @@
           ? "px-3 py-1 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800"
           : "px-3 py-1 rounded-full text-xs font-bold bg-amber-100 text-amber-800";
 
-        const sig = `${activeRound}-${activeLetter}-${isPlaying}`;
+        const sig = `${activeRound}-${activeLetter}-${activeTheme}-${isPlaying}`;
         if (sig !== lastRoundSignature) {
           lastRoundSignature = sig;
           hasSubmittedCurrentRound = false;
           document.getElementById("masterResultsBox").classList.add("hidden");
-          buildInputsGrid(document.getElementById("masterInputsContainer"), activeLetter, !isPlaying);
+          buildSingleAnswerInput(document.getElementById("masterInputsContainer"), activeTheme, activeLetter, !isPlaying);
           document.getElementById("btnSubmitMaster").disabled = !isPlaying;
-          document.getElementById("btnSubmitMaster").innerHTML = `<i class="fa-solid fa-paper-plane mr-1.5"></i> Kirim Jawaban Secepatnya!`;
+          document.getElementById("btnSubmitMaster").innerHTML = `<i class="fa-solid fa-paper-plane mr-1.5"></i> Kirim 1 Jawaban Secepatnya!`;
         }
 
         if (roomStatus === "ended" && lastEndedRoundShown !== activeRound && (prevStatus === "playing" || prevRound === activeRound)) {
@@ -1223,9 +1217,11 @@
         } else {
           const rows = Object.values(subs).sort((a, b) => (b.roundPoints || 0) - (a.roundPoints || 0));
           feedEl.innerHTML = rows.map((s) => `
-            <div class="flex items-center justify-between px-3 py-2 rounded-xl bg-resort-sand border border-stone-200/80">
-              <span class="font-bold text-stone-800">${escapeHtml(s.player)}</span>
-              <span class="font-extrabold text-resort-emerald">+${s.roundPoints || 0} poin (${s.firstCount || 0}x pertama)</span>
+            <div class="flex items-center justify-between px-3 py-2 rounded-xl bg-resort-sand border border-stone-200/80 gap-2">
+              <span class="font-bold text-stone-800 truncate">
+                ${escapeHtml(s.player)}: <span class="text-resort-emerald">${escapeHtml(s.result?.answer || "—")}</span>
+              </span>
+              <span class="font-extrabold text-resort-emerald shrink-0">+${s.roundPoints || 0} pt</span>
             </div>
           `).join("");
         }
@@ -1283,21 +1279,19 @@
       e.preventDefault();
       if (hasSubmittedCurrentRound || roomStatus !== "playing") return;
       const btn = document.getElementById("btnSubmitMaster");
-      const answers = {};
-      document.querySelectorAll("#masterInputsContainer .abcd-answer-input").forEach((inp) => {
-        answers[inp.dataset.category] = inp.value.trim();
-      });
+      const inp = document.querySelector("#masterInputsContainer .single-answer-input");
+      const rawAns = inp ? inp.value.trim() : "";
 
       btn.disabled = true;
       btn.innerHTML = `<i class="fa-solid fa-spinner fa-spin mr-1.5"></i> Menilai via Juri AI...`;
       try {
-        const { roundPoints, detailedResults } = await processAndStoreSubmission(answers);
+        const { roundPoints, result } = await processSingleSubmission(rawAns);
         hasSubmittedCurrentRound = true;
         btn.innerHTML = `<i class="fa-solid fa-check mr-1.5"></i> Terkirim (+${roundPoints} pt)`;
-        renderResultCards(document.getElementById("masterResultsBox"), roundPoints, detailedResults);
+        renderSingleResultCard(document.getElementById("masterResultsBox"), result);
       } catch (err) {
         btn.disabled = false;
-        btn.innerHTML = `<i class="fa-solid fa-paper-plane mr-1.5"></i> Kirim Jawaban Secepatnya!`;
+        btn.innerHTML = `<i class="fa-solid fa-paper-plane mr-1.5"></i> Kirim 1 Jawaban Secepatnya!`;
         alert("Gagal menilai jawaban: " + (err?.message || "unknown error"));
       }
     });
@@ -1408,20 +1402,18 @@
 
         activeLetter = data.letter || "A";
         activeRound = Number(data.round || 1);
-        activeTheme = data.theme || "klasik";
+        activeTheme = data.theme || "Nama Kota";
         activeLanguage = data.language || "id";
-        activeDuration = Number(data.duration || 30);
+        activeDuration = Math.max(10, Number(data.duration || 10));
         roundEndsAt = Number(data.endsAt || 0);
         roomStatus = data.status || "lobby";
-        activeCategories = Array.isArray(data.categories) && data.categories.length ? data.categories : [...THEME_PRESETS.klasik.categories];
         latestPlayersMap = data.players || {};
 
-        const themeLabel = THEME_PRESETS[activeTheme]?.label || "Klasik";
         const langLabel = LANG_LABELS[activeLanguage] || "Indonesia";
 
         document.getElementById("studentRoundNum").textContent = activeRound;
         document.getElementById("studentLetterBadge").textContent = activeLetter;
-        document.getElementById("studentMetaInfo").textContent = `${themeLabel} • ${langLabel}`;
+        document.getElementById("studentMetaInfo").textContent = `${activeTheme} • ${langLabel}`;
 
         if (data.spinId && data.spinId !== lastSpinAnimKey && roomStatus === "playing") {
           lastSpinAnimKey = data.spinId;
@@ -1429,7 +1421,7 @@
           document.getElementById("kahootInterimModal").classList.remove("flex");
           playLetterSpinPopup(
             activeLetter,
-            `Ronde ${activeRound} • Tema: ${themeLabel} • Bahasa: ${langLabel}`,
+            `Ronde ${activeRound} • Tema: ${activeTheme} • Bahasa: ${langLabel}`,
             `Waktu ${activeDuration} detik dimulai!`
           );
         }
@@ -1437,14 +1429,14 @@
         const isPlaying = roomStatus === "playing";
         document.getElementById("playerWaitingRoundBanner").classList.toggle("hidden", isPlaying);
 
-        const sig = `${activeRound}-${activeLetter}-${isPlaying}`;
+        const sig = `${activeRound}-${activeLetter}-${activeTheme}-${isPlaying}`;
         if (sig !== lastRoundSignature) {
           lastRoundSignature = sig;
           hasSubmittedCurrentRound = false;
           document.getElementById("playerResultsBox").classList.add("hidden");
-          buildInputsGrid(document.getElementById("playerInputsContainer"), activeLetter, !isPlaying);
+          buildSingleAnswerInput(document.getElementById("playerInputsContainer"), activeTheme, activeLetter, !isPlaying);
           document.getElementById("btnSubmitPlayer").disabled = !isPlaying;
-          document.getElementById("btnSubmitPlayer").innerHTML = `<i class="fa-solid fa-paper-plane mr-1.5"></i> Kirim Jawaban Secepatnya!`;
+          document.getElementById("btnSubmitPlayer").innerHTML = `<i class="fa-solid fa-paper-plane mr-1.5"></i> Kirim 1 Jawaban Secepatnya!`;
         }
 
         if (roomStatus === "ended" && lastEndedRoundShown !== activeRound && prevStatus === "playing") {
@@ -1460,21 +1452,19 @@
       e.preventDefault();
       if (hasSubmittedCurrentRound || roomStatus !== "playing") return;
       const btn = document.getElementById("btnSubmitPlayer");
-      const answers = {};
-      document.querySelectorAll("#playerInputsContainer .abcd-answer-input").forEach((inp) => {
-        answers[inp.dataset.category] = inp.value.trim();
-      });
+      const inp = document.querySelector("#playerInputsContainer .single-answer-input");
+      const rawAns = inp ? inp.value.trim() : "";
 
       btn.disabled = true;
       btn.innerHTML = `<i class="fa-solid fa-spinner fa-spin mr-1.5"></i> Menilai via Juri AI...`;
       try {
-        const { roundPoints, detailedResults } = await processAndStoreSubmission(answers);
+        const { roundPoints, result } = await processSingleSubmission(rawAns);
         hasSubmittedCurrentRound = true;
         btn.innerHTML = `<i class="fa-solid fa-check mr-1.5"></i> Terkirim (+${roundPoints} pt)`;
-        renderResultCards(document.getElementById("playerResultsBox"), roundPoints, detailedResults);
+        renderSingleResultCard(document.getElementById("playerResultsBox"), result);
       } catch (err) {
         btn.disabled = false;
-        btn.innerHTML = `<i class="fa-solid fa-paper-plane mr-1.5"></i> Kirim Jawaban Secepatnya!`;
+        btn.innerHTML = `<i class="fa-solid fa-paper-plane mr-1.5"></i> Kirim 1 Jawaban Secepatnya!`;
         alert("Gagal menilai jawaban: " + (err?.message || "unknown error"));
       }
     });
