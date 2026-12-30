@@ -1,79 +1,428 @@
 <!DOCTYPE html>
-<html lang="id">
+<html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Weekly Challange</title>
-  <!-- Menghilangkan error 404 favicon.ico -->
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Weekly Challenge</title>
   <link rel="icon" href="data:,">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
+    :root {
+      --primary: #2563eb;
+      --primary-hover: #1d4ed8;
+      --primary-light: #eff6ff;
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --success: #16a34a;
+      --success-bg: #f0fdf4;
+      --danger: #dc2626;
+      --danger-bg: #fef2f2;
+      --radius: 14px;
     }
-    html, body {
-      height: 100%;
-      width: 100%;
-      overflow: hidden;
-      font-family: system-ui, -apple-system, sans-serif;
-      background-color: #f4f6f8;
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background: linear-gradient(180deg, #e0e7ff 0%, var(--bg) 220px);
+      color: var(--text);
+      line-height: 1.6;
+      min-height: 100vh;
+      padding: 28px 16px 60px;
     }
-    .header {
-      height: 52px;
-      background-color: #1a73e8;
+
+    .container { max-width: 740px; margin: 0 auto; }
+
+    .hero {
+      background: linear-gradient(135deg, #1e40af 0%, #2563eb 60%, #3b82f6 100%);
       color: #ffffff;
+      padding: 28px;
+      border-radius: var(--radius);
+      margin-bottom: 20px;
+      box-shadow: 0 10px 25px -5px rgba(37, 99, 235, 0.25);
+    }
+
+    .hero-tag {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.18);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.4px;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+
+    .hero h2 { font-size: 26px; font-weight: 700; letter-spacing: -0.02em; margin-bottom: 6px; }
+    .hero p { font-size: 14px; color: rgba(255, 255, 255, 0.88); }
+
+    .card {
+      background: var(--card);
+      padding: 24px;
+      border-radius: var(--radius);
+      margin-bottom: 16px;
+      border: 1px solid var(--border);
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+      border-left: 5px solid transparent;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .card:hover { box-shadow: 0 6px 16px rgba(15, 23, 42, 0.07); }
+
+    .card-header {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 0 20px;
-      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+      margin-bottom: 10px;
     }
-    .header h1 {
-      font-size: 18px;
+
+    .q-number {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .badge {
+      display: inline-block;
+      font-size: 11px;
       font-weight: 600;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: var(--primary-light);
+      color: var(--primary);
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
     }
-    .header a {
-      color: #ffffff;
-      text-decoration: none;
-      font-size: 13px;
-      background: rgba(255, 255, 255, 0.2);
-      padding: 6px 12px;
-      border-radius: 6px;
-      transition: background 0.15s;
-    }
-    .header a:hover {
-      background: rgba(255, 255, 255, 0.3);
-    }
-    .iframe-container {
-      width: 100%;
-      height: calc(100vh - 52px);
-    }
-    iframe {
-      width: 100%;
-      height: 100%;
-      border: none;
+
+    .badge.essay { background: #f3e8ff; color: #7e22ce; }
+
+    .question-text { font-size: 16px; font-weight: 600; color: var(--text); margin-bottom: 16px; }
+
+    label.field-label {
       display: block;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 8px;
+    }
+
+    input[type="text"], textarea {
+      width: 100%;
+      padding: 12px 14px;
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 15px;
+      color: var(--text);
+      background: #f8fafc;
+      transition: all 0.15s ease;
+    }
+
+    input[type="text"]:focus, textarea:focus {
+      outline: none;
+      border-color: var(--primary);
+      background: #ffffff;
+      box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.12);
+    }
+
+    textarea { resize: vertical; min-height: 120px; }
+
+    .options-list { display: flex; flex-direction: column; gap: 10px; }
+
+    .opsi {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 14px;
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      cursor: pointer;
+      background: #f8fafc;
+      transition: all 0.15s ease;
+      font-size: 15px;
+      user-select: none;
+    }
+
+    .opsi:hover { border-color: #93c5fd; background: var(--primary-light); }
+
+    .opsi input[type="radio"] {
+      accent-color: var(--primary);
+      width: 18px;
+      height: 18px;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .opsi:has(input:checked) {
+      border-color: var(--primary);
+      background: var(--primary-light);
+      color: #1e3a8a;
+      font-weight: 500;
+    }
+
+    .opsi-key { font-weight: 700; color: var(--primary); min-width: 18px; }
+
+    .submit-box {
+      background: var(--card);
+      padding: 20px 24px;
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.05);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+      text-align: center;
+    }
+
+    button {
+      width: 100%;
+      max-width: 300px;
+      background: var(--primary);
+      color: #ffffff;
+      border: none;
+      padding: 14px 28px;
+      border-radius: 10px;
+      cursor: pointer;
+      font-size: 16px;
+      font-weight: 600;
+      font-family: inherit;
+      box-shadow: 0 4px 12px rgba(37, 99, 235, 0.25);
+      transition: all 0.15s ease;
+    }
+
+    button:hover:not(:disabled) {
+      background: var(--primary-hover);
+      transform: translateY(-1px);
+      box-shadow: 0 6px 16px rgba(37, 99, 235, 0.3);
+    }
+
+    button:disabled { background: #94a3b8; box-shadow: none; cursor: not-allowed; transform: none; }
+
+    #hasilSkor { font-weight: 600; font-size: 16px; color: var(--text); }
+
+    .pembahasan {
+      margin-top: 14px;
+      padding: 12px 14px;
+      border-radius: 10px;
+      display: none;
+      font-size: 14px;
+      line-height: 1.5;
+    }
+
+    .card.benar { border-left-color: var(--success); }
+    .card.benar .pembahasan { background: var(--success-bg); color: #166534; border: 1px solid #bbf7d0; }
+
+    .card.salah { border-left-color: var(--danger); }
+    .card.salah .pembahasan { background: var(--danger-bg); color: #991b1b; border: 1px solid #fecaca; }
+
+    .card.tersimpan { border-left-color: var(--primary); }
+    .card.tersimpan .pembahasan { background: var(--primary-light); color: #1e40af; border: 1px solid #bfdbfe; }
+
+    .loading-card { text-align: center; padding: 40px 24px; color: var(--muted); }
+
+    .spinner {
+      width: 34px;
+      height: 34px;
+      border: 3.5px solid #e2e8f0;
+      border-top-color: var(--primary);
+      border-radius: 50%;
+      margin: 0 auto 14px;
+      animation: spin 0.8s linear infinite;
+    }
+
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    @media (max-width: 520px) {
+      .hero { padding: 22px 20px; }
+      .hero h2 { font-size: 22px; }
+      .card { padding: 18px; }
     }
   </style>
 </head>
 <body>
 
-  <header class="header">
-    <h1>Weekly Challange</h1>
-    <a href="https://script.google.com/macros/s/AKfycbzPgHNVpWV-Po_2NYLCCHcHOAuKwD8BPN6-uCAz2UNqiz08th1Hx6z3q3fh7jMGzc8m/exec" target="_blank" rel="noopener noreferrer">
-      Buka Layar Penuh
-    </a>
-  </header>
+  <div class="container">
+    <div class="hero">
+      <span class="hero-tag">Student Quiz</span>
+      <h2>Weekly Challenge</h2>
+      <p>Enter your full name below and answer all questions carefully before submitting.</p>
+    </div>
 
-  <div class="iframe-container">
-    <iframe
-      src="https://script.google.com/macros/s/AKfycbzPgHNVpWV-Po_2NYLCCHcHOAuKwD8BPN6-uCAz2UNqiz08th1Hx6z3q3fh7jMGzc8m/exec"
-      title="Weekly Challange"
-      allow="fullscreen"
-      loading="lazy">
-    </iframe>
+    <div class="card">
+      <label class="field-label" for="nama">Full Name</label>
+      <input type="text" id="nama" placeholder="Type your full name here..." autocomplete="name">
+    </div>
+
+    <div id="loading" class="card loading-card">
+      <div class="spinner"></div>
+      <p>Loading questions from Google Sheets...</p>
+    </div>
+
+    <form id="quizForm"></form>
+
+    <div id="aksi" class="submit-box" style="display:none;">
+      <button type="button" id="btnKirim" onclick="kirimJawaban()">Submit Answers</button>
+      <p id="hasilSkor"></p>
+    </div>
   </div>
 
+  <script>
+    const API_URL = 'https://script.google.com/macros/s/AKfycbzPgHNVpWV-Po_2NYLCCHcHOAuKwD8BPN6-uCAz2UNqiz08th1Hx6z3q3fh7jMGzc8m/exec';
+    let dataSoal = [];
+
+    // Fetch questions directly from Google Apps Script API
+    async function loadSoal() {
+      const loading = document.getElementById('loading');
+      try {
+        const res = await fetch(API_URL);
+        if (!res.ok) throw new Error('Network error');
+        const soal = await res.json();
+        renderSoal(soal);
+      } catch (err) {
+        loading.innerHTML = `<p style="color:#dc2626;">Failed to load questions. Please make sure Code.gs is updated and re-deployed as a new version.</p>`;
+        console.error(err);
+      }
+    }
+
+    function renderSoal(soal) {
+      dataSoal = soal;
+      const loading = document.getElementById('loading');
+
+      if (!soal || soal.length === 0) {
+        loading.innerHTML = '<p>No questions found. Please make sure the sheet tab is named <strong>"Soal"</strong>.</p>';
+        return;
+      }
+
+      loading.style.display = 'none';
+      const form = document.getElementById('quizForm');
+      let htmlAll = '';
+
+      soal.forEach((s, i) => {
+        const tipe = (s.tipe || '').toString().trim().toLowerCase();
+        const isMC = tipe === 'mc';
+        const labelTipe = isMC ? 'Multiple Choice' : 'Essay';
+        const badgeClass = isMC ? 'badge' : 'badge essay';
+
+        let html = `
+          <div class="card" id="card-${i}">
+            <div class="card-header">
+              <span class="q-number">Question ${i + 1} of ${soal.length}</span>
+              <span class="${badgeClass}">${labelTipe}</span>
+            </div>
+            <p class="question-text">${s.pertanyaan}</p>`;
+
+        if (isMC) {
+          html += `<div class="options-list">`;
+          ['a', 'b', 'c', 'd'].forEach(opt => {
+            if (s['opsi_' + opt] !== undefined && s['opsi_' + opt] !== '') {
+              html += `
+                <label class="opsi">
+                  <input type="radio" name="q${i}" value="${opt.toUpperCase()}">
+                  <span class="opsi-key">${opt.toUpperCase()}.</span>
+                  <span>${s['opsi_' + opt]}</span>
+                </label>`;
+            }
+          });
+          html += `</div>`;
+        } else {
+          html += `<textarea name="q${i}" rows="4" placeholder="Write your answer here..."></textarea>`;
+        }
+
+        html += `<div class="pembahasan" id="bahas-${i}"></div></div>`;
+        htmlAll += html;
+      });
+
+      form.innerHTML = htmlAll;
+      document.getElementById('aksi').style.display = 'flex';
+    }
+
+    async function kirimJawaban() {
+      const nama = document.getElementById('nama').value.trim();
+      if (!nama) {
+        alert('Please enter your Full Name first!');
+        document.getElementById('nama').focus();
+        return;
+      }
+
+      const btn = document.getElementById('btnKirim');
+      btn.disabled = true;
+      btn.innerText = 'Saving...';
+
+      let skorMC = 0;
+      let totalMC = 0;
+      let detailJawaban = [];
+
+      dataSoal.forEach((s, i) => {
+        const tipe = (s.tipe || '').toString().trim().toLowerCase();
+        const card = document.getElementById(`card-${i}`);
+        const bahas = document.getElementById(`bahas-${i}`);
+        let jawabanUser = '';
+
+        if (tipe === 'mc') {
+          totalMC++;
+          const terpilih = document.querySelector(`input[name="q${i}"]:checked`);
+          jawabanUser = terpilih ? terpilih.value : '';
+          const kunci = (s.jawaban_benar || '').toString().trim().toUpperCase();
+
+          if (jawabanUser === kunci) {
+            skorMC++;
+            card.className = 'card benar';
+            bahas.innerHTML = `<strong>Correct!</strong> ${s.pembahasan || ''}`;
+          } else {
+            card.className = 'card salah';
+            bahas.innerHTML = `<strong>Incorrect.</strong> Correct answer: <strong>${kunci}</strong>. ${s.pembahasan || ''}`;
+          }
+        } else {
+          const teks = document.querySelector(`textarea[name="q${i}"]`);
+          jawabanUser = teks ? teks.value.trim() : '';
+          card.className = 'card tersimpan';
+          bahas.innerHTML = `<strong>Answer saved!</strong> Your teacher will review your essay.`;
+        }
+
+        bahas.style.display = 'block';
+        detailJawaban.push({ no: i + 1, tipe: tipe, jawaban: jawabanUser });
+      });
+
+      const infoSkor = totalMC > 0
+        ? `Multiple Choice Score: ${skorMC} / ${totalMC}`
+        : `All essay answers received`;
+
+      const hasilEl = document.getElementById('hasilSkor');
+      hasilEl.innerText = `${infoSkor} — Saving to Sheet...`;
+
+      try {
+        // Use text/plain to avoid CORS preflight issues with Google Apps Script
+        await fetch(API_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({
+            nama: nama,
+            skorMC: skorMC,
+            totalMC: totalMC,
+            detailJawaban: detailJawaban
+          })
+        });
+
+        hasilEl.innerText = `${infoSkor} — Saved successfully!`;
+        btn.innerText = 'Submitted ✓';
+      } catch (err) {
+        hasilEl.innerText = `Failed to save: ${err.message}`;
+        btn.disabled = false;
+        btn.innerText = 'Try Again';
+        console.error(err);
+      }
+    }
+
+    loadSoal();
+  </script>
 </body>
 </html>
