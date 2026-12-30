@@ -1,79 +1,233 @@
 <!DOCTYPE html>
-<html lang="id">
+<html>
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Weekly Challange</title>
-  <!-- Menghilangkan error 404 favicon.ico -->
-  <link rel="icon" href="data:,">
+  <base target="_top">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
   <style>
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-    html, body {
-      height: 100%;
-      width: 100%;
-      overflow: hidden;
+    body {
       font-family: system-ui, -apple-system, sans-serif;
-      background-color: #f4f6f8;
+      max-width: 720px;
+      margin: 24px auto;
+      padding: 0 16px;
+      background: #f4f6f8;
+      color: #333;
+      line-height: 1.5;
     }
-    .header {
-      height: 52px;
-      background-color: #1a73e8;
-      color: #ffffff;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 0 20px;
-      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    h2 {
+      color: #1a73e8;
+      margin-bottom: 16px;
     }
-    .header h1 {
-      font-size: 18px;
-      font-weight: 600;
+    .card {
+      background: #fff;
+      padding: 20px;
+      border-radius: 10px;
+      margin-bottom: 16px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.06);
+      border-left: 4px solid transparent;
     }
-    .header a {
-      color: #ffffff;
-      text-decoration: none;
-      font-size: 13px;
-      background: rgba(255, 255, 255, 0.2);
-      padding: 6px 12px;
+    .opsi {
+      display: block;
+      margin: 8px 0;
+      padding: 8px 10px;
       border-radius: 6px;
+      cursor: pointer;
       transition: background 0.15s;
     }
-    .header a:hover {
-      background: rgba(255, 255, 255, 0.3);
+    .opsi:hover {
+      background: #f1f3f4;
     }
-    .iframe-container {
+    textarea, input[type="text"] {
       width: 100%;
-      height: calc(100vh - 52px);
+      padding: 10px 12px;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+      box-sizing: border-box;
+      font-family: inherit;
+      font-size: 15px;
     }
-    iframe {
-      width: 100%;
-      height: 100%;
+    textarea:focus, input[type="text"]:focus {
+      outline: none;
+      border-color: #1a73e8;
+    }
+    button {
+      background: #1a73e8;
+      color: white;
       border: none;
-      display: block;
+      padding: 12px 24px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 16px;
+      font-weight: 500;
+    }
+    button:hover {
+      background: #1558b0;
+    }
+    button:disabled {
+      background: #9aa0a6;
+      cursor: not-allowed;
+    }
+    .pembahasan {
+      margin-top: 12px;
+      padding: 10px 12px;
+      background: #e8f0fe;
+      border-radius: 6px;
+      display: none;
+      font-size: 14px;
+    }
+    .benar { border-left-color: #34a853; }
+    .salah { border-left-color: #ea4335; }
+    .tersimpan { border-left-color: #1a73e8; }
+    .badge {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 2px 8px;
+      border-radius: 12px;
+      background: #e8f0fe;
+      color: #1967d2;
+      margin-bottom: 6px;
+      text-transform: uppercase;
+    }
+    #hasilSkor {
+      font-weight: 600;
+      font-size: 17px;
+      margin-top: 16px;
+      color: #202124;
     }
   </style>
 </head>
 <body>
 
-  <header class="header">
-    <h1>Weekly Challange</h1>
-    <a href="https://script.google.com/macros/s/AKfycbzPgHNVpWV-Po_2NYLCCHcHOAuKwD8BPN6-uCAz2UNqiz08th1Hx6z3q3fh7jMGzc8m/exec" target="_blank" rel="noopener noreferrer">
-      Buka Layar Penuh
-    </a>
-  </header>
+  <h2>Weekly Challange</h2>
 
-  <div class="iframe-container">
-    <iframe
-      src="https://script.google.com/macros/s/AKfycbzPgHNVpWV-Po_2NYLCCHcHOAuKwD8BPN6-uCAz2UNqiz08th1Hx6z3q3fh7jMGzc8m/exec"
-      title="Weekly Challange"
-      allow="fullscreen"
-      loading="lazy">
-    </iframe>
+  <div class="card">
+    <label for="nama"><strong>Nama Lengkap:</strong></label><br><br>
+    <input type="text" id="nama" placeholder="Masukkan nama lengkapmu...">
   </div>
 
+  <div id="loading" class="card">Memuat soal dari Google Sheets...</div>
+  <form id="quizForm"></form>
+  
+  <div id="aksi" style="display:none; margin-bottom: 40px;">
+    <button type="button" id="btnKirim" onclick="kirimJawaban()">Kirim Jawaban</button>
+    <p id="hasilSkor"></p>
+  </div>
+
+  <script>
+    let dataSoal = [];
+
+    // Ambil soal dari Google Sheets saat halaman dibuka
+    google.script.run.withSuccessHandler(renderSoal).getSoal();
+
+    function renderSoal(soal) {
+      dataSoal = soal;
+      const loading = document.getElementById('loading');
+      
+      if (!soal || soal.length === 0) {
+        loading.innerText = 'Belum ada soal ditemukan. Pastikan nama tab adalah "Soal".';
+        return;
+      }
+
+      loading.style.display = 'none';
+      const form = document.getElementById('quizForm');
+      let htmlAll = '';
+      
+      soal.forEach((s, i) => {
+        const tipe = (s.tipe || '').toString().trim().toLowerCase();
+        const labelTipe = tipe === 'mc' ? 'Multiple Choice' : 'Essay';
+
+        let html = `
+          <div class="card" id="card-${i}">
+            <span class="badge">${labelTipe}</span>
+            <p style="margin-top: 4px;"><strong>${i + 1}. ${s.pertanyaan}</strong></p>`;
+        
+        if (tipe === 'mc') {
+          ['a', 'b', 'c', 'd'].forEach(opt => {
+            if (s['opsi_' + opt] !== undefined && s['opsi_' + opt] !== '') {
+              html += `
+                <label class="opsi">
+                  <input type="radio" name="q${i}" value="${opt.toUpperCase()}">
+                  ${opt.toUpperCase()}. ${s['opsi_' + opt]}
+                </label>`;
+            }
+          });
+        } else {
+          html += `<textarea name="q${i}" rows="4" placeholder="Tulis jawabanmu di sini..."></textarea>`;
+        }
+        
+        html += `<div class="pembahasan" id="bahas-${i}"></div></div>`;
+        htmlAll += html;
+      });
+      
+      form.innerHTML = htmlAll;
+      document.getElementById('aksi').style.display = 'block';
+    }
+
+    function kirimJawaban() {
+      const nama = document.getElementById('nama').value.trim();
+      if (!nama) {
+        alert('Silakan isi Nama Lengkap terlebih dahulu!');
+        document.getElementById('nama').focus();
+        return;
+      }
+
+      const btn = document.getElementById('btnKirim');
+      btn.disabled = true;
+      btn.innerText = 'Menyimpan...';
+
+      let skorMC = 0;
+      let totalMC = 0;
+      let detailJawaban = [];
+
+      dataSoal.forEach((s, i) => {
+        const tipe = (s.tipe || '').toString().trim().toLowerCase();
+        const card = document.getElementById(`card-${i}`);
+        const bahas = document.getElementById(`bahas-${i}`);
+        let jawabanUser = '';
+
+        if (tipe === 'mc') {
+          totalMC++;
+          const terpilih = document.querySelector(`input[name="q${i}"]:checked`);
+          jawabanUser = terpilih ? terpilih.value : '';
+          const kunci = (s.jawaban_benar || '').toString().trim().toUpperCase();
+
+          if (jawabanUser === kunci) {
+            skorMC++;
+            card.className = 'card benar';
+            bahas.innerHTML = `<strong>Benar!</strong> ${s.pembahasan || ''}`;
+          } else {
+            card.className = 'card salah';
+            bahas.innerHTML = `<strong>Kurang tepat.</strong> Kunci: <strong>${kunci}</strong>. ${s.pembahasan || ''}`;
+          }
+        } else {
+          const teks = document.querySelector(`textarea[name="q${i}"]`);
+          jawabanUser = teks ? teks.value.trim() : '';
+          card.className = 'card tersimpan';
+          bahas.innerHTML = `<strong>Jawabanmu sudah tersimpan</strong> dan akan dinilai oleh guru.`;
+        }
+
+        bahas.style.display = 'block';
+        detailJawaban.push({ no: i + 1, tipe: tipe, jawaban: jawabanUser });
+      });
+
+      const infoSkor = totalMC > 0
+        ? `Skor Pilihan Ganda: ${skorMC} / ${totalMC}`
+        : `Semua jawaban essay sudah diterima`;
+
+      document.getElementById('hasilSkor').innerText = `${infoSkor} (Menyimpan ke Sheet...)`;
+
+      google.script.run
+        .withSuccessHandler(() => {
+          document.getElementById('hasilSkor').innerText = `${infoSkor} — Berhasil disimpan!`;
+          btn.innerText = 'Terkirim';
+        })
+        .withFailureHandler((err) => {
+          document.getElementById('hasilSkor').innerText = `Gagal menyimpan: ${err.message}`;
+          btn.disabled = false;
+          btn.innerText = 'Coba Kirim Lagi';
+        })
+        .simpanJawaban(nama, skorMC, totalMC, detailJawaban);
+    }
+  </script>
 </body>
 </html>
