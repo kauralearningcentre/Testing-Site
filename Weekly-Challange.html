@@ -33,17 +33,18 @@
       color: var(--text);
       line-height: 1.6;
       min-height: 100vh;
-      padding: 28px 16px 60px;
+      padding: 24px 16px 60px;
     }
 
     .container { max-width: 740px; margin: 0 auto; }
 
+    /* Hero Banner */
     .hero {
       background: linear-gradient(135deg, #1e40af 0%, #2563eb 60%, #3b82f6 100%);
       color: #ffffff;
-      padding: 28px;
+      padding: 24px 28px;
       border-radius: var(--radius);
-      margin-bottom: 20px;
+      margin-bottom: 16px;
       box-shadow: 0 10px 25px -5px rgba(37, 99, 235, 0.25);
     }
 
@@ -52,59 +53,25 @@
       background: rgba(255, 255, 255, 0.18);
       padding: 4px 12px;
       border-radius: 999px;
-      font-size: 12px;
+      font-size: 11px;
       font-weight: 600;
       letter-spacing: 0.4px;
       text-transform: uppercase;
-      margin-bottom: 10px;
+      margin-bottom: 8px;
     }
 
-    .hero h2 { font-size: 26px; font-weight: 700; letter-spacing: -0.02em; margin-bottom: 6px; }
+    .hero h2 { font-size: 24px; font-weight: 700; letter-spacing: -0.02em; margin-bottom: 4px; }
     .hero p { font-size: 14px; color: rgba(255, 255, 255, 0.88); }
 
+    /* Cards */
     .card {
       background: var(--card);
-      padding: 24px;
+      padding: 22px 24px;
       border-radius: var(--radius);
       margin-bottom: 16px;
       border: 1px solid var(--border);
       box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
-      border-left: 5px solid transparent;
-      transition: transform 0.15s ease, box-shadow 0.15s ease;
     }
-
-    .card:hover { box-shadow: 0 6px 16px rgba(15, 23, 42, 0.07); }
-
-    .card-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin-bottom: 10px;
-    }
-
-    .q-number {
-      font-size: 12px;
-      font-weight: 700;
-      color: var(--muted);
-      text-transform: uppercase;
-      letter-spacing: 0.5px;
-    }
-
-    .badge {
-      display: inline-block;
-      font-size: 11px;
-      font-weight: 600;
-      padding: 3px 10px;
-      border-radius: 999px;
-      background: var(--primary-light);
-      color: var(--primary);
-      text-transform: uppercase;
-      letter-spacing: 0.4px;
-    }
-
-    .badge.essay { background: #f3e8ff; color: #7e22ce; }
-
-    .question-text { font-size: 16px; font-weight: 600; color: var(--text); margin-bottom: 16px; }
 
     label.field-label {
       display: block;
@@ -133,7 +100,161 @@
       box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.12);
     }
 
-    textarea { resize: vertical; min-height: 120px; }
+    textarea { resize: vertical; min-height: 130px; }
+
+    /* Progress & Status Indicator */
+    .status-panel {
+      display: none;
+    }
+
+    .stats-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 10px;
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .stat-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+    }
+
+    .stat-answered { background: var(--primary-light); color: var(--primary); }
+    .stat-empty { background: #f1f5f9; color: var(--muted); }
+
+    .progress-track {
+      width: 100%;
+      height: 8px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 14px;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #2563eb, #3b82f6);
+      border-radius: 999px;
+      transition: width 0.25s ease;
+    }
+
+    .nav-label {
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 8px;
+      font-weight: 500;
+    }
+
+    .q-nav-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(38px, 1fr));
+      gap: 8px;
+    }
+
+    .q-dot {
+      height: 36px;
+      border-radius: 8px;
+      border: 1.5px solid var(--border);
+      background: #f8fafc;
+      color: var(--muted);
+      font-weight: 600;
+      font-size: 13px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      font-family: inherit;
+    }
+
+    .q-dot:hover {
+      border-color: #93c5fd;
+      background: var(--primary-light);
+      color: var(--primary);
+    }
+
+    .q-dot.answered {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #ffffff;
+    }
+
+    .q-dot.active {
+      outline: 3px solid rgba(37, 99, 235, 0.35);
+      outline-offset: 1px;
+      transform: scale(1.04);
+    }
+
+    .q-dot.result-correct {
+      background: var(--success);
+      border-color: var(--success);
+      color: #ffffff;
+    }
+
+    .q-dot.result-wrong {
+      background: var(--danger);
+      border-color: var(--danger);
+      color: #ffffff;
+    }
+
+    .q-dot.result-saved {
+      background: #7e22ce;
+      border-color: #7e22ce;
+      color: #ffffff;
+    }
+
+    /* Slide Show Question Cards */
+    .slide {
+      display: none;
+      border-left: 5px solid transparent;
+      animation: fadeSlide 0.2s ease;
+    }
+
+    .slide.active {
+      display: block;
+    }
+
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+    }
+
+    .q-number {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .badge {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: var(--primary-light);
+      color: var(--primary);
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+    }
+
+    .badge.essay { background: #f3e8ff; color: #7e22ce; }
+
+    .question-text { font-size: 17px; font-weight: 600; color: var(--text); margin-bottom: 18px; }
 
     .options-list { display: flex; flex-direction: column; gap: 10px; }
 
@@ -141,7 +262,7 @@
       display: flex;
       align-items: center;
       gap: 12px;
-      padding: 12px 14px;
+      padding: 13px 14px;
       border: 1.5px solid var(--border);
       border-radius: 10px;
       cursor: pointer;
@@ -170,47 +291,9 @@
 
     .opsi-key { font-weight: 700; color: var(--primary); min-width: 18px; }
 
-    .submit-box {
-      background: var(--card);
-      padding: 20px 24px;
-      border-radius: var(--radius);
-      border: 1px solid var(--border);
-      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.05);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 12px;
-      text-align: center;
-    }
-
-    button {
-      width: 100%;
-      max-width: 300px;
-      background: var(--primary);
-      color: #ffffff;
-      border: none;
-      padding: 14px 28px;
-      border-radius: 10px;
-      cursor: pointer;
-      font-size: 16px;
-      font-weight: 600;
-      font-family: inherit;
-      box-shadow: 0 4px 12px rgba(37, 99, 235, 0.25);
-      transition: all 0.15s ease;
-    }
-
-    button:hover:not(:disabled) {
-      background: var(--primary-hover);
-      transform: translateY(-1px);
-      box-shadow: 0 6px 16px rgba(37, 99, 235, 0.3);
-    }
-
-    button:disabled { background: #94a3b8; box-shadow: none; cursor: not-allowed; transform: none; }
-
-    #hasilSkor { font-weight: 600; font-size: 16px; color: var(--text); }
-
+    /* Feedback inside slide */
     .pembahasan {
-      margin-top: 14px;
+      margin-top: 16px;
       padding: 12px 14px;
       border-radius: 10px;
       display: none;
@@ -218,15 +301,89 @@
       line-height: 1.5;
     }
 
-    .card.benar { border-left-color: var(--success); }
-    .card.benar .pembahasan { background: var(--success-bg); color: #166534; border: 1px solid #bbf7d0; }
+    .slide.benar { border-left-color: var(--success); }
+    .slide.benar .pembahasan { background: var(--success-bg); color: #166534; border: 1px solid #bbf7d0; }
 
-    .card.salah { border-left-color: var(--danger); }
-    .card.salah .pembahasan { background: var(--danger-bg); color: #991b1b; border: 1px solid #fecaca; }
+    .slide.salah { border-left-color: var(--danger); }
+    .slide.salah .pembahasan { background: var(--danger-bg); color: #991b1b; border: 1px solid #fecaca; }
 
-    .card.tersimpan { border-left-color: var(--primary); }
-    .card.tersimpan .pembahasan { background: var(--primary-light); color: #1e40af; border: 1px solid #bfdbfe; }
+    .slide.tersimpan { border-left-color: #7e22ce; }
+    .slide.tersimpan .pembahasan { background: #f3e8ff; color: #6b21a8; border: 1px solid #e9d5ff; }
 
+    /* Bottom Navigation Controls */
+    .slide-controls {
+      display: none;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-top: 8px;
+      margin-bottom: 16px;
+    }
+
+    .btn {
+      padding: 12px 22px;
+      border-radius: 10px;
+      border: none;
+      font-family: inherit;
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .btn-secondary {
+      background: #ffffff;
+      color: var(--text);
+      border: 1.5px solid var(--border);
+    }
+
+    .btn-secondary:hover:not(:disabled) {
+      background: #f8fafc;
+      border-color: #cbd5e1;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #ffffff;
+      box-shadow: 0 4px 12px rgba(37, 99, 235, 0.25);
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background: var(--primary-hover);
+      transform: translateY(-1px);
+    }
+
+    .btn-success {
+      background: var(--success);
+      color: #ffffff;
+      box-shadow: 0 4px 12px rgba(22, 163, 74, 0.25);
+    }
+
+    .btn-success:hover:not(:disabled) {
+      background: #15803d;
+    }
+
+    .btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+      transform: none;
+      box-shadow: none;
+    }
+
+    /* Result Banner */
+    #resultBanner {
+      display: none;
+      text-align: center;
+      padding: 20px 24px;
+      background: var(--success-bg);
+      border: 1.5px solid #bbf7d0;
+      color: #166534;
+    }
+
+    #resultBanner h3 { font-size: 18px; margin-bottom: 4px; }
+    #resultBanner p { font-size: 14px; }
+
+    /* Loading */
     .loading-card { text-align: center; padding: 40px 24px; color: var(--muted); }
 
     .spinner {
@@ -242,9 +399,9 @@
     @keyframes spin { to { transform: rotate(360deg); } }
 
     @media (max-width: 520px) {
-      .hero { padding: 22px 20px; }
-      .hero h2 { font-size: 22px; }
+      .hero { padding: 20px; }
       .card { padding: 18px; }
+      .btn { padding: 11px 16px; font-size: 14px; }
     }
   </style>
 </head>
@@ -254,12 +411,25 @@
     <div class="hero">
       <span class="hero-tag">Student Quiz</span>
       <h2>Weekly Challenge</h2>
-      <p>Enter your full name below and answer all questions carefully before submitting.</p>
+      <p>Enter your name and answer one question at a time. Click any number below to jump to unanswered questions.</p>
     </div>
 
     <div class="card">
       <label class="field-label" for="nama">Full Name</label>
       <input type="text" id="nama" placeholder="Type your full name here..." autocomplete="name">
+    </div>
+
+    <!-- Status & Number Navigation Panel -->
+    <div id="statusPanel" class="card status-panel">
+      <div class="stats-row">
+        <span class="stat-pill stat-answered" id="answeredCount">Answered: 0</span>
+        <span class="stat-pill stat-empty" id="emptyCount">Remaining: 0</span>
+      </div>
+      <div class="progress-track">
+        <div class="progress-fill" id="progressFill"></div>
+      </div>
+      <div class="nav-label">Click a number to jump to that question:</div>
+      <div class="q-nav-grid" id="qNavGrid"></div>
     </div>
 
     <div id="loading" class="card loading-card">
@@ -269,17 +439,26 @@
 
     <form id="quizForm"></form>
 
-    <div id="aksi" class="submit-box" style="display:none;">
-      <button type="button" id="btnKirim" onclick="kirimJawaban()">Submit Answers</button>
-      <p id="hasilSkor"></p>
+    <!-- Slide Prev / Next / Submit Controls -->
+    <div id="slideControls" class="slide-controls">
+      <button type="button" class="btn btn-secondary" id="btnPrev" onclick="prevSlide()">← Previous</button>
+      <button type="button" class="btn btn-primary" id="btnNext" onclick="nextSlide()">Next →</button>
+      <button type="button" class="btn btn-success" id="btnSubmit" onclick="kirimJawaban()" style="display:none;">Submit Answers ✓</button>
+    </div>
+
+    <!-- Result Summary Banner -->
+    <div id="resultBanner" class="card">
+      <h3 id="resultTitle"></h3>
+      <p id="resultSub"></p>
     </div>
   </div>
 
   <script>
     const API_URL = 'https://script.google.com/macros/s/AKfycbzPgHNVpWV-Po_2NYLCCHcHOAuKwD8BPN6-uCAz2UNqiz08th1Hx6z3q3fh7jMGzc8m/exec';
     let dataSoal = [];
+    let currentIndex = 0;
+    let isSubmitted = false;
 
-    // Fetch questions directly from Google Apps Script API
     async function loadSoal() {
       const loading = document.getElementById('loading');
       try {
@@ -288,7 +467,7 @@
         const soal = await res.json();
         renderSoal(soal);
       } catch (err) {
-        loading.innerHTML = `<p style="color:#dc2626;">Failed to load questions. Please make sure Code.gs is updated and re-deployed as a new version.</p>`;
+        loading.innerHTML = `<p style="color:#dc2626;">Failed to load questions. Please check your connection or GAS deployment.</p>`;
         console.error(err);
       }
     }
@@ -304,7 +483,9 @@
 
       loading.style.display = 'none';
       const form = document.getElementById('quizForm');
+      const navGrid = document.getElementById('qNavGrid');
       let htmlAll = '';
+      let navHtml = '';
 
       soal.forEach((s, i) => {
         const tipe = (s.tipe || '').toString().trim().toLowerCase();
@@ -312,8 +493,10 @@
         const labelTipe = isMC ? 'Multiple Choice' : 'Essay';
         const badgeClass = isMC ? 'badge' : 'badge essay';
 
+        navHtml += `<button type="button" class="q-dot" id="dot-${i}" onclick="goToSlide(${i})">${i + 1}</button>`;
+
         let html = `
-          <div class="card" id="card-${i}">
+          <div class="card slide" id="card-${i}">
             <div class="card-header">
               <span class="q-number">Question ${i + 1} of ${soal.length}</span>
               <span class="${badgeClass}">${labelTipe}</span>
@@ -326,7 +509,7 @@
             if (s['opsi_' + opt] !== undefined && s['opsi_' + opt] !== '') {
               html += `
                 <label class="opsi">
-                  <input type="radio" name="q${i}" value="${opt.toUpperCase()}">
+                  <input type="radio" name="q${i}" value="${opt.toUpperCase()}" onchange="updateStatus()">
                   <span class="opsi-key">${opt.toUpperCase()}.</span>
                   <span>${s['opsi_' + opt]}</span>
                 </label>`;
@@ -334,7 +517,7 @@
           });
           html += `</div>`;
         } else {
-          html += `<textarea name="q${i}" rows="4" placeholder="Write your answer here..."></textarea>`;
+          html += `<textarea name="q${i}" rows="5" placeholder="Write your answer here..." oninput="updateStatus()"></textarea>`;
         }
 
         html += `<div class="pembahasan" id="bahas-${i}"></div></div>`;
@@ -342,8 +525,66 @@
       });
 
       form.innerHTML = htmlAll;
-      document.getElementById('aksi').style.display = 'flex';
+      navGrid.innerHTML = navHtml;
+
+      document.getElementById('statusPanel').style.display = 'block';
+      document.getElementById('slideControls').style.display = 'flex';
+
+      goToSlide(0);
+      updateStatus();
     }
+
+    function isQuestionAnswered(i) {
+      const s = dataSoal[i];
+      const tipe = (s.tipe || '').toString().trim().toLowerCase();
+      if (tipe === 'mc') {
+        return !!document.querySelector(`input[name="q${i}"]:checked`);
+      } else {
+        const el = document.querySelector(`textarea[name="q${i}"]`);
+        return el && el.value.trim().length > 0;
+      }
+    }
+
+    function updateStatus() {
+      let answered = 0;
+      const total = dataSoal.length;
+
+      dataSoal.forEach((_, i) => {
+        const dot = document.getElementById(`dot-${i}`);
+        if (!dot) return;
+        const done = isQuestionAnswered(i);
+        if (done) answered++;
+
+        if (!isSubmitted) {
+          dot.classList.toggle('answered', done);
+        }
+      });
+
+      const empty = total - answered;
+      const pct = total > 0 ? Math.round((answered / total) * 100) : 0;
+
+      document.getElementById('answeredCount').innerText = `Answered: ${answered} / ${total}`;
+      document.getElementById('emptyCount').innerText = `Remaining: ${empty}`;
+      document.getElementById('progressFill').style.width = `${pct}%`;
+    }
+
+    function goToSlide(index) {
+      if (index < 0 || index >= dataSoal.length) return;
+      currentIndex = index;
+
+      dataSoal.forEach((_, i) => {
+        document.getElementById(`card-${i}`).classList.toggle('active', i === index);
+        document.getElementById(`dot-${i}`).classList.toggle('active', i === index);
+      });
+
+      document.getElementById('btnPrev').disabled = index === 0;
+      const isLast = index === dataSoal.length - 1;
+      document.getElementById('btnNext').style.display = isLast ? 'none' : 'inline-block';
+      document.getElementById('btnSubmit').style.display = (!isSubmitted && isLast) ? 'inline-block' : 'none';
+    }
+
+    function prevSlide() { goToSlide(currentIndex - 1); }
+    function nextSlide() { goToSlide(currentIndex + 1); }
 
     async function kirimJawaban() {
       const nama = document.getElementById('nama').value.trim();
@@ -353,7 +594,23 @@
         return;
       }
 
-      const btn = document.getElementById('btnKirim');
+      // Check if any questions are still blank and warn the student
+      const unansweredIndices = [];
+      dataSoal.forEach((_, i) => {
+        if (!isQuestionAnswered(i)) unansweredIndices.push(i + 1);
+      });
+
+      if (unansweredIndices.length > 0) {
+        const proceed = confirm(
+          `You still have ${unansweredIndices.length} unanswered question(s): No. ${unansweredIndices.join(', ')}.\n\nSubmit anyway?`
+        );
+        if (!proceed) {
+          goToSlide(unansweredIndices[0] - 1);
+          return;
+        }
+      }
+
+      const btn = document.getElementById('btnSubmit');
       btn.disabled = true;
       btn.innerText = 'Saving...';
 
@@ -365,6 +622,7 @@
         const tipe = (s.tipe || '').toString().trim().toLowerCase();
         const card = document.getElementById(`card-${i}`);
         const bahas = document.getElementById(`bahas-${i}`);
+        const dot = document.getElementById(`dot-${i}`);
         let jawabanUser = '';
 
         if (tipe === 'mc') {
@@ -375,16 +633,19 @@
 
           if (jawabanUser === kunci) {
             skorMC++;
-            card.className = 'card benar';
+            card.classList.add('benar');
+            dot.classList.add('result-correct');
             bahas.innerHTML = `<strong>Correct!</strong> ${s.pembahasan || ''}`;
           } else {
-            card.className = 'card salah';
+            card.classList.add('salah');
+            dot.classList.add('result-wrong');
             bahas.innerHTML = `<strong>Incorrect.</strong> Correct answer: <strong>${kunci}</strong>. ${s.pembahasan || ''}`;
           }
         } else {
           const teks = document.querySelector(`textarea[name="q${i}"]`);
           jawabanUser = teks ? teks.value.trim() : '';
-          card.className = 'card tersimpan';
+          card.classList.add('tersimpan');
+          dot.classList.add('result-saved');
           bahas.innerHTML = `<strong>Answer saved!</strong> Your teacher will review your essay.`;
         }
 
@@ -396,11 +657,14 @@
         ? `Multiple Choice Score: ${skorMC} / ${totalMC}`
         : `All essay answers received`;
 
-      const hasilEl = document.getElementById('hasilSkor');
-      hasilEl.innerText = `${infoSkor} — Saving to Sheet...`;
+      const banner = document.getElementById('resultBanner');
+      const title = document.getElementById('resultTitle');
+      const sub = document.getElementById('resultSub');
+      banner.style.display = 'block';
+      title.innerText = infoSkor;
+      sub.innerText = 'Saving your answers to Google Sheets...';
 
       try {
-        // Use text/plain to avoid CORS preflight issues with Google Apps Script
         await fetch(API_URL, {
           method: 'POST',
           headers: { 'Content-Type': 'text/plain;charset=utf-8' },
@@ -412,10 +676,11 @@
           })
         });
 
-        hasilEl.innerText = `${infoSkor} — Saved successfully!`;
-        btn.innerText = 'Submitted ✓';
+        isSubmitted = true;
+        sub.innerText = 'Submitted successfully! Click any number above to review your answers and explanations.';
+        btn.style.display = 'none';
       } catch (err) {
-        hasilEl.innerText = `Failed to save: ${err.message}`;
+        sub.innerText = `Failed to save: ${err.message}`;
         btn.disabled = false;
         btn.innerText = 'Try Again';
         console.error(err);
